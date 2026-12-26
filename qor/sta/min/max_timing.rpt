@@ -1,0 +1,1705 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-nworst 40
+	-slack_lesser_than 0.0000
+	-max_paths 40
+	-sort_by slack
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Fri Aug 21 23:01:59 2026
+****************************************
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_3_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_3_/RSTB (DFFARX1_HVT)       1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_3_/CLK (DFFARX1_HVT)                    82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_5_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_8852_92/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_5_/RSTB (DFFARX1_HVT)       1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_5_/CLK (DFFARX1_HVT)                    82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_6_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_8852_92/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_6_/RSTB (DFFARX1_HVT)       1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_6_/CLK (DFFARX1_HVT)                    82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_7_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_8852_92/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_7_/RSTB (DFFARX1_HVT)       1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_7_/CLK (DFFARX1_HVT)                    82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_8_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_8852_92/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_8_/RSTB (DFFARX1_HVT)       1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_8_/CLK (DFFARX1_HVT)                    82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_9_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_8852_92/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_9_/RSTB (DFFARX1_HVT)       1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_9_/CLK (DFFARX1_HVT)                    82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: debug_unit_i_addr_q_reg_10_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_8852_92/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  debug_unit_i_addr_q_reg_10_/RSTB (DFFARX1_HVT)      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     62.7455    82.7455
+  clock reconvergence pessimism                         0.0000    82.7455
+  clock uncertainty                                    -0.3500    82.3955
+  debug_unit_i_addr_q_reg_10_/CLK (DFFARX1_HVT)                   82.3955 r
+  library recovery time                                 0.0654    82.4609
+  data required time                                              82.4609
+  ------------------------------------------------------------------------------
+  data required time                                              82.4609
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4895.7471
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_4__11_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_4__11_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_4__11_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_31__10_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_31__10_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_31__10_/CLK (DFFARX1_HVT)     97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_3__30_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_3__30_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_3__30_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_13__31_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_13__31_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_13__31_/CLK (DFFARX1_HVT)     97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_1__27_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_1__27_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_1__27_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_31__9_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_31__9_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_31__9_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_2__31_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_2__31_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_2__31_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_3__9_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_3__9_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_3__9_/CLK (DFFARX1_HVT)       97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_3__12_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_3__12_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_3__12_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_1__20_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_1__20_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_1__20_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_25__20_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_25__20_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_25__20_/CLK (DFFARX1_HVT)     97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: rst_ni (input port clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_9__20_
+               (recovery check against rising-edge clock clk_i)
+  Path Group: **async_default**
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  rst_ni (in)                                           0.0000     2.0000 r
+  PLACE_HFSINV_24458_165/Y (INVX32_HVT)                 3.9336     5.9336 f
+  PLACE_HFSBUF_12989_104/Y (NBUFFX32_HVT)             2460.4878  2466.4214 f
+  PLACE_ZBUF_inst_1677/Y (NBUFFX8_HVT)                667.9863   3134.4077 f
+  PLACE_HFSINV_9061_93/Y (INVX8_HVT)                  217.2881   3351.6958 r
+  id_stage_i/registers_i/rf_reg_reg_9__20_/RSTB (DFFARX1_HVT)
+                                                      1626.5122  4978.2080 r
+  data arrival time                                              4978.2080
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     77.5276    97.5276
+  clock reconvergence pessimism                         0.0000    97.5276
+  clock uncertainty                                    -0.3500    97.1776
+  id_stage_i/registers_i/rf_reg_reg_9__20_/CLK (DFFARX1_HVT)      97.1776 r
+  library recovery time                                 0.0659    97.2434
+  data required time                                              97.2434
+  ------------------------------------------------------------------------------
+  data required time                                              97.2434
+  data arrival time                                              -4978.2080
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4880.9644
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 f
+  data_rvalid_i (in)                                    0.0000     2.0000 f
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1139.7737  1141.7737 r
+  U2390/Y (NAND3X0_HVT)                               1009.3789  2151.1526 f
+  CTS_copt_h_inst_9844/Y (DELLN3X2_HVT)                 0.3748   2151.5273 f
+  ex_stage_i/U11/Y (AND4X4_HVT)                         1.8342   2153.3616 f
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3018   2159.6633 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5186   2160.1819 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   2160.2949 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   2162.3787 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0615   2166.4402 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3320   2167.7722 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   2189.6702 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   2199.2566 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   3034.5261 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  4985.8965 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   4985.9893 r
+  data arrival time                                              4985.9893
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0335   107.9216
+  data required time                                             107.9216
+  ------------------------------------------------------------------------------
+  data required time                                             107.9216
+  data arrival time                                              -4985.9893
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4878.0679
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 f
+  data_rvalid_i (in)                                    0.0000     2.0000 f
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1139.7739  1141.7739 r
+  U2390/Y (NAND3X0_HVT)                               1009.3789  2151.1528 f
+  CTS_copt_h_inst_9844/Y (DELLN3X2_HVT)                 0.3748   2151.5276 f
+  ex_stage_i/U11/Y (AND4X4_HVT)                         1.8342   2153.3618 f
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3018   2159.6636 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5186   2160.1821 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   2160.2952 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   2162.3789 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0615   2166.4404 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3320   2167.7725 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   2189.6704 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   2199.2568 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   3034.5264 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3730  4985.8994 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0933   4985.9927 f
+  data arrival time                                              4985.9927
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0211   107.9340
+  data required time                                             107.9340
+  ------------------------------------------------------------------------------
+  data required time                                             107.9340
+  data arrival time                                              -4985.9927
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4878.0586
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  data_rvalid_i (in)                                    0.0000     2.0000 r
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1122.1770  1124.1770 f
+  U1464/Y (NAND2X0_HVT)                               1014.3325  2138.5095 r
+  U1460/Y (AND3X2_HVT)                                  0.1345   2138.6440 r
+  U2617/Y (NAND2X0_HVT)                                 4.0403   2142.6843 f
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.1597   2142.8440 f
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3018   2149.1458 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5186   2149.6643 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   2149.7773 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   2151.8611 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0615   2155.9226 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3320   2157.2546 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   2179.1526 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   2188.7390 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   3024.0085 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  4975.3789 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   4975.4717 r
+  data arrival time                                              4975.4717
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0335   107.9216
+  data required time                                             107.9216
+  ------------------------------------------------------------------------------
+  data required time                                             107.9216
+  data arrival time                                              -4975.4717
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4867.5503
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  data_rvalid_i (in)                                    0.0000     2.0000 r
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1122.1768  1124.1768 f
+  U1464/Y (NAND2X0_HVT)                               1014.3325  2138.5093 r
+  U1460/Y (AND3X2_HVT)                                  0.1345   2138.6438 r
+  U2617/Y (NAND2X0_HVT)                                 4.0403   2142.6841 f
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.1597   2142.8438 f
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3018   2149.1455 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5186   2149.6641 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   2149.7771 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   2151.8608 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0615   2155.9224 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3320   2157.2544 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   2179.1523 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   2188.7388 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   3024.0083 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3730  4975.3813 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0933   4975.4746 f
+  data arrival time                                              4975.4746
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0211   107.9340
+  data required time                                             107.9340
+  ------------------------------------------------------------------------------
+  data required time                                             107.9340
+  data arrival time                                              -4975.4746
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4867.5405
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 f
+  data_rvalid_i (in)                                    0.0000     2.0000 f
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1139.7739  1141.7739 r
+  U1464/Y (NAND2X0_HVT)                               1009.3708  2151.1448 f
+  U1460/Y (AND3X2_HVT)                                  0.1392   2151.2839 f
+  U2617/Y (NAND2X0_HVT)                                 4.0339   2155.3179 r
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.1638   2155.4817 r
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3071   2161.7888 r
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5171   2162.3059 r
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1194   2162.4253 f
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0808   2164.5061 r
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0398   2168.5459 r
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3159   2169.8618 r
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.7427   2191.6045 f
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.6245   2201.2290 f
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     829.8032   3031.0322 f
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1936.7144  4967.7466 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   4967.8394 r
+  data arrival time                                              4967.8394
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0335   107.9216
+  data required time                                             107.9216
+  ------------------------------------------------------------------------------
+  data required time                                             107.9216
+  data arrival time                                              -4967.8394
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4859.9180
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 f
+  data_rvalid_i (in)                                    0.0000     2.0000 f
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1139.7739  1141.7739 r
+  U1464/Y (NAND2X0_HVT)                               1009.3708  2151.1448 f
+  U1460/Y (AND3X2_HVT)                                  0.1392   2151.2839 f
+  U2617/Y (NAND2X0_HVT)                                 4.0339   2155.3179 r
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.1638   2155.4817 r
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3071   2161.7888 r
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5171   2162.3059 r
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1194   2162.4253 f
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0808   2164.5061 r
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0398   2168.5459 r
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3159   2169.8618 r
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.7427   2191.6045 f
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.6245   2201.2290 f
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     829.8032   3031.0322 f
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1936.7173  4967.7495 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0933   4967.8428 f
+  data arrival time                                              4967.8428
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0211   107.9340
+  data required time                                             107.9340
+  ------------------------------------------------------------------------------
+  data required time                                             107.9340
+  data arrival time                                              -4967.8428
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4859.9087
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  data_rvalid_i (in)                                    0.0000     2.0000 r
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1122.1770  1124.1770 f
+  U2390/Y (NAND3X0_HVT)                               1014.3306  2138.5076 r
+  CTS_copt_h_inst_9844/Y (DELLN3X2_HVT)                 0.2932   2138.8008 r
+  ex_stage_i/U11/Y (AND4X4_HVT)                         1.8459   2140.6467 r
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3071   2146.9539 r
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5171   2147.4709 r
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1194   2147.5903 f
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0808   2149.6711 r
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0398   2153.7109 r
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3159   2155.0269 r
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.7427   2176.7695 f
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.6245   2186.3940 f
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     829.8032   3016.1973 f
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1936.7144  4952.9116 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   4953.0044 r
+  data arrival time                                              4953.0044
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0335   107.9216
+  data required time                                             107.9216
+  ------------------------------------------------------------------------------
+  data required time                                             107.9216
+  data arrival time                                              -4953.0044
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4845.0830
+
+
+  Startpoint: data_rvalid_i
+               (input port clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                      0.0000     0.0000
+  input external delay                                  2.0000     2.0000 r
+  data_rvalid_i (in)                                    0.0000     2.0000 r
+  PLACE_HFSINV_2366_524/Y (INVX8_HVT)                 1122.1770  1124.1770 f
+  U2390/Y (NAND3X0_HVT)                               1014.3306  2138.5076 r
+  CTS_copt_h_inst_9844/Y (DELLN3X2_HVT)                 0.2932   2138.8008 r
+  ex_stage_i/U11/Y (AND4X4_HVT)                         1.8459   2140.6467 r
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3071   2146.9539 r
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5171   2147.4709 r
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1194   2147.5903 f
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0808   2149.6711 r
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0398   2153.7109 r
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3159   2155.0269 r
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.7427   2176.7695 f
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.6245   2186.3940 f
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     829.8032   3016.1973 f
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1936.7173  4952.9146 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0933   4953.0078 f
+  data arrival time                                              4953.0078
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         0.0000   108.3051
+  clock uncertainty                                    -0.3500   107.9551
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       107.9551 r
+  library setup time                                   -0.0211   107.9340
+  data required time                                             107.9340
+  ------------------------------------------------------------------------------
+  data required time                                             107.9340
+  data arrival time                                              -4953.0078
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -4845.0737
+
+
+  Startpoint: id_stage_i/mult_en_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6861   164.6861
+  id_stage_i/mult_en_ex_o_reg/CLK (DFFARX1_HVT)         0.0000   164.6861 r
+  id_stage_i/mult_en_ex_o_reg/Q (DFFARX1_HVT)           0.0930   164.7791 r
+  CTS_copt_h_inst_9953/Y (DELLN1X2_HVT)                 0.1887   164.9678 r
+  PLACE_HFSINV_411_571/Y (INVX0_HVT)                    0.5247   165.4925 f
+  PLACE_HFSINV_324_570/Y (IBUFFX8_HVT)                  0.1609   165.6534 r
+  ex_stage_i/mult_i/U3748/Y (AND3X1_HVT)              1016.5532  1182.2066 r
+  ex_stage_i/mult_i/U3749/Y (AND3X1_HVT)                0.0454   1182.2520 r
+  ex_stage_i/mult_i/U3752/Y (NOR2X0_LVT)                0.0815   1182.3335 f
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.0750   1182.4085 f
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3018   1188.7103 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5188   1189.2290 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1189.3421 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1191.4258 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1195.4876 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1196.8194 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   1218.7173 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1228.3038 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   2063.5733 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  4014.9436 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   4015.0364 r
+  data arrival time                                              4015.0364
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -4015.0364
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3900.5947
+
+
+  Startpoint: id_stage_i/mult_en_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6861   164.6861
+  id_stage_i/mult_en_ex_o_reg/CLK (DFFARX1_HVT)         0.0000   164.6861 r
+  id_stage_i/mult_en_ex_o_reg/Q (DFFARX1_HVT)           0.0930   164.7791 r
+  CTS_copt_h_inst_9953/Y (DELLN1X2_HVT)                 0.1887   164.9678 r
+  PLACE_HFSINV_411_571/Y (INVX0_HVT)                    0.5247   165.4925 f
+  PLACE_HFSINV_324_570/Y (IBUFFX8_HVT)                  0.1609   165.6534 r
+  ex_stage_i/mult_i/U3748/Y (AND3X1_HVT)              1016.5532  1182.2066 r
+  ex_stage_i/mult_i/U3749/Y (AND3X1_HVT)                0.0454   1182.2520 r
+  ex_stage_i/mult_i/U3752/Y (NOR2X0_LVT)                0.0815   1182.3335 f
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.0750   1182.4085 f
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3018   1188.7103 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5188   1189.2290 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1189.3421 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1191.4258 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1195.4876 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1196.8194 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8977   1218.7171 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1228.3035 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2694   2063.5729 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3734  4014.9463 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0930   4015.0394 f
+  data arrival time                                              4015.0393
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0211   114.4542
+  data required time                                             114.4542
+  ------------------------------------------------------------------------------
+  data required time                                             114.4542
+  data arrival time                                              -4015.0393
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3900.5852
+
+
+  Startpoint: id_stage_i/mult_en_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6861   164.6861
+  id_stage_i/mult_en_ex_o_reg/CLK (DFFARX1_HVT)         0.0000   164.6861 r
+  id_stage_i/mult_en_ex_o_reg/Q (DFFARX1_HVT)           0.0916   164.7776 f
+  CTS_copt_h_inst_9953/Y (DELLN1X2_HVT)                 0.2002   164.9778 f
+  PLACE_HFSINV_411_571/Y (INVX0_HVT)                    0.5242   165.5020 r
+  PLACE_HFSINV_324_570/Y (IBUFFX8_HVT)                  0.1646   165.6665 f
+  ex_stage_i/mult_i/U3748/Y (AND3X1_HVT)              1020.2727  1185.9393 f
+  ex_stage_i/mult_i/U3749/Y (AND3X1_HVT)                0.0469   1185.9861 f
+  ex_stage_i/mult_i/U3752/Y (NOR2X0_LVT)                0.0793   1186.0655 r
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.0830   1186.1485 r
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3069   1192.4554 r
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5171   1192.9725 r
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1194   1193.0918 f
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0808   1195.1727 r
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0398   1199.2124 r
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3159   1200.5284 r
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.7427   1222.2710 f
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.6245   1231.8956 f
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     829.8031   2061.6987 f
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1936.7145  3998.4131 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   3998.5059 r
+  data arrival time                                              3998.5059
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -3998.5059
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3884.0642
+
+
+  Startpoint: id_stage_i/mult_en_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6861   164.6861
+  id_stage_i/mult_en_ex_o_reg/CLK (DFFARX1_HVT)         0.0000   164.6861 r
+  id_stage_i/mult_en_ex_o_reg/Q (DFFARX1_HVT)           0.0916   164.7776 f
+  CTS_copt_h_inst_9953/Y (DELLN1X2_HVT)                 0.2002   164.9778 f
+  PLACE_HFSINV_411_571/Y (INVX0_HVT)                    0.5242   165.5020 r
+  PLACE_HFSINV_324_570/Y (IBUFFX8_HVT)                  0.1646   165.6665 f
+  ex_stage_i/mult_i/U3748/Y (AND3X1_HVT)              1020.2727  1185.9393 f
+  ex_stage_i/mult_i/U3749/Y (AND3X1_HVT)                0.0469   1185.9861 f
+  ex_stage_i/mult_i/U3752/Y (NOR2X0_LVT)                0.0793   1186.0655 r
+  ex_stage_i/U11/Y (AND4X4_HVT)                         0.0830   1186.1485 r
+  ex_stage_i/U10/Y (OR2X1_LVT)                          6.3069   1192.4554 r
+  id_stage_i/U1282/Y (AND3X1_HVT)                       0.5171   1192.9725 r
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1194   1193.0918 f
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0808   1195.1727 r
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0398   1199.2124 r
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3159   1200.5284 r
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.7427   1222.2710 f
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.6245   1231.8956 f
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     829.8031   2061.6987 f
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1936.7177  3998.4163 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0930   3998.5093 f
+  data arrival time                                              3998.5093
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0211   114.4542
+  data required time                                             114.4542
+  ------------------------------------------------------------------------------
+  data required time                                             114.4542
+  data arrival time                                              -3998.5093
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3884.0552
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1340/Y (NOR2X1_RVT)                                932.1694   1098.5332 f
+  U1656/Y (INVX0_HVT)                                   1.2720   1099.8051 r
+  U1329/Y (XNOR2X1_HVT)                                 0.3022   1100.1074 r
+  PLACE_HFSINV_475_529/Y (INVX4_HVT)                    7.6094   1107.7168 f
+  U1937/Y (AND2X1_HVT)                                  6.5085   1114.2253 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1115.4792 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1115.6145 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1115.7500 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1121.4914 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1136.8073 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1136.9204 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1139.0041 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1143.0659 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1144.3977 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   1166.2956 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1175.8820 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   2011.1516 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  3962.5219 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   3962.6147 r
+  data arrival time                                              3962.6147
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -3962.6147
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3848.1729
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1340/Y (NOR2X1_RVT)                                932.1694   1098.5332 f
+  U1656/Y (INVX0_HVT)                                   1.2720   1099.8051 r
+  U1329/Y (XNOR2X1_HVT)                                 0.3022   1100.1074 r
+  PLACE_HFSINV_475_529/Y (INVX4_HVT)                    7.6094   1107.7168 f
+  U1937/Y (AND2X1_HVT)                                  6.5085   1114.2253 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1115.4792 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1115.6145 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1115.7500 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1121.4914 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1136.8073 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1136.9204 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1139.0041 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1143.0659 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1144.3977 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8977   1166.2954 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1175.8818 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2694   2011.1512 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3734  3962.5246 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0930   3962.6176 f
+  data arrival time                                              3962.6177
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0211   114.4542
+  data required time                                             114.4542
+  ------------------------------------------------------------------------------
+  data required time                                             114.4542
+  data arrival time                                              -3962.6177
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3848.1633
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0930   164.7895 r
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1877   164.9772 r
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1643   165.1416 r
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2241   166.3657 f
+  U1340/Y (NOR2X1_RVT)                                928.1443   1094.5100 r
+  U1656/Y (INVX0_HVT)                                   1.2739   1095.7839 f
+  U1329/Y (XNOR2X1_HVT)                                 0.3044   1096.0883 r
+  PLACE_HFSINV_475_529/Y (INVX4_HVT)                    7.6094   1103.6977 f
+  U1937/Y (AND2X1_HVT)                                  6.5085   1110.2063 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1111.4602 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1111.5954 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1111.7309 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1117.4724 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1132.7883 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1132.9013 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1134.9851 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1139.0468 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1140.3786 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   1162.2766 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1171.8630 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   2007.1325 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  3958.5029 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   3958.5957 r
+  data arrival time                                              3958.5957
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -3958.5957
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3844.1538
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0930   164.7895 r
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1877   164.9772 r
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1643   165.1416 r
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2241   166.3657 f
+  U1340/Y (NOR2X1_RVT)                                928.1443   1094.5100 r
+  U1656/Y (INVX0_HVT)                                   1.2739   1095.7839 f
+  U1329/Y (XNOR2X1_HVT)                                 0.3044   1096.0883 r
+  PLACE_HFSINV_475_529/Y (INVX4_HVT)                    7.6094   1103.6977 f
+  U1937/Y (AND2X1_HVT)                                  6.5085   1110.2063 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1111.4602 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1111.5954 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1111.7309 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1117.4724 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1132.7883 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1132.9013 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1134.9851 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1139.0468 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1140.3786 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8977   1162.2763 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1171.8627 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2694   2007.1322 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3734  3958.5056 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0930   3958.5986 f
+  data arrival time                                              3958.5986
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0211   114.4542
+  data required time                                             114.4542
+  ------------------------------------------------------------------------------
+  data required time                                             114.4542
+  data arrival time                                              -3958.5986
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3844.1443
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1340/Y (NOR2X1_RVT)                                932.1694   1098.5332 f
+  U1331/Y (AND2X1_HVT)                                  1.2898   1099.8230 f
+  U1315/S (FADDX1_RVT)                                  0.3284   1100.1513 r
+  CTS_copt_h_inst_9432/Y (DELLN1X2_HVT)                 0.1885   1100.3398 r
+  CTS_ZBUF_inst_8223/Y (NBUFFX4_HVT)                    0.1663   1100.5061 r
+  PLACE_HFSINV_546_527/Y (INVX0_HVT)                    8.2261   1108.7321 f
+  U1937/Y (AND2X1_HVT)                                  1.2861   1110.0183 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1111.2722 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1111.4074 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1111.5429 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1117.2844 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1132.6003 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1132.7133 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1134.7971 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1138.8588 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1140.1906 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   1162.0886 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1171.6750 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   2006.9445 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  3958.3149 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   3958.4077 r
+  data arrival time                                              3958.4077
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -3958.4077
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3843.9658
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1340/Y (NOR2X1_RVT)                                932.1694   1098.5332 f
+  U1331/Y (AND2X1_HVT)                                  1.2898   1099.8230 f
+  U1315/S (FADDX1_RVT)                                  0.3284   1100.1513 r
+  CTS_copt_h_inst_9432/Y (DELLN1X2_HVT)                 0.1885   1100.3398 r
+  CTS_ZBUF_inst_8223/Y (NBUFFX4_HVT)                    0.1663   1100.5061 r
+  PLACE_HFSINV_546_527/Y (INVX0_HVT)                    8.2261   1108.7321 f
+  U1937/Y (AND2X1_HVT)                                  1.2861   1110.0183 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1111.2722 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1111.4074 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1111.5429 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1117.2844 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1132.6003 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1132.7133 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1134.7971 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1138.8588 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1140.1906 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8977   1162.0883 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1171.6748 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2694   2006.9442 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3734  3958.3176 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0930   3958.4106 f
+  data arrival time                                              3958.4106
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0211   114.4542
+  data required time                                             114.4542
+  ------------------------------------------------------------------------------
+  data required time                                             114.4542
+  data arrival time                                              -3958.4106
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3843.9563
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1316/Y (NOR2X1_RVT)                                932.1738   1098.5376 f
+  U1315/S (FADDX1_RVT)                                  1.3162   1099.8537 r
+  CTS_copt_h_inst_9432/Y (DELLN1X2_HVT)                 0.1885   1100.0422 r
+  CTS_ZBUF_inst_8223/Y (NBUFFX4_HVT)                    0.1663   1100.2085 r
+  PLACE_HFSINV_546_527/Y (INVX0_HVT)                    8.2261   1108.4345 f
+  U1937/Y (AND2X1_HVT)                                  1.2861   1109.7207 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1110.9746 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1111.1098 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1111.2453 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1116.9868 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1132.3027 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1132.4157 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1134.4995 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1138.5612 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1139.8930 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   1161.7910 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1171.3774 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   2006.6469 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  3958.0173 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   3958.1101 r
+  data arrival time                                              3958.1101
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -3958.1101
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3843.6682
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1316/Y (NOR2X1_RVT)                                932.1738   1098.5376 f
+  U1315/S (FADDX1_RVT)                                  1.3162   1099.8537 r
+  CTS_copt_h_inst_9432/Y (DELLN1X2_HVT)                 0.1885   1100.0422 r
+  CTS_ZBUF_inst_8223/Y (NBUFFX4_HVT)                    0.1663   1100.2085 r
+  PLACE_HFSINV_546_527/Y (INVX0_HVT)                    8.2261   1108.4345 f
+  U1937/Y (AND2X1_HVT)                                  1.2861   1109.7207 f
+  U1942/Y (INVX0_HVT)                                   1.2539   1110.9746 r
+  U1943/Y (AO22X1_HVT)                                  0.1353   1111.1098 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1111.2453 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1116.9868 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1132.3027 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1132.4157 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1134.4995 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1138.5612 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1139.8930 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8977   1161.7907 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1171.3772 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2694   2006.6466 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3734  3958.0200 f
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0930   3958.1130 f
+  data arrival time                                              3958.1130
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0211   114.4542
+  data required time                                             114.4542
+  ------------------------------------------------------------------------------
+  data required time                                             114.4542
+  data arrival time                                              -3958.1130
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3843.6587
+
+
+  Startpoint: id_stage_i/prepost_useincr_ex_o_reg
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operand_a_ex_o_reg_21_
+               (rising edge-triggered flip-flop clocked by clk_i)
+  Last common pin: CTS_cts_inv_26696484/Y
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk_i (rise edge)                               0.0000     0.0000
+  clock network delay (propagated)                    164.6965   164.6965
+  id_stage_i/prepost_useincr_ex_o_reg/CLK (DFFARX1_HVT)
+                                                        0.0000   164.6965 r
+  id_stage_i/prepost_useincr_ex_o_reg/Q (DFFARX1_HVT)   0.0916   164.7880 f
+  CTS_ropt_h_inst_11051/Y (DELLN1X2_HVT)                0.1987   164.9868 f
+  PLACE_ZBUF_inst_2328/Y (NBUFFX4_HVT)                  0.1621   165.1489 f
+  PLACE_HFSINV_470_646/Y (IBUFFX8_HVT)                  1.2148   166.3637 r
+  U1340/Y (NOR2X1_RVT)                                932.1694   1098.5332 f
+  U1656/Y (INVX0_HVT)                                   1.2720   1099.8051 r
+  U1329/Y (XNOR2X1_HVT)                                 0.3022   1100.1074 r
+  PLACE_ZBUF_inst_1057/Y (NBUFFX4_HVT)                  7.6287   1107.7360 r
+  U1943/Y (AO22X1_HVT)                                  1.1775   1108.9135 r
+  U1526/Y (AND3X2_LVT)                                  0.1355   1109.0490 r
+  id_stage_i/PLACE_HFSINV_517_486/Y (INVX2_LVT)         5.7415   1114.7905 f
+  id_stage_i/U1282/Y (AND3X1_HVT)                      15.3159   1130.1064 f
+  id_stage_i/U635/Y (NAND2X0_HVT)                       0.1130   1130.2194 r
+  id_stage_i/U235/Y (INVX0_HVT)                         2.0837   1132.3032 f
+  id_stage_i/U606/Y (AND2X1_HVT)                        4.0618   1136.3649 f
+  id_stage_i/U603/Y (AND2X4_HVT)                        1.3318   1137.6967 f
+  id_stage_i/U594/Y (NAND2X4_HVT)                      21.8979   1159.5947 r
+  id_stage_i/PLACE_ZBUF_inst_1636/Y (NBUFFX8_RVT)       9.5864   1169.1811 r
+  id_stage_i/PLACE_HFSBUF_549_75/Y (NBUFFX16_RVT)     835.2695   2004.4506 r
+  id_stage_i/U437/Y (MUX21X1_RVT)                     1951.3704  3955.8210 r
+  id_stage_i/mult_operand_a_ex_o_reg_21_/D (DFFARX1_HVT)
+                                                        0.0928   3955.9138 r
+  data arrival time                                              3955.9138
+
+  clock clk_i (rise edge)                              20.0000    20.0000
+  clock network delay (propagated)                     88.3051   108.3051
+  clock reconvergence pessimism                         6.5202   114.8253
+  clock uncertainty                                    -0.3500   114.4753
+  id_stage_i/mult_operand_a_ex_o_reg_21_/CLK (DFFARX1_HVT)       114.4753 r
+  library setup time                                   -0.0335   114.4418
+  data required time                                             114.4418
+  ------------------------------------------------------------------------------
+  data required time                                             114.4418
+  data arrival time                                              -3955.9138
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                               -3841.4719
+
+Warning: report_timing has satisfied the max_paths criteria. There are 4510 further endpoints which have paths of interest with slack less than   0.0000 that were not considered when generating this report. (UITE-502)
+
+1

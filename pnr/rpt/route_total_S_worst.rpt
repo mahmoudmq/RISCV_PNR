@@ -1,0 +1,1872 @@
+Information: The RC mode used is DR for design 'riscv_core'. (NEX-022)
+Extracting design(INC): riscv_core 
+Information: coupling capacitance is lumped to ground. (NEX-030)
+****************************************
+Report : timing
+        -path_type full_clock_expanded
+        -delay_type max
+        -max_paths 20
+        -report_by design
+        -nosplit
+        -input_pins
+        -nets
+        -transition_time
+        -capacitance
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Wed Sep  2 15:14:45 2026
+****************************************
+
+  Startpoint: core_clock_gate_i_clk_en_reg (positive level-sensitive latch clocked by clk_i')
+  Endpoint: U2860 (rising clock gating-check end-point clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                           Fanout    Cap      Trans      Incr      Path  
+  -----------------------------------------------------------------------------------------------------
+  clock clk_i' (rise edge)                                                     10.00     10.00
+  source latency                                                                0.00     10.00
+  clk_i (in)                                                          0.00      0.00     10.00 f
+  clk_i (net)                                        2     31.77
+  CTS_cts_inv_27456560/A (INVX4_LVT)                                  0.00      0.00     10.00 f
+  CTS_cts_inv_27456560/Y (INVX4_LVT)                                  0.00      0.01     10.01 r ~
+  ctsbuf_net_256257 (net)                            1      6.03
+  CTS_cts_inv_27406555/A (INVX8_LVT)                                  0.00      0.00     10.01 r
+  CTS_cts_inv_27406555/Y (INVX8_LVT)                                  0.02      0.01     10.02 f ~
+  ctsbuf_net_255256 (net)                            1     41.56
+  CTS_cts_inv_27356550/A (INVX16_LVT)                                 0.03      0.01     10.03 f
+  CTS_cts_inv_27356550/Y (INVX16_LVT)                                 0.03      0.02     10.05 r ~
+  ctsbuf_net_254255 (net)                            7     66.45
+  CTS_cts_inv_27306545/A (INVX8_LVT)                                  0.03      0.00     10.05 r
+  CTS_cts_inv_27306545/Y (INVX8_LVT)                                  0.04      0.02     10.07 f ~
+  ctsbuf_net_253254 (net)                            9     52.16
+  U2626/A (INVX4_LVT)                                                 0.04      0.01     10.08 f
+  U2626/Y (INVX4_LVT)                                                 0.02      0.01     10.08 r ~
+  n1195 (net)                                        1      1.09
+  core_clock_gate_i_clk_en_reg/CLK (LATCHX1_RVT)                      0.02      0.00     10.08 r
+
+  core_clock_gate_i_clk_en_reg/CLK (LATCHX1_RVT)                      0.02      0.00     10.08 r
+  core_clock_gate_i_clk_en_reg/Q (LATCHX1_RVT)                        0.02      0.04     10.12 f ~
+  core_clock_gate_i_clk_en (net)                     1      0.82
+  CTS_copt_h_inst_8561/A (DELLN3X2_HVT)                               0.02      0.00     10.12 f
+  CTS_copt_h_inst_8561/Y (DELLN3X2_HVT)                               0.02      0.34     10.46 f ~
+  copt_net_415 (net)                                 1      1.37
+  CTS_ZBUF_inst_8109/A (NBUFFX4_HVT)                                  0.02      0.00     10.46 f
+  CTS_ZBUF_inst_8109/Y (NBUFFX4_HVT)                                  0.03      0.04     10.50 f ~
+  CTS_ZBUF_0 (net)                                   1     16.24
+  U2860/A2 (AND2X1_HVT)                                               0.03      0.00     10.50 f
+  data arrival time                                                                      10.50
+
+  clock clk_i (rise edge)                                                      20.00     20.00
+  source latency                                                                0.00     20.00
+  clk_i (in)                                                          0.00      0.00     20.00 r
+  clk_i (net)                                        2     30.73
+  U2860/A1 (AND2X1_HVT)                                               0.00      0.00     20.00 r
+
+  clock uncertainty                                                            -0.35     19.65
+  library setup time                                                           -0.00     19.65
+  data required time                                                                     19.65
+  -----------------------------------------------------------------------------------------------------
+  data required time                                                                     19.65
+  data arrival time                                                                     -10.50
+  -----------------------------------------------------------------------------------------------------
+  slack (MET)                                                                             9.15
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[20] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U147/A1 (AO22X1_RVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U147/Y (AO22X1_RVT)                                        0.02      0.04      3.24 r ~
+  if_stage_i/n282 (net)                                1      2.25
+  if_stage_i/PLACE_ZBUF_inst_2982/A (DELLN1X2_HVT)                      0.02      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2982/Y (DELLN1X2_HVT)                      0.04      0.14      3.38 r ~
+  if_stage_i/PLACE_ZBUF_129 (net)                      1     14.00
+  if_stage_i/U120/A3 (AOI21X1_RVT)                                      0.04      0.00      3.38 r
+  if_stage_i/U120/Y (AOI21X1_RVT)                                       0.01      0.03      3.41 f ~
+  if_stage_i/n286 (net)                                1      0.70
+  if_stage_i/PLACE_ZBUF_inst_3043/A (DELLN1X2_HVT)                      0.01      0.00      3.41 f
+  if_stage_i/PLACE_ZBUF_inst_3043/Y (DELLN1X2_HVT)                      0.06      0.17      3.58 f ~
+  if_stage_i/PLACE_ZBUF_137 (net)                      1     14.09
+  if_stage_i/U88/A3 (NAND4X1_HVT)                                       0.06      0.00      3.58 f
+  if_stage_i/U88/Y (NAND4X1_HVT)                                        0.03      0.10      3.68 r ~
+  if_stage_i/instr_addr_o[20] (net)                    2      4.06
+  instr_addr_o[20] (out)                                                0.02      0.00      3.68 r
+  data arrival time                                                                         3.68
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.68
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.07
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[21] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U183/A1 (AO22X1_RVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U183/Y (AO22X1_RVT)                                        0.03      0.05      3.24 r ~
+  if_stage_i/n269 (net)                                1      2.69
+  if_stage_i/PLACE_ZBUF_inst_2928/A (DELLN1X2_HVT)                      0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2928/Y (DELLN1X2_HVT)                      0.04      0.14      3.38 r ~
+  if_stage_i/PLACE_ZBUF_124 (net)                      1     13.93
+  if_stage_i/U104/A3 (AOI21X1_RVT)                                      0.04      0.00      3.38 r
+  if_stage_i/U104/Y (AOI21X1_RVT)                                       0.01      0.03      3.42 f ~
+  if_stage_i/n271 (net)                                1      0.92
+  if_stage_i/PLACE_ZBUF_inst_2985/A (DELLN1X2_HVT)                      0.01      0.00      3.42 f
+  if_stage_i/PLACE_ZBUF_inst_2985/Y (DELLN1X2_HVT)                      0.05      0.17      3.58 f ~
+  if_stage_i/PLACE_ZBUF_130 (net)                      1     12.97
+  if_stage_i/U83/A3 (NAND4X1_HVT)                                       0.05      0.00      3.58 f
+  if_stage_i/U83/Y (NAND4X1_HVT)                                        0.02      0.09      3.68 r ~
+  if_stage_i/instr_addr_o[21] (net)                    2      3.09
+  instr_addr_o[21] (out)                                                0.02      0.00      3.68 r
+  data arrival time                                                                         3.68
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.68
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.07
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[27] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U64/A1 (AO22X1_HVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U64/Y (AO22X1_HVT)                                         0.04      0.08      3.28 r ~
+  if_stage_i/n211 (net)                                1      4.99
+  if_stage_i/PLACE_ZBUF_inst_3606/A (DELLN1X2_HVT)                      0.04      0.00      3.28 r
+  if_stage_i/PLACE_ZBUF_inst_3606/Y (DELLN1X2_HVT)                      0.04      0.15      3.42 r ~
+  if_stage_i/PLACE_ZBUF_168 (net)                      1     12.36
+  if_stage_i/U61/A3 (AOI21X1_RVT)                                       0.04      0.00      3.43 r
+  if_stage_i/U61/Y (AOI21X1_RVT)                                        0.02      0.04      3.47 f ~
+  if_stage_i/n215 (net)                                1      3.42
+  if_stage_i/PLACE_ZBUF_inst_2620/A (NBUFFX2_HVT)                       0.02      0.00      3.47 f
+  if_stage_i/PLACE_ZBUF_inst_2620/Y (NBUFFX2_HVT)                       0.06      0.06      3.52 f ~
+  if_stage_i/PLACE_ZBUF_97 (net)                       1     14.08
+  if_stage_i/U59/A1 (NAND4X1_HVT)                                       0.06      0.00      3.52 f
+  if_stage_i/U59/Y (NAND4X1_HVT)                                        0.02      0.08      3.60 r ~
+  if_stage_i/n216 (net)                                1      1.31
+  if_stage_i/U53/A3 (AO21X1_HVT)                                        0.02      0.00      3.60 r
+  if_stage_i/U53/Y (AO21X1_HVT)                                         0.03      0.04      3.64 r ~
+  if_stage_i/instr_addr_o[27] (net)                    2      3.31
+  instr_addr_o[27] (out)                                                0.03      0.00      3.64 r
+  data arrival time                                                                         3.64
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.64
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.11
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[30] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U56/A1 (AO22X1_HVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U56/Y (AO22X1_HVT)                                         0.04      0.08      3.28 r ~
+  if_stage_i/n195 (net)                                1      4.68
+  if_stage_i/PLACE_ZBUF_inst_3553/A (DELLN1X2_HVT)                      0.04      0.00      3.28 r
+  if_stage_i/PLACE_ZBUF_inst_3553/Y (DELLN1X2_HVT)                      0.04      0.15      3.42 r ~
+  if_stage_i/PLACE_ZBUF_161 (net)                      1     13.97
+  if_stage_i/U52/A3 (AOI21X1_HVT)                                       0.04      0.00      3.43 r
+  if_stage_i/U52/Y (AOI21X1_HVT)                                        0.02      0.06      3.48 f ~
+  if_stage_i/n199 (net)                                1      1.07
+  if_stage_i/PLACE_ZBUF_inst_2301/A (NBUFFX4_HVT)                       0.02      0.00      3.48 f
+  if_stage_i/PLACE_ZBUF_inst_2301/Y (NBUFFX4_HVT)                       0.03      0.04      3.52 f ~
+  if_stage_i/PLACE_ZBUF_70 (net)                       1     17.90
+  if_stage_i/U48/A1 (NAND4X1_HVT)                                       0.03      0.00      3.52 f
+  if_stage_i/U48/Y (NAND4X1_HVT)                                        0.02      0.07      3.59 r ~
+  if_stage_i/n200 (net)                                1      2.31
+  if_stage_i/U44/A3 (AO21X1_HVT)                                        0.02      0.00      3.59 r
+  if_stage_i/U44/Y (AO21X1_HVT)                                         0.03      0.04      3.63 r ~
+  if_stage_i/instr_addr_o[30] (net)                    2      3.10
+  instr_addr_o[30] (out)                                                0.02      0.00      3.63 r
+  data arrival time                                                                         3.63
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.63
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.11
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[26] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U67/A1 (AO22X1_RVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U67/Y (AO22X1_RVT)                                         0.03      0.05      3.25 r ~
+  if_stage_i/n203 (net)                                1      4.68
+  if_stage_i/PLACE_ZBUF_inst_2619/A (DELLN1X2_HVT)                      0.03      0.00      3.25 r
+  if_stage_i/PLACE_ZBUF_inst_2619/Y (DELLN1X2_HVT)                      0.04      0.14      3.39 r ~
+  if_stage_i/PLACE_ZBUF_96 (net)                       1     12.91
+  if_stage_i/U66/A3 (AOI21X1_HVT)                                       0.04      0.00      3.39 r
+  if_stage_i/U66/Y (AOI21X1_HVT)                                        0.03      0.06      3.45 f ~
+  if_stage_i/n207 (net)                                1      2.79
+  if_stage_i/PLACE_ZBUF_inst_2423/A (NBUFFX2_RVT)                       0.03      0.00      3.45 f
+  if_stage_i/PLACE_ZBUF_inst_2423/Y (NBUFFX2_RVT)                       0.04      0.04      3.50 f ~
+  if_stage_i/PLACE_ZBUF_80 (net)                       1     13.98
+  if_stage_i/U60/A1 (NAND4X1_HVT)                                       0.04      0.00      3.50 f
+  if_stage_i/U60/Y (NAND4X1_HVT)                                        0.02      0.07      3.57 r ~
+  if_stage_i/n208 (net)                                1      2.24
+  if_stage_i/U57/A3 (AO21X2_HVT)                                        0.02      0.00      3.57 r
+  if_stage_i/U57/Y (AO21X2_HVT)                                         0.03      0.04      3.61 r ~
+  if_stage_i/instr_addr_o[26] (net)                    2      2.49
+  instr_addr_o[26] (out)                                                0.03      0.00      3.61 r
+  data arrival time                                                                         3.61
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.61
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.14
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[18] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U181/A1 (AO22X2_HVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U181/Y (AO22X2_HVT)                                        0.06      0.11      3.30 r ~
+  if_stage_i/n245 (net)                                1     14.86
+  if_stage_i/U99/A3 (AOI21X1_RVT)                                       0.06      0.00      3.30 r
+  if_stage_i/U99/Y (AOI21X1_RVT)                                        0.01      0.04      3.34 f ~
+  if_stage_i/n247 (net)                                1      1.30
+  if_stage_i/PLACE_ZBUF_inst_2932/A (DELLN1X2_HVT)                      0.01      0.00      3.34 f
+  if_stage_i/PLACE_ZBUF_inst_2932/Y (DELLN1X2_HVT)                      0.05      0.17      3.50 f ~
+  if_stage_i/PLACE_ZBUF_125 (net)                      1     12.52
+  if_stage_i/U91/A3 (NAND4X1_HVT)                                       0.05      0.00      3.50 f
+  if_stage_i/U91/Y (NAND4X1_HVT)                                        0.03      0.09      3.60 r ~
+  if_stage_i/instr_addr_o[18] (net)                    2      4.56
+  instr_addr_o[18] (out)                                                0.02      0.00      3.60 r
+  data arrival time                                                                         3.60
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.60
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.15
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[24] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U75/A1 (AO22X1_RVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U75/Y (AO22X1_RVT)                                         0.03      0.05      3.25 r ~
+  if_stage_i/n189 (net)                                1      4.68
+  if_stage_i/PLACE_ZBUF_inst_2857/A (DELLN1X2_HVT)                      0.03      0.00      3.25 r
+  if_stage_i/PLACE_ZBUF_inst_2857/Y (DELLN1X2_HVT)                      0.03      0.14      3.39 r ~
+  if_stage_i/PLACE_ZBUF_119 (net)                      1     10.75
+  if_stage_i/U71/A3 (AOI21X1_HVT)                                       0.03      0.00      3.39 r
+  if_stage_i/U71/Y (AOI21X1_HVT)                                        0.02      0.05      3.44 f ~
+  if_stage_i/n191 (net)                                1      1.18
+  if_stage_i/PLACE_ZBUF_inst_2789/A (NBUFFX2_LVT)                       0.02      0.00      3.44 f
+  if_stage_i/PLACE_ZBUF_inst_2789/Y (NBUFFX2_LVT)                       0.03      0.03      3.47 f ~
+  if_stage_i/PLACE_ZBUF_112 (net)                      1     12.70
+  if_stage_i/U449/A3 (NAND4X1_HVT)                                      0.03      0.00      3.47 f
+  if_stage_i/U449/Y (NAND4X1_HVT)                                       0.02      0.07      3.55 r ~
+  if_stage_i/instr_addr_o[24] (net)                    2      2.42
+  instr_addr_o[24] (out)                                                0.02      0.00      3.55 r
+  data arrival time                                                                         3.55
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.55
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.20
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[22] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U160/A1 (AO22X1_RVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U160/Y (AO22X1_RVT)                                        0.03      0.04      3.24 r ~
+  if_stage_i/n172 (net)                                1      2.43
+  if_stage_i/PLACE_ZBUF_inst_2787/A (DELLN1X2_HVT)                      0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2787/Y (DELLN1X2_HVT)                      0.04      0.14      3.38 r ~
+  if_stage_i/PLACE_ZBUF_111 (net)                      1     14.14
+  if_stage_i/U97/A3 (AOI21X1_RVT)                                       0.04      0.00      3.38 r
+  if_stage_i/U97/Y (AOI21X1_RVT)                                        0.01      0.03      3.42 f ~
+  if_stage_i/n174 (net)                                1      0.87
+  if_stage_i/PLACE_ZBUF_inst_2862/A (NBUFFX2_LVT)                       0.01      0.00      3.42 f
+  if_stage_i/PLACE_ZBUF_inst_2862/Y (NBUFFX2_LVT)                       0.03      0.03      3.45 f ~
+  if_stage_i/PLACE_ZBUF_120 (net)                      1     15.33
+  if_stage_i/U87/A3 (NAND4X1_HVT)                                       0.03      0.00      3.45 f
+  if_stage_i/U87/Y (NAND4X1_HVT)                                        0.02      0.08      3.53 r ~
+  if_stage_i/instr_addr_o[22] (net)                    2      3.13
+  instr_addr_o[22] (out)                                                0.02      0.00      3.53 r
+  data arrival time                                                                         3.53
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.53
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.22
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[28] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U62/A1 (AO22X1_RVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U62/Y (AO22X1_RVT)                                         0.03      0.05      3.24 r ~
+  if_stage_i/n219 (net)                                1      3.27
+  if_stage_i/PLACE_ZBUF_inst_2299/A (NBUFFX2_RVT)                       0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2299/Y (NBUFFX2_RVT)                       0.04      0.04      3.28 r ~
+  if_stage_i/PLACE_ZBUF_68 (net)                       1     15.05
+  if_stage_i/U421/A3 (AOI21X1_HVT)                                      0.04      0.00      3.28 r
+  if_stage_i/U421/Y (AOI21X1_HVT)                                       0.04      0.07      3.35 f ~
+  if_stage_i/n223 (net)                                1      4.44
+  if_stage_i/PLACE_ZBUF_inst_2173/A (NBUFFX4_HVT)                       0.04      0.00      3.35 f
+  if_stage_i/PLACE_ZBUF_inst_2173/Y (NBUFFX4_HVT)                       0.03      0.05      3.40 f ~
+  if_stage_i/PLACE_ZBUF_61 (net)                       1     16.20
+  if_stage_i/U54/A1 (NAND4X1_HVT)                                       0.03      0.00      3.40 f
+  if_stage_i/U54/Y (NAND4X1_HVT)                                        0.02      0.07      3.47 r ~
+  if_stage_i/n224 (net)                                1      2.31
+  if_stage_i/U49/A3 (AO21X1_HVT)                                        0.02      0.00      3.47 r
+  if_stage_i/U49/Y (AO21X1_HVT)                                         0.03      0.04      3.51 r ~
+  if_stage_i/instr_addr_o[28] (net)                    2      2.94
+  instr_addr_o[28] (out)                                                0.02      0.00      3.51 r
+  data arrival time                                                                         3.51
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.51
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.24
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[17] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U157/A1 (AO22X2_HVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U157/Y (AO22X2_HVT)                                        0.06      0.11      3.30 r ~
+  if_stage_i/n261 (net)                                1     14.75
+  if_stage_i/U101/A3 (AOI21X2_HVT)                                      0.06      0.00      3.30 r
+  if_stage_i/U101/Y (AOI21X2_HVT)                                       0.06      0.09      3.39 f ~
+  if_stage_i/n263 (net)                                1     13.93
+  if_stage_i/U79/A3 (NAND4X1_HVT)                                       0.06      0.00      3.40 f
+  if_stage_i/U79/Y (NAND4X1_HVT)                                        0.03      0.10      3.49 r ~
+  if_stage_i/instr_addr_o[17] (net)                    2      5.27
+  instr_addr_o[17] (out)                                                0.03      0.00      3.49 r
+  data arrival time                                                                         3.49
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.49
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.25
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[25] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U70/A1 (AO22X1_RVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U70/Y (AO22X1_RVT)                                         0.03      0.05      3.24 r ~
+  if_stage_i/n235 (net)                                1      2.79
+  if_stage_i/PLACE_ZBUF_inst_2527/A (NBUFFX2_RVT)                       0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2527/Y (NBUFFX2_RVT)                       0.04      0.04      3.28 r ~
+  if_stage_i/PLACE_ZBUF_89 (net)                       1     14.80
+  if_stage_i/U68/A3 (AOI21X1_HVT)                                       0.04      0.00      3.28 r
+  if_stage_i/U68/Y (AOI21X1_HVT)                                        0.03      0.06      3.34 f ~
+  if_stage_i/n239 (net)                                1      2.40
+  if_stage_i/PLACE_ZBUF_inst_2704/A (NBUFFX2_RVT)                       0.03      0.00      3.34 f
+  if_stage_i/PLACE_ZBUF_inst_2704/Y (NBUFFX2_RVT)                       0.04      0.04      3.38 f ~
+  if_stage_i/PLACE_ZBUF_104 (net)                      1     13.48
+  if_stage_i/U65/A1 (NAND4X1_HVT)                                       0.04      0.00      3.38 f
+  if_stage_i/U65/Y (NAND4X1_HVT)                                        0.02      0.07      3.45 r ~
+  if_stage_i/n240 (net)                                1      1.69
+  if_stage_i/U63/A3 (AO21X2_HVT)                                        0.02      0.00      3.45 r
+  if_stage_i/U63/Y (AO21X2_HVT)                                         0.03      0.04      3.49 r ~
+  if_stage_i/instr_addr_o[25] (net)                    2      1.99
+  instr_addr_o[25] (out)                                                0.03      0.00      3.49 r
+  data arrival time                                                                         3.49
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.49
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.25
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[19] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U149/A1 (AO22X2_HVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U149/Y (AO22X2_HVT)                                        0.06      0.11      3.30 r ~
+  if_stage_i/n253 (net)                                1     14.97
+  if_stage_i/U118/A3 (AOI21X2_HVT)                                      0.06      0.00      3.30 r
+  if_stage_i/U118/Y (AOI21X2_HVT)                                       0.05      0.09      3.39 f ~
+  if_stage_i/n255 (net)                                1     12.56
+  if_stage_i/U76/A3 (NAND4X1_HVT)                                       0.05      0.00      3.39 f
+  if_stage_i/U76/Y (NAND4X1_HVT)                                        0.03      0.09      3.49 r ~
+  if_stage_i/instr_addr_o[19] (net)                    2      4.70
+  instr_addr_o[19] (out)                                                0.02      0.00      3.49 r
+  data arrival time                                                                         3.49
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.49
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.26
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[31] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U50/A1 (AO22X1_RVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U50/Y (AO22X1_RVT)                                         0.03      0.05      3.24 r ~
+  if_stage_i/n179 (net)                                1      4.01
+  if_stage_i/PLACE_ZBUF_inst_2022/A (NBUFFX2_RVT)                       0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2022/Y (NBUFFX2_RVT)                       0.04      0.04      3.29 r ~
+  if_stage_i/PLACE_ZBUF_53 (net)                       1     15.98
+  if_stage_i/U46/A3 (AOI21X1_HVT)                                       0.04      0.00      3.29 r
+  if_stage_i/U46/Y (AOI21X1_HVT)                                        0.02      0.06      3.34 f ~
+  if_stage_i/n183 (net)                                1      1.00
+  if_stage_i/PLACE_ZBUF_inst_1418/A (NBUFFX4_HVT)                       0.02      0.00      3.34 f
+  if_stage_i/PLACE_ZBUF_inst_1418/Y (NBUFFX4_HVT)                       0.03      0.04      3.38 f ~
+  if_stage_i/PLACE_ZBUF_25 (net)                       1     17.63
+  if_stage_i/U45/A1 (NAND4X0_HVT)                                       0.03      0.00      3.38 f
+  if_stage_i/U45/Y (NAND4X0_HVT)                                        0.04      0.03      3.41 r ~
+  if_stage_i/n184 (net)                                1      1.49
+  if_stage_i/U42/A3 (AO21X2_HVT)                                        0.04      0.00      3.41 r
+  if_stage_i/U42/Y (AO21X2_HVT)                                         0.04      0.05      3.47 r ~
+  if_stage_i/instr_addr_o[31] (net)                    2      3.33
+  instr_addr_o[31] (out)                                                0.03      0.00      3.47 r
+  data arrival time                                                                         3.47
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.47
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.28
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[29] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U58/A1 (AO22X1_RVT)                                        0.05      0.00      3.19 r
+  if_stage_i/U58/Y (AO22X1_RVT)                                         0.03      0.05      3.24 r ~
+  if_stage_i/n227 (net)                                1      2.97
+  if_stage_i/PLACE_ZBUF_inst_1854/A (NBUFFX4_HVT)                       0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_1854/Y (NBUFFX4_HVT)                       0.03      0.04      3.28 r ~
+  if_stage_i/PLACE_ZBUF_45 (net)                       1     16.06
+  if_stage_i/U55/A3 (AOI21X1_HVT)                                       0.03      0.00      3.28 r
+  if_stage_i/U55/Y (AOI21X1_HVT)                                        0.03      0.06      3.34 f ~
+  if_stage_i/n231 (net)                                1      2.43
+  if_stage_i/PLACE_ZBUF_inst_2024/A (NBUFFX2_RVT)                       0.03      0.00      3.34 f
+  if_stage_i/PLACE_ZBUF_inst_2024/Y (NBUFFX2_RVT)                       0.04      0.04      3.39 f ~
+  if_stage_i/PLACE_ZBUF_55 (net)                       1     15.58
+  if_stage_i/U51/A1 (NAND4X0_HVT)                                       0.04      0.00      3.39 f
+  if_stage_i/U51/Y (NAND4X0_HVT)                                        0.03      0.03      3.41 r ~
+  if_stage_i/n232 (net)                                1      0.86
+  if_stage_i/U47/A3 (AO21X2_HVT)                                        0.03      0.00      3.41 r
+  if_stage_i/U47/Y (AO21X2_HVT)                                         0.04      0.05      3.46 r ~
+  if_stage_i/instr_addr_o[29] (net)                    2      3.14
+  instr_addr_o[29] (out)                                                0.03      0.00      3.46 r
+  data arrival time                                                                         3.46
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.46
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.28
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[16] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U8/A1 (AND2X4_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U8/Y (AND2X4_HVT)                                          0.07      0.13      3.04 f ~
+  if_stage_i/n546 (net)                                9     17.46
+  if_stage_i/PLACE_ZBUF_inst_1628/A (NBUFFX4_HVT)                       0.07      0.00      3.04 f
+  if_stage_i/PLACE_ZBUF_inst_1628/Y (NBUFFX4_HVT)                       0.05      0.06      3.10 f ~
+  if_stage_i/PLACE_ZBUF_34 (net)                       9     28.36
+  if_stage_i/U244/A3 (AOI22X1_HVT)                                      0.05      0.00      3.11 f
+  if_stage_i/U244/Y (AOI22X1_HVT)                                       0.03      0.06      3.17 r ~
+  if_stage_i/n384 (net)                                1      4.18
+  if_stage_i/PLACE_ZBUF_inst_1416/A (DELLN1X2_HVT)                      0.03      0.00      3.17 r
+  if_stage_i/PLACE_ZBUF_inst_1416/Y (DELLN1X2_HVT)                      0.04      0.14      3.31 r ~
+  if_stage_i/PLACE_ZBUF_24 (net)                       1     11.77
+  if_stage_i/U139/A2 (NAND3X0_HVT)                                      0.04      0.00      3.31 r
+  if_stage_i/U139/Y (NAND3X0_HVT)                                       0.06      0.05      3.36 f ~
+  if_stage_i/n386 (net)                                1      0.85
+  if_stage_i/U117/A2 (AO22X1_HVT)                                       0.06      0.00      3.36 f
+  if_stage_i/U117/Y (AO22X1_HVT)                                        0.02      0.06      3.42 f ~
+  if_stage_i/n387 (net)                                1      0.90
+  if_stage_i/U90/A2 (OR2X1_HVT)                                         0.02      0.00      3.42 f
+  if_stage_i/U90/Y (OR2X1_HVT)                                          0.04      0.04      3.46 f ~
+  if_stage_i/instr_addr_o[16] (net)                    2      4.53
+  instr_addr_o[16] (out)                                                0.03      0.00      3.46 f
+  data arrival time                                                                         3.46
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.46
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.28
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[8] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U224/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U224/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n549 (net)                               17     19.09
+  if_stage_i/U220/A1 (AOI22X1_RVT)                                      0.07      0.00      3.09 r
+  if_stage_i/U220/Y (AOI22X1_RVT)                                       0.01      0.05      3.14 f ~
+  if_stage_i/n345 (net)                                1      0.60
+  if_stage_i/PLACE_ZBUF_inst_2023/A (DELLN1X2_HVT)                      0.01      0.00      3.14 f
+  if_stage_i/PLACE_ZBUF_inst_2023/Y (DELLN1X2_HVT)                      0.06      0.17      3.31 f ~
+  if_stage_i/PLACE_ZBUF_54 (net)                       1     14.65
+  if_stage_i/U158/A1 (NAND3X0_HVT)                                      0.06      0.00      3.31 f
+  if_stage_i/U158/Y (NAND3X0_HVT)                                       0.04      0.03      3.34 r ~
+  if_stage_i/n346 (net)                                1      1.17
+  if_stage_i/U103/A2 (AO22X1_HVT)                                       0.04      0.00      3.34 r
+  if_stage_i/U103/Y (AO22X1_HVT)                                        0.03      0.07      3.41 r ~
+  if_stage_i/n347 (net)                                1      1.68
+  if_stage_i/U93/A2 (OR2X2_HVT)                                         0.03      0.00      3.41 r
+  if_stage_i/U93/Y (OR2X2_HVT)                                          0.02      0.04      3.45 r ~
+  if_stage_i/instr_addr_o[8] (net)                     2      3.73
+  instr_addr_o[8] (out)                                                 0.02      0.00      3.45 r
+  data arrival time                                                                         3.45
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.45
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.29
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[23] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U234/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U234/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n548 (net)                               16     19.68
+  if_stage_i/U5/A2 (AND2X4_HVT)                                         0.07      0.00      3.09 r
+  if_stage_i/U5/Y (AND2X4_HVT)                                          0.05      0.10      3.19 r ~
+  if_stage_i/n280 (net)                               15     23.94
+  if_stage_i/U109/A1 (AO22X1_RVT)                                       0.05      0.00      3.19 r
+  if_stage_i/U109/Y (AO22X1_RVT)                                        0.03      0.04      3.24 r ~
+  if_stage_i/n155 (net)                                1      2.52
+  if_stage_i/PLACE_ZBUF_inst_2705/A (NBUFFX2_LVT)                       0.03      0.00      3.24 r
+  if_stage_i/PLACE_ZBUF_inst_2705/Y (NBUFFX2_LVT)                       0.03      0.03      3.27 r ~
+  if_stage_i/PLACE_ZBUF_105 (net)                      1     15.08
+  if_stage_i/U72/A3 (AOI21X1_HVT)                                       0.03      0.00      3.27 r
+  if_stage_i/U72/Y (AOI21X1_HVT)                                        0.02      0.05      3.32 f ~
+  if_stage_i/n157 (net)                                1      0.94
+  if_stage_i/PLACE_ZBUF_inst_2531/A (NBUFFX2_LVT)                       0.02      0.00      3.32 f
+  if_stage_i/PLACE_ZBUF_inst_2531/Y (NBUFFX2_LVT)                       0.03      0.03      3.35 f ~
+  if_stage_i/PLACE_ZBUF_90 (net)                       1     13.60
+  if_stage_i/U69/A3 (NAND4X1_HVT)                                       0.03      0.00      3.35 f
+  if_stage_i/U69/Y (NAND4X1_HVT)                                        0.02      0.08      3.43 r ~
+  if_stage_i/instr_addr_o[23] (net)                    2      2.94
+  instr_addr_o[23] (out)                                                0.02      0.00      3.43 r
+  data arrival time                                                                         3.43
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.43
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.32
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[5] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U224/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U224/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n549 (net)                               17     19.09
+  if_stage_i/U209/A1 (AOI22X2_HVT)                                      0.07      0.00      3.09 r
+  if_stage_i/U209/Y (AOI22X2_HVT)                                       0.02      0.09      3.18 f ~
+  if_stage_i/n512 (net)                                1      0.81
+  if_stage_i/U140/A1 (NAND3X4_HVT)                                      0.02      0.00      3.18 f
+  if_stage_i/U140/Y (NAND3X4_HVT)                                       0.04      0.08      3.26 r ~
+  if_stage_i/n513 (net)                                1     19.52
+  if_stage_i/U116/A2 (AO22X1_HVT)                                       0.04      0.00      3.27 r
+  if_stage_i/U116/Y (AO22X1_HVT)                                        0.02      0.07      3.33 r ~
+  if_stage_i/n514 (net)                                1      0.94
+  if_stage_i/U94/A2 (OR2X1_HVT)                                         0.02      0.00      3.33 r
+  if_stage_i/U94/Y (OR2X1_HVT)                                          0.03      0.05      3.38 r ~
+  if_stage_i/instr_addr_o[5] (net)                     2      5.36
+  instr_addr_o[5] (out)                                                 0.03      0.00      3.38 r
+  data arrival time                                                                         3.38
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.38
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.36
+
+
+
+  Startpoint: irq_i[21] (input port clocked by clk_i)
+  Endpoint: instr_addr_o[3] (output port clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: max
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                         0.00      0.00
+  clock network delay (ideal)                                                     0.11      0.11
+  input external delay                                                            2.00      2.11
+
+  irq_i[21] (in)                                                        0.00      0.00      2.11 f
+  irq_i[21] (net)                                      3      2.87
+  id_stage_i/U1827/A1 (NOR4X1_RVT)                                      0.00      0.00      2.11 f
+  id_stage_i/U1827/Y (NOR4X1_RVT)                                       0.02      0.05      2.16 r ~
+  id_stage_i/n783 (net)                                2      2.61
+  id_stage_i/U833/A2 (NAND2X0_HVT)                                      0.02      0.00      2.16 r
+  id_stage_i/U833/Y (NAND2X0_HVT)                                       0.16      0.11      2.27 f ~
+  id_stage_i/n791 (net)                                2      7.31
+  id_stage_i/U1828/A3 (NOR4X1_HVT)                                      0.16      0.00      2.27 f
+  id_stage_i/U1828/Y (NOR4X1_HVT)                                       0.04      0.10      2.38 r ~
+  id_stage_i/n753 (net)                                2      7.00
+  id_stage_i/U831/A2 (NAND3X0_HVT)                                      0.04      0.00      2.38 r
+  id_stage_i/U831/Y (NAND3X0_HVT)                                       0.05      0.05      2.43 f ~
+  id_stage_i/n423 (net)                                1      0.96
+  id_stage_i/U825/A1 (NAND2X0_RVT)                                      0.05      0.00      2.43 f
+  id_stage_i/U825/Y (NAND2X0_RVT)                                       0.04      0.04      2.47 r ~
+  id_stage_i/n799 (net)                                2      1.81
+  id_stage_i/U641/A2 (AND2X1_HVT)                                       0.04      0.00      2.47 r
+  id_stage_i/U641/Y (AND2X1_HVT)                                        0.02      0.05      2.52 r ~
+  id_stage_i/n870 (net)                                2      1.86
+  id_stage_i/U636/A1 (NAND2X2_HVT)                                      0.02      0.00      2.52 r
+  id_stage_i/U636/Y (NAND2X2_HVT)                                       0.04      0.07      2.59 f ~
+  id_stage_i/n750 (net)                                2      8.63
+  id_stage_i/U627/A2 (OR2X2_HVT)                                        0.04      0.00      2.59 f
+  id_stage_i/U627/Y (OR2X2_HVT)                                         0.03      0.05      2.63 f ~
+  id_stage_i/n879 (net)                                5      5.56
+  id_stage_i/U621/A1 (NAND4X0_HVT)                                      0.03      0.00      2.63 f
+  id_stage_i/U621/Y (NAND4X0_HVT)                                       0.05      0.03      2.67 r ~
+  id_stage_i/n742 (net)                                2      2.55
+  id_stage_i/U613/A2 (NOR2X1_RVT)                                       0.05      0.00      2.67 r
+  id_stage_i/U613/Y (NOR2X1_RVT)                                        0.02      0.04      2.71 f ~
+  id_stage_i/exc_save_id_o (net)                       3      3.56
+  id_stage_i/U1292/A1 (OR2X1_LVT)                                       0.02      0.00      2.71 f
+  id_stage_i/U1292/Y (OR2X1_LVT)                                        0.03      0.03      2.74 f ~
+  id_stage_i/save_exc_cause_o (net)                    3      5.29
+  PLACE_HFSINV_376_252/A (INVX1_LVT)                                    0.03      0.00      2.74 f
+  PLACE_HFSINV_376_252/Y (INVX1_LVT)                                    0.02      0.02      2.75 r ~
+  PLACE_HFSNET_210 (net)                               3      3.91
+  id_stage_i/U601/A1 (NAND3X0_HVT)                                      0.02      0.00      2.75 r
+  id_stage_i/U601/Y (NAND3X0_HVT)                                       0.23      0.16      2.91 f ~
+  id_stage_i/pc_mux_o[2] (net)                         5      7.97
+  if_stage_i/U402/A (INVX0_HVT)                                         0.23      0.00      2.91 f
+  if_stage_i/U402/Y (INVX0_HVT)                                         0.10      0.06      2.97 r ~
+  if_stage_i/n353 (net)                                3      3.33
+  if_stage_i/U224/A1 (AND3X4_HVT)                                       0.10      0.00      2.97 r
+  if_stage_i/U224/Y (AND3X4_HVT)                                        0.07      0.12      3.09 r ~
+  if_stage_i/n549 (net)                               17     19.09
+  if_stage_i/U187/A1 (AOI22X2_HVT)                                      0.07      0.00      3.09 r
+  if_stage_i/U187/Y (AOI22X2_HVT)                                       0.02      0.09      3.18 f ~
+  if_stage_i/n307 (net)                                1      1.04
+  if_stage_i/U153/A1 (NAND3X2_HVT)                                      0.02      0.00      3.18 f
+  if_stage_i/U153/Y (NAND3X2_HVT)                                       0.04      0.07      3.26 r ~
+  if_stage_i/n308 (net)                                1     14.41
+  if_stage_i/U111/A2 (AO22X1_HVT)                                       0.04      0.00      3.26 r
+  if_stage_i/U111/Y (AO22X1_HVT)                                        0.02      0.07      3.33 r ~
+  if_stage_i/n309 (net)                                1      1.15
+  if_stage_i/U74/A2 (OR2X1_HVT)                                         0.02      0.00      3.33 r
+  if_stage_i/U74/Y (OR2X1_HVT)                                          0.04      0.06      3.38 r ~
+  if_stage_i/instr_addr_o[3] (net)                     2      7.67
+  instr_addr_o[3] (out)                                                 0.03      0.00      3.38 r
+  data arrival time                                                                         3.38
+
+  clock clk_i (rise edge)                                                        20.00     20.00
+  clock network delay (ideal)                                                     0.10     20.10
+  clock uncertainty                                                              -0.35     19.75
+  output external delay                                                          -2.00     17.75
+  data required time                                                                       17.75
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                       17.75
+  data arrival time                                                                        -3.38
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              14.36
+
+
+1

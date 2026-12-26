@@ -1,0 +1,6 @@
+Error: There is no library found on the search path. (PTECO-003)
+ ( WC )
+Error: There is no library found on the search path. (PTECO-003)
+ ( WC )
+Error: Cannot open file '/mnt/hgfs/R4/RISCV/qor/dmsa/eco.tcl' for writing. (PTIO-1)
+ ( BC WC )

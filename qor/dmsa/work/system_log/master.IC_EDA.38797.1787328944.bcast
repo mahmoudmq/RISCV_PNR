@@ -1,0 +1,7 @@
+# Master Broadcast File
+time 1787328944
+pid 38797
+log /home/ICer/ASIC/RISCV/qor/dmsa/work/system_log/master.IC_EDA.38797.log
+tcp 192.168.122.1:42462
+wlog /dev/null
+wlog /dev/null

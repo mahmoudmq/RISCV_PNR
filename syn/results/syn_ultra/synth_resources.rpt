@@ -1,0 +1,55 @@
+ 
+****************************************
+Report : resources
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Thu Jul 30 06:10:38 2026
+****************************************
+
+
+Resource Report for this hierarchy in file
+        /home/ICer/ASIC/RISCV/rtl/riscv-master/riscv_core.sv
+=============================================================================
+| Cell           | Module         | Parameters | Contained Operations       |
+=============================================================================
+| add_x_66       | DW01_inc       | width=32   | cs_registers_i/add_377 (cs_registers.sv:377) |
+| DP_OP_242J3_122_3691            |            |                            |
+|                | DP_OP_242J3_122_3691 |      |                            |
+=============================================================================
+
+Datapath Report for DP_OP_242J3_122_3691
+==============================================================================
+| Cell                 | Contained Operations                                |
+==============================================================================
+| DP_OP_242J3_122_3691 | load_store_unit_i/mult_add_463_aco (load_store_unit.sv:463) |
+               | load_store_unit_i/add_463_aco (load_store_unit.sv:463) |
+                    | load_store_unit_i/sub_150 (load_store_unit.sv:150)  |
+==============================================================================
+
+==============================================================================
+|       |      | Data     |       |                                          |
+| Var   | Type | Class    | Width | Expression                               |
+==============================================================================
+| I1    | PI   | Unsigned | 32    |                                          |
+| I2    | PI   | Unsigned | 1     |                                          |
+| I3    | PI   | Unsigned | 32    |                                          |
+| I4    | PI   | Unsigned | 2     |                                          |
+| T42   | IFO  | Unsigned | 32    | I1 * I2 (load_store_unit.sv:463)         |
+| T166  | IFO  | Signed   | 2     | O1[1:0]                                  |
+| O1    | PO   | Unsigned | 32    | I3 + T42 (load_store_unit.sv:463)        |
+| O2    | PO   | Signed   | 2     | T166 - I4 (load_store_unit.sv:150)       |
+==============================================================================
+
+
+Implementation Report
+===============================================================================
+|                    |                  | Current            | Set            |
+| Cell               | Module           | Implementation     | Implementation |
+===============================================================================
+| add_x_66           | DW01_inc         | apparch (area)     |                |
+| DP_OP_242J3_122_3691                  |                    |                |
+|                    | DP_OP_242J3_122_3691 | str (area,speed)                |
+|                    |                  | mult_arch: and     |                |
+===============================================================================
+
+1

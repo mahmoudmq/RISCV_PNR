@@ -1,0 +1,61 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Thu Jul 30 06:10:38 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32hvt_ss0p75vn40c (File: /home/ICer/ASIC/RISCV/pdk/dbs/hvt/saed32hvt_ss0p75vn40c.db)
+
+
+Operating Conditions: ss0p75vn40c   Library: saed32hvt_ss0p75vn40c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+riscv_core             140000            saed32hvt_ss0p75vn40c
+riscv_if_stage_N_HWLP2_RDATA_WIDTH32_SUPPORT_COMPRESS1
+                       8000              saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2 35000             saed32hvt_ss0p75vn40c
+riscv_ex_stage         35000             saed32hvt_ss0p75vn40c
+riscv_register_file    35000             saed32hvt_ss0p75vn40c
+riscv_alu              16000             saed32hvt_ss0p75vn40c
+riscv_mult             35000             saed32hvt_ss0p75vn40c
+riscv_fetch_fifo       8000              saed32hvt_ss0p75vn40c
+
+
+Global Operating Voltage = 0.75 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+  Cell Internal Power  = 394.7447 uW   (92%)
+  Net Switching Power  =  33.0707 uW    (8%)
+                         ---------
+Total Dynamic Power    = 427.8154 uW  (100%)
+
+Cell Leakage Power     = 480.4478 nW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network  -1.5583e-01           27.8213           19.8638           27.6655 (   6.46%)
+register         389.4714            0.3608        1.5773e+05          389.9907  (  91.06%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      5.4289            4.8886        3.2270e+05           10.6401  (   2.48%)
+--------------------------------------------------------------------------------------------------
+Total            394.7444 uW        33.0707 uW     4.8045e+05 pW       428.2964 uW
+1

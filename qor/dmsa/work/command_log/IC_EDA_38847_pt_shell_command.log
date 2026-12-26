@@ -1,0 +1,3081 @@
+#@ # 
+#@ # Running pt_shell Version O-2018.06-SP1 for linux64 -- Jul 19, 2018
+#@ # Date:   Sat Aug 22 00:15:46 2026
+#@ # Run by: ICer@IC_EDA
+#@ 
+
+source /home/synopsys/pts/O-2018.06-SP1/admin/setup/.synopsys_pt.setup
+#@ # -- Starting source /home/synopsys/pts/O-2018.06-SP1/admin/setup/.synopsys_pt.setup
+
+#@ #
+#@ # .synopsys_pt.setup: Initialization File for PrimeTime
+#@ #
+#@ 
+#@ 
+#@ #
+#@ # Enable stack trace output on fatal.  Not available for all architectures.
+#@ #
+#@ if { $sh_arch == "sparcOS5" || $sh_arch == "hpux10" ||      $sh_arch == "hp32" || $sh_arch == "linux" } {
+#@   set_unix_variable SYNOPSYS_TRACE ""
+#@ }
+#@ 
+#@ #
+#@ # Variable settings
+#@ #
+#@ 
+#@ #
+#@ # Synopsys strongly recommends that you use new variable message
+#@ # tracing for debugging purposes only.
+#@ #
+#@ set sh_new_variable_message true
+#@ 
+#@ #
+#@ # Synopsys strongly recommends that you uncomment the following command
+#@ # in order to set sh_command_abbrev_mode to the value "Command-Line-Only".
+#@ # Command abbreviation is intended as an interactive convenience.  Using
+#@ # abbreviations in scripts can cause commands to fail in subsequent releases.
+#@ # 
+#@ #set sh_command_abbrev_mode "Command-Line-Only"
+#@ 
+#@ #
+#@ # Some useful aliases
+#@ #
+#@ alias list_commands		help
+#@ alias report_constraints	report_constraint
+#@ alias report_clocks		report_clock
+#@ 
+#@ #
+#@ # The alias for get_clock was added when get_clock_network_objects
+#@ # was introduced, as it conflicts with get_clocks (and get_clock is a
+#@ # typical abbreviation for get_clocks)
+#@ #
+#@ alias get_clock get_clocks
+#@ 
+#@ 
+#@ #
+#@ #
+#@ # The alias of q to quit is commented out.  Remove the comment 
+#@ # character if you want this alias.  Some users find that having 
+#@ # this particular alias causes problems when mixed with page-mode
+#@ # for reports - an accidental repeated 'q' not only cancels the
+#@ # output but exits the tool.
+#@ #
+#@ #alias q quit
+#@ 
+#@ # -- End source /home/synopsys/pts/O-2018.06-SP1/admin/setup/.synopsys_pt.setup
+
+#@ # -- Starting source /home/synopsys/pts/O-2018.06-SP1/auxx/tcllib/lib/itcl4.0.2/itcl.tcl
+
+#@ #
+#@ # itcl.tcl
+#@ # ----------------------------------------------------------------------
+#@ # Invoked automatically upon startup to customize the interpreter
+#@ # for [incr Tcl].
+#@ # ----------------------------------------------------------------------
+#@ #   AUTHOR:  Michael J. McLennan
+#@ #            Bell Labs Innovations for Lucent Technologies
+#@ #            mmclennan@lucent.com
+#@ #            http://www.tcltk.com/itcl
+#@ # ----------------------------------------------------------------------
+#@ #            Copyright (c) 1993-1998  Lucent Technologies, Inc.
+#@ # ======================================================================
+#@ # See the file "license.terms" for information on usage and
+#@ # redistribution of this file, and for a DISCLAIMER OF ALL WARRANTIES.
+#@ 
+#@ proc ::itcl::delete_helper { name args } {
+#@     ::itcl::delete object $name
+#@ }
+#@ 
+#@ # ----------------------------------------------------------------------
+#@ #  USAGE:  local <className> <objName> ?<arg> <arg>...?
+#@ #
+#@ #  Creates a new object called <objName> in class <className>, passing
+#@ #  the remaining <arg>'s to the constructor.  Unlike the usual
+#@ #  [incr Tcl] objects, however, an object created by this procedure
+#@ #  will be automatically deleted when the local call frame is destroyed.
+#@ #  This command is useful for creating objects that should only remain
+#@ #  alive until a procedure exits.
+#@ # ----------------------------------------------------------------------
+#@ proc ::itcl::local {class name args} {
+#@     set ptr [uplevel [list $class $name] $args]
+#@     uplevel [list set itcl-local-$ptr $ptr]
+#@     set cmd [uplevel namespace which -command $ptr]
+#@     uplevel [list trace variable itcl-local-$ptr u         "::itcl::delete_helper $cmd"]
+#@     return $ptr
+#@ }
+#@ 
+#@ # ----------------------------------------------------------------------
+#@ # auto_mkindex
+#@ # ----------------------------------------------------------------------
+#@ # Define Itcl commands that will be recognized by the auto_mkindex
+#@ # parser in Tcl...
+#@ #
+#@ 
+#@ #
+#@ # USAGE:  itcl::class name body
+#@ # Adds an entry for the given class declaration.
+#@ #
+#@ foreach __cmd {itcl::class class itcl::type type ictl::widget widget itcl::widgetadaptor widgetadaptor itcl::extendedclass extendedclass} {
+#@     auto_mkindex_parser::command $__cmd {name body} {
+#@ 	variable index
+#@ 	variable scriptFile
+#@ 	append index "set [list auto_index([fullname $name])]"
+#@ 	append index " \[list source \[file join \$dir [list $scriptFile]\]\]\n"
+#@ 
+#@ 	variable parser
+#@ 	variable contextStack
+#@ 	set contextStack [linsert $contextStack 0 $name]
+#@ 	$parser eval $body
+#@ 	set contextStack [lrange $contextStack 1 end]
+#@     }
+#@ }
+#@ # -- Starting source /home/synopsys/pts/O-2018.06-SP1/auxx/tcllib/lib/tcl8.6/auto.tcl
+
+#@ # auto.tcl --
+#@ #
+#@ # utility procs formerly in init.tcl dealing with auto execution of commands
+#@ # and can be auto loaded themselves.
+#@ #
+#@ # Copyright (c) 1991-1993 The Regents of the University of California.
+#@ # Copyright (c) 1994-1998 Sun Microsystems, Inc.
+#@ #
+#@ # See the file "license.terms" for information on usage and redistribution of
+#@ # this file, and for a DISCLAIMER OF ALL WARRANTIES.
+#@ #
+#@ 
+#@ # auto_reset --
+#@ #
+#@ # Destroy all cached information for auto-loading and auto-execution, so that
+#@ # the information gets recomputed the next time it's needed.  Also delete any
+#@ # commands that are listed in the auto-load index.
+#@ #
+#@ # Arguments:
+#@ # None.
+#@ 
+#@ proc auto_reset {} {
+#@     global auto_execs auto_index auto_path
+#@     if {[array exists auto_index]} {
+#@ 	foreach cmdName [array names auto_index] {
+#@ 	    set fqcn [namespace which $cmdName]
+#@ 	    if {$fqcn eq ""} {
+#@ 		continue
+#@ 	    }
+#@ 	    rename $fqcn {}
+#@ 	}
+#@     }
+#@     unset -nocomplain auto_execs auto_index ::tcl::auto_oldpath
+#@     if {[catch {llength $auto_path}]} {
+#@ 	set auto_path [list [info library]]
+#@     } elseif {[info library] ni $auto_path} {
+#@ 	lappend auto_path [info library]
+#@     }
+#@ }
+#@ 
+#@ # tcl_findLibrary --
+#@ #
+#@ #	This is a utility for extensions that searches for a library directory
+#@ #	using a canonical searching algorithm. A side effect is to source the
+#@ #	initialization script and set a global library variable.
+#@ #
+#@ # Arguments:
+#@ # 	basename	Prefix of the directory name, (e.g., "tk")
+#@ #	version		Version number of the package, (e.g., "8.0")
+#@ #	patch		Patchlevel of the package, (e.g., "8.0.3")
+#@ #	initScript	Initialization script to source (e.g., tk.tcl)
+#@ #	enVarName	environment variable to honor (e.g., TK_LIBRARY)
+#@ #	varName		Global variable to set when done (e.g., tk_library)
+#@ 
+#@ proc tcl_findLibrary {basename version patch initScript enVarName varName} {
+#@     upvar #0 $varName the_library
+#@     global auto_path env tcl_platform
+#@ 
+#@     set dirs {}
+#@     set errors {}
+#@ 
+#@     # The C application may have hardwired a path, which we honor
+#@ 
+#@     if {[info exists the_library] && $the_library ne ""} {
+#@ 	lappend dirs $the_library
+#@     } else {
+#@ 	# Do the canonical search
+#@ 
+#@ 	# 1. From an environment variable, if it exists.  Placing this first
+#@ 	#    gives the end-user ultimate control to work-around any bugs, or
+#@ 	#    to customize.
+#@ 
+#@         if {[info exists env($enVarName)]} {
+#@             lappend dirs $env($enVarName)
+#@         }
+#@ 
+#@ 	# 2. In the package script directory registered within the
+#@ 	#    configuration of the package itself.
+#@ 
+#@ 	catch {
+#@ 	    lappend dirs [::${basename}::pkgconfig get scriptdir,runtime]
+#@ 	}
+#@ 
+#@ 	# 3. Relative to auto_path directories.  This checks relative to the
+#@ 	# Tcl library as well as allowing loading of libraries added to the
+#@ 	# auto_path that is not relative to the core library or binary paths.
+#@ 	foreach d $auto_path {
+#@ 	    lappend dirs [file join $d $basename$version]
+#@ 	    if {$tcl_platform(platform) eq "unix"
+#@ 		    && $tcl_platform(os) eq "Darwin"} {
+#@ 		# 4. On MacOSX, check the Resources/Scripts subdir too
+#@ 		lappend dirs [file join $d $basename$version Resources Scripts]
+#@ 	    }
+#@ 	}
+#@ 
+#@ 	# 3. Various locations relative to the executable
+#@ 	# ../lib/foo1.0		(From bin directory in install hierarchy)
+#@ 	# ../../lib/foo1.0	(From bin/arch directory in install hierarchy)
+#@ 	# ../library		(From unix directory in build hierarchy)
+#@ 	#
+#@ 	# Remaining locations are out of date (when relevant, they ought to be
+#@ 	# covered by the $::auto_path seach above) and disabled.
+#@ 	#
+#@ 	# ../../library		(From unix/arch directory in build hierarchy)
+#@ 	# ../../foo1.0.1/library
+#@ 	#		(From unix directory in parallel build hierarchy)
+#@ 	# ../../../foo1.0.1/library
+#@ 	#		(From unix/arch directory in parallel build hierarchy)
+#@ 
+#@         set parentDir [file dirname [file dirname [info nameofexecutable]]]
+#@         set grandParentDir [file dirname $parentDir]
+#@         lappend dirs [file join $parentDir lib $basename$version]
+#@         lappend dirs [file join $grandParentDir lib $basename$version]
+#@         lappend dirs [file join $parentDir library]
+#@ 	if {0} {
+#@ 	    lappend dirs [file join $grandParentDir library]
+#@ 	    lappend dirs [file join $grandParentDir $basename$patch library]
+#@ 	    lappend dirs [file join [file dirname $grandParentDir] 			      $basename$patch library]
+#@ 	}
+#@     }
+#@     # uniquify $dirs in order
+#@     array set seen {}
+#@     foreach i $dirs {
+#@ 	# Take note that the [file normalize] below has been noted to cause
+#@ 	# difficulties for the freewrap utility.  See Bug 1072136.  Until
+#@ 	# freewrap resolves the matter, one might work around the problem by
+#@ 	# disabling that branch.
+#@ 	if {[interp issafe]} {
+#@ 	    set norm $i
+#@ 	} else {
+#@ 	    set norm [file normalize $i]
+#@ 	}
+#@ 	if {[info exists seen($norm)]} {
+#@ 	    continue
+#@ 	}
+#@ 	set seen($norm) {}
+#@ 	lappend uniqdirs $i
+#@     }
+#@     set dirs $uniqdirs
+#@     foreach i $dirs {
+#@         set the_library $i
+#@         set file [file join $i $initScript]
+#@ 
+#@ 	# source everything when in a safe interpreter because we have a
+#@ 	# source command, but no file exists command
+#@ 
+#@         if {[interp issafe] || [file exists $file]} {
+#@             if {![catch {uplevel #0 [list source $file]} msg opts]} {
+#@                 return
+#@             }
+#@ 	    append errors "$file: $msg\n"
+#@ 	    append errors [dict get $opts -errorinfo]\n
+#@         }
+#@     }
+#@     unset -nocomplain the_library
+#@     set msg "Can't find a usable $initScript in the following directories: \n"
+#@     append msg "    $dirs\n\n"
+#@     append msg "$errors\n\n"
+#@     append msg "This probably means that $basename wasn't installed properly.\n"
+#@     error $msg
+#@ }
+#@ 
+#@ 
+#@ # ----------------------------------------------------------------------
+#@ # auto_mkindex
+#@ # ----------------------------------------------------------------------
+#@ # The following procedures are used to generate the tclIndex file from Tcl
+#@ # source files.  They use a special safe interpreter to parse Tcl source
+#@ # files, writing out index entries as "proc" commands are encountered.  This
+#@ # implementation won't work in a safe interpreter, since a safe interpreter
+#@ # can't create the special parser and mess with its commands.
+#@ 
+#@ if {[interp issafe]} {
+#@     return	;# Stop sourcing the file here
+#@ }
+#@ 
+#@ # auto_mkindex --
+#@ # Regenerate a tclIndex file from Tcl source files.  Takes as argument the
+#@ # name of the directory in which the tclIndex file is to be placed, followed
+#@ # by any number of glob patterns to use in that directory to locate all of the
+#@ # relevant files.
+#@ #
+#@ # Arguments:
+#@ # dir -		Name of the directory in which to create an index.
+#@ 
+#@ # args -	Any number of additional arguments giving the names of files
+#@ #		within dir.  If no additional are given auto_mkindex will look
+#@ #		for *.tcl.
+#@ 
+#@ proc auto_mkindex {dir args} {
+#@     if {[interp issafe]} {
+#@         error "can't generate index within safe interpreter"
+#@     }
+#@ 
+#@     set oldDir [pwd]
+#@     cd $dir
+#@ 
+#@     append index "# Tcl autoload index file, version 2.0\n"
+#@     append index "# This file is generated by the \"auto_mkindex\" command\n"
+#@     append index "# and sourced to set up indexing information for one or\n"
+#@     append index "# more commands.  Typically each line is a command that\n"
+#@     append index "# sets an element in the auto_index array, where the\n"
+#@     append index "# element name is the name of a command and the value is\n"
+#@     append index "# a script that loads the command.\n\n"
+#@     if {![llength $args]} {
+#@ 	set args *.tcl
+#@     }
+#@ 
+#@     auto_mkindex_parser::init
+#@     foreach file [glob -- {*}$args] {
+#@ 	try {
+#@ 	    append index [auto_mkindex_parser::mkindex $file]
+#@ 	} on error {msg opts} {
+#@ 	    cd $oldDir
+#@ 	    return -options $opts $msg
+#@ 	}
+#@     }
+#@     auto_mkindex_parser::cleanup
+#@ 
+#@     set fid [open "tclIndex" w]
+#@     puts -nonewline $fid $index
+#@     close $fid
+#@     cd $oldDir
+#@ }
+#@ 
+#@ # Original version of auto_mkindex that just searches the source code for
+#@ # "proc" at the beginning of the line.
+#@ 
+#@ proc auto_mkindex_old {dir args} {
+#@     set oldDir [pwd]
+#@     cd $dir
+#@     set dir [pwd]
+#@     append index "# Tcl autoload index file, version 2.0\n"
+#@     append index "# This file is generated by the \"auto_mkindex\" command\n"
+#@     append index "# and sourced to set up indexing information for one or\n"
+#@     append index "# more commands.  Typically each line is a command that\n"
+#@     append index "# sets an element in the auto_index array, where the\n"
+#@     append index "# element name is the name of a command and the value is\n"
+#@     append index "# a script that loads the command.\n\n"
+#@     if {![llength $args]} {
+#@ 	set args *.tcl
+#@     }
+#@     foreach file [glob -- {*}$args] {
+#@ 	set f ""
+#@ 	set error [catch {
+#@ 	    set f [open $file]
+#@ 	    while {[gets $f line] >= 0} {
+#@ 		if {[regexp {^proc[ 	]+([^ 	]*)} $line match procName]} {
+#@ 		    set procName [lindex [auto_qualify $procName "::"] 0]
+#@ 		    append index "set [list auto_index($procName)]"
+#@ 		    append index " \[list source \[file join \$dir [list $file]\]\]\n"
+#@ 		}
+#@ 	    }
+#@ 	    close $f
+#@ 	} msg opts]
+#@ 	if {$error} {
+#@ 	    catch {close $f}
+#@ 	    cd $oldDir
+#@ 	    return -options $opts $msg
+#@ 	}
+#@     }
+#@     set f ""
+#@     set error [catch {
+#@ 	set f [open tclIndex w]
+#@ 	puts -nonewline $f $index
+#@ 	close $f
+#@ 	cd $oldDir
+#@     } msg opts]
+#@     if {$error} {
+#@ 	catch {close $f}
+#@ 	cd $oldDir
+#@ 	error $msg $info $code
+#@ 	return -options $opts $msg
+#@     }
+#@ }
+#@ 
+#@ # Create a safe interpreter that can be used to parse Tcl source files
+#@ # generate a tclIndex file for autoloading.  This interp contains commands for
+#@ # things that need index entries.  Each time a command is executed, it writes
+#@ # an entry out to the index file.
+#@ 
+#@ namespace eval auto_mkindex_parser {
+#@     variable parser ""          ;# parser used to build index
+#@     variable index ""           ;# maintains index as it is built
+#@     variable scriptFile ""      ;# name of file being processed
+#@     variable contextStack ""    ;# stack of namespace scopes
+#@     variable imports ""         ;# keeps track of all imported cmds
+#@     variable initCommands       ;# list of commands that create aliases
+#@     if {![info exists initCommands]} {
+#@ 	set initCommands [list]
+#@     }
+#@ 
+#@     proc init {} {
+#@ 	variable parser
+#@ 	variable initCommands
+#@ 
+#@ 	if {![interp issafe]} {
+#@ 	    set parser [interp create -safe]
+#@ 	    $parser hide info
+#@ 	    $parser hide rename
+#@ 	    $parser hide proc
+#@ 	    $parser hide namespace
+#@ 	    $parser hide eval
+#@ 	    $parser hide puts
+#@ 	    foreach ns [$parser invokehidden namespace children ::] {
+#@ 		# MUST NOT DELETE "::tcl" OR BAD THINGS HAPPEN!
+#@ 		if {$ns eq "::tcl"} continue
+#@ 		$parser invokehidden namespace delete $ns
+#@ 	    }
+#@ 	    foreach cmd [$parser invokehidden info commands ::*] {
+#@ 		$parser invokehidden rename $cmd {}
+#@ 	    }
+#@ 	    $parser invokehidden proc unknown {args} {}
+#@ 
+#@ 	    # We'll need access to the "namespace" command within the
+#@ 	    # interp.  Put it back, but move it out of the way.
+#@ 
+#@ 	    $parser expose namespace
+#@ 	    $parser invokehidden rename namespace _%@namespace
+#@ 	    $parser expose eval
+#@ 	    $parser invokehidden rename eval _%@eval
+#@ 
+#@ 	    # Install all the registered psuedo-command implementations
+#@ 
+#@ 	    foreach cmd $initCommands {
+#@ 		eval $cmd
+#@ 	    }
+#@ 	}
+#@     }
+#@     proc cleanup {} {
+#@ 	variable parser
+#@ 	interp delete $parser
+#@ 	unset parser
+#@     }
+#@ }
+#@ 
+#@ # auto_mkindex_parser::mkindex --
+#@ #
+#@ # Used by the "auto_mkindex" command to create a "tclIndex" file for the given
+#@ # Tcl source file.  Executes the commands in the file, and handles things like
+#@ # the "proc" command by adding an entry for the index file.  Returns a string
+#@ # that represents the index file.
+#@ #
+#@ # Arguments:
+#@ #	file	Name of Tcl source file to be indexed.
+#@ 
+#@ proc auto_mkindex_parser::mkindex {file} {
+#@     variable parser
+#@     variable index
+#@     variable scriptFile
+#@     variable contextStack
+#@     variable imports
+#@ 
+#@     set scriptFile $file
+#@ 
+#@     set fid [open $file]
+#@     set contents [read $fid]
+#@     close $fid
+#@ 
+#@     # There is one problem with sourcing files into the safe interpreter:
+#@     # references like "$x" will fail since code is not really being executed
+#@     # and variables do not really exist.  To avoid this, we replace all $ with
+#@     # \0 (literally, the null char) later, when getting proc names we will
+#@     # have to reverse this replacement, in case there were any $ in the proc
+#@     # name.  This will cause a problem if somebody actually tries to have a \0
+#@     # in their proc name.  Too bad for them.
+#@     set contents [string map [list \$ \0] $contents]
+#@ 
+#@     set index ""
+#@     set contextStack ""
+#@     set imports ""
+#@ 
+#@     $parser eval $contents
+#@ 
+#@     foreach name $imports {
+#@         catch {$parser eval [list _%@namespace forget $name]}
+#@     }
+#@     return $index
+#@ }
+#@ 
+#@ # auto_mkindex_parser::hook command
+#@ #
+#@ # Registers a Tcl command to evaluate when initializing the slave interpreter
+#@ # used by the mkindex parser.  The command is evaluated in the master
+#@ # interpreter, and can use the variable auto_mkindex_parser::parser to get to
+#@ # the slave
+#@ 
+#@ proc auto_mkindex_parser::hook {cmd} {
+#@     variable initCommands
+#@ 
+#@     lappend initCommands $cmd
+#@ }
+#@ 
+#@ # auto_mkindex_parser::slavehook command
+#@ #
+#@ # Registers a Tcl command to evaluate when initializing the slave interpreter
+#@ # used by the mkindex parser.  The command is evaluated in the slave
+#@ # interpreter.
+#@ 
+#@ proc auto_mkindex_parser::slavehook {cmd} {
+#@     variable initCommands
+#@ 
+#@     # The $parser variable is defined to be the name of the slave interpreter
+#@     # when this command is used later.
+#@ 
+#@     lappend initCommands "\$parser eval [list $cmd]"
+#@ }
+#@ 
+#@ # auto_mkindex_parser::command --
+#@ #
+#@ # Registers a new command with the "auto_mkindex_parser" interpreter that
+#@ # parses Tcl files.  These commands are fake versions of things like the
+#@ # "proc" command.  When you execute them, they simply write out an entry to a
+#@ # "tclIndex" file for auto-loading.
+#@ #
+#@ # This procedure allows extensions to register their own commands with the
+#@ # auto_mkindex facility.  For example, a package like [incr Tcl] might
+#@ # register a "class" command so that class definitions could be added to a
+#@ # "tclIndex" file for auto-loading.
+#@ #
+#@ # Arguments:
+#@ #	name 	Name of command recognized in Tcl files.
+#@ #	arglist	Argument list for command.
+#@ #	body 	Implementation of command to handle indexing.
+#@ 
+#@ proc auto_mkindex_parser::command {name arglist body} {
+#@     hook [list auto_mkindex_parser::commandInit $name $arglist $body]
+#@ }
+#@ 
+#@ # auto_mkindex_parser::commandInit --
+#@ #
+#@ # This does the actual work set up by auto_mkindex_parser::command. This is
+#@ # called when the interpreter used by the parser is created.
+#@ #
+#@ # Arguments:
+#@ #	name 	Name of command recognized in Tcl files.
+#@ #	arglist	Argument list for command.
+#@ #	body 	Implementation of command to handle indexing.
+#@ 
+#@ proc auto_mkindex_parser::commandInit {name arglist body} {
+#@     variable parser
+#@ 
+#@     set ns [namespace qualifiers $name]
+#@     set tail [namespace tail $name]
+#@     if {$ns eq ""} {
+#@         set fakeName [namespace current]::_%@fake_$tail
+#@     } else {
+#@         set fakeName [namespace current]::[string map {:: _} _%@fake_$name]
+#@     }
+#@     proc $fakeName $arglist $body
+#@ 
+#@     # YUK!  Tcl won't let us alias fully qualified command names, so we can't
+#@     # handle names like "::itcl::class".  Instead, we have to build procs with
+#@     # the fully qualified names, and have the procs point to the aliases.
+#@ 
+#@     if {[string match *::* $name]} {
+#@         set exportCmd [list _%@namespace export [namespace tail $name]]
+#@         $parser eval [list _%@namespace eval $ns $exportCmd]
+#@ 
+#@ 	# The following proc definition does not work if you want to tolerate
+#@ 	# space or something else diabolical in the procedure name, (i.e.,
+#@ 	# space in $alias). The following does not work:
+#@ 	#   "_%@eval {$alias} \$args"
+#@ 	# because $alias gets concat'ed to $args.  The following does not work
+#@ 	# because $cmd is somehow undefined
+#@ 	#   "set cmd {$alias} \; _%@eval {\$cmd} \$args"
+#@ 	# A gold star to someone that can make test autoMkindex-3.3 work
+#@ 	# properly
+#@ 
+#@         set alias [namespace tail $fakeName]
+#@         $parser invokehidden proc $name {args} "_%@eval {$alias} \$args"
+#@         $parser alias $alias $fakeName
+#@     } else {
+#@         $parser alias $name $fakeName
+#@     }
+#@     return
+#@ }
+#@ 
+#@ # auto_mkindex_parser::fullname --
+#@ #
+#@ # Used by commands like "proc" within the auto_mkindex parser.  Returns the
+#@ # qualified namespace name for the "name" argument.  If the "name" does not
+#@ # start with "::", elements are added from the current namespace stack to
+#@ # produce a qualified name.  Then, the name is examined to see whether or not
+#@ # it should really be qualified.  If the name has more than the leading "::",
+#@ # it is returned as a fully qualified name.  Otherwise, it is returned as a
+#@ # simple name.  That way, the Tcl autoloader will recognize it properly.
+#@ #
+#@ # Arguments:
+#@ # name -		Name that is being added to index.
+#@ 
+#@ proc auto_mkindex_parser::fullname {name} {
+#@     variable contextStack
+#@ 
+#@     if {![string match ::* $name]} {
+#@         foreach ns $contextStack {
+#@             set name "${ns}::$name"
+#@             if {[string match ::* $name]} {
+#@                 break
+#@             }
+#@         }
+#@     }
+#@ 
+#@     if {[namespace qualifiers $name] eq ""} {
+#@         set name [namespace tail $name]
+#@     } elseif {![string match ::* $name]} {
+#@         set name "::$name"
+#@     }
+#@ 
+#@     # Earlier, mkindex replaced all $'s with \0.  Now, we have to reverse that
+#@     # replacement.
+#@     return [string map [list \0 \$] $name]
+#@ }
+#@ 
+#@ # auto_mkindex_parser::indexEntry --
+#@ #
+#@ # Used by commands like "proc" within the auto_mkindex parser to add a
+#@ # correctly-quoted entry to the index. This is shared code so it is done
+#@ # *right*, in one place.
+#@ #
+#@ # Arguments:
+#@ # name -		Name that is being added to index.
+#@ 
+#@ proc auto_mkindex_parser::indexEntry {name} {
+#@     variable index
+#@     variable scriptFile
+#@ 
+#@     # We convert all metacharacters to their backslashed form, and pre-split
+#@     # the file name that we know about (which will be a proper list, and so
+#@     # correctly quoted).
+#@ 
+#@     set name [string range [list \}[fullname $name]] 2 end]
+#@     set filenameParts [file split $scriptFile]
+#@ 
+#@     append index [format 	    {set auto_index(%s) [list source [file join $dir %s]]%s} 	    $name $filenameParts \n]
+#@     return
+#@ }
+#@ 
+#@ if {[llength $::auto_mkindex_parser::initCommands]} {
+#@     return
+#@ }
+#@ 
+#@ # Register all of the procedures for the auto_mkindex parser that will build
+#@ # the "tclIndex" file.
+#@ 
+#@ # AUTO MKINDEX:  proc name arglist body
+#@ # Adds an entry to the auto index list for the given procedure name.
+#@ 
+#@ auto_mkindex_parser::command proc {name args} {
+#@     indexEntry $name
+#@ }
+#@ 
+#@ # Conditionally add support for Tcl byte code files.  There are some tricky
+#@ # details here.  First, we need to get the tbcload library initialized in the
+#@ # current interpreter.  We cannot load tbcload into the slave until we have
+#@ # done so because it needs access to the tcl_patchLevel variable.  Second,
+#@ # because the package index file may defer loading the library until we invoke
+#@ # a command, we need to explicitly invoke auto_load to force it to be loaded.
+#@ # This should be a noop if the package has already been loaded
+#@ 
+#@ auto_mkindex_parser::hook {
+#@     try {
+#@ 	package require tbcload
+#@     } on error {} {
+#@ 	# OK, don't have it so do nothing
+#@     } on ok {} {
+#@ 	if {[namespace which -command tbcload::bcproc] eq ""} {
+#@ 	    auto_load tbcload::bcproc
+#@ 	}
+#@         if {[info commands load] == "load"} {
+#@ 	    load {} tbcload $auto_mkindex_parser::parser
+#@         }
+#@ 
+#@ 	# AUTO MKINDEX:  tbcload::bcproc name arglist body
+#@ 	# Adds an entry to the auto index list for the given pre-compiled
+#@ 	# procedure name.
+#@ 
+#@ 	auto_mkindex_parser::commandInit tbcload::bcproc {name args} {
+#@ 	    indexEntry $name
+#@ 	}
+#@     }
+#@ }
+#@ 
+#@ # AUTO MKINDEX:  namespace eval name command ?arg arg...?
+#@ # Adds the namespace name onto the context stack and evaluates the associated
+#@ # body of commands.
+#@ #
+#@ # AUTO MKINDEX:  namespace import ?-force? pattern ?pattern...?
+#@ # Performs the "import" action in the parser interpreter.  This is important
+#@ # for any commands contained in a namespace that affect the index.  For
+#@ # example, a script may say "itcl::class ...", or it may import "itcl::*" and
+#@ # then say "class ...".  This procedure does the import operation, but keeps
+#@ # track of imported patterns so we can remove the imports later.
+#@ 
+#@ auto_mkindex_parser::command namespace {op args} {
+#@     switch -- $op {
+#@         eval {
+#@             variable parser
+#@             variable contextStack
+#@ 
+#@             set name [lindex $args 0]
+#@             set args [lrange $args 1 end]
+#@ 
+#@             set contextStack [linsert $contextStack 0 $name]
+#@ 	    $parser eval [list _%@namespace eval $name] $args
+#@             set contextStack [lrange $contextStack 1 end]
+#@         }
+#@         import {
+#@             variable parser
+#@             variable imports
+#@             foreach pattern $args {
+#@                 if {$pattern ne "-force"} {
+#@                     lappend imports $pattern
+#@                 }
+#@             }
+#@             catch {$parser eval "_%@namespace import $args"}
+#@         }
+#@ 	ensemble {
+#@ 	    variable parser
+#@ 	    variable contextStack
+#@ 	    if {[lindex $args 0] eq "create"} {
+#@ 		set name ::[join [lreverse $contextStack] ::]
+#@ 		catch {
+#@ 		    set name [dict get [lrange $args 1 end] -command]
+#@ 		    if {![string match ::* $name]} {
+#@ 			set name ::[join [lreverse $contextStack] ::]$name
+#@ 		    }
+#@ 		    regsub -all ::+ $name :: name
+#@ 		}
+#@ 		# create artifical proc to force an entry in the tclIndex
+#@ 		$parser eval [list ::proc $name {} {}]
+#@ 	    }
+#@ 	}
+#@     }
+#@ }
+#@ 
+#@ # AUTO MKINDEX:  oo::class create name ?definition?
+#@ # Adds an entry to the auto index list for the given class name.
+#@ auto_mkindex_parser::command oo::class {op name {body ""}} {
+#@     if {$op eq "create"} {
+#@ 	indexEntry $name
+#@     }
+#@ }
+#@ auto_mkindex_parser::command class {op name {body ""}} {
+#@     if {$op eq "create"} {
+#@ 	indexEntry $name
+#@     }
+#@ }
+#@ 
+#@ return
+#@ # -- End source /home/synopsys/pts/O-2018.06-SP1/auxx/tcllib/lib/tcl8.6/auto.tcl
+
+#@ 
+#@ #
+#@ # USAGE:  itcl::body name arglist body
+#@ # Adds an entry for the given method/proc body.
+#@ #
+#@ foreach __cmd {itcl::body body} {
+#@     auto_mkindex_parser::command $__cmd {name arglist body} {
+#@ 	variable index
+#@ 	variable scriptFile
+#@ 	append index "set [list auto_index([fullname $name])]"
+#@ 	append index " \[list source \[file join \$dir [list $scriptFile]\]\]\n"
+#@     }
+#@ }
+#@ 
+#@ #
+#@ # USAGE:  itcl::configbody name arglist body
+#@ # Adds an entry for the given method/proc body.
+#@ #
+#@ foreach __cmd {itcl::configbody configbody} {
+#@     auto_mkindex_parser::command $__cmd {name body} {
+#@ 	variable index
+#@ 	variable scriptFile
+#@ 	append index "set [list auto_index([fullname $name])]"
+#@ 	append index " \[list source \[file join \$dir [list $scriptFile]\]\]\n"
+#@     }
+#@ }
+#@ 
+#@ #
+#@ # USAGE:  ensemble name ?body?
+#@ # Adds an entry to the auto index list for the given ensemble name.
+#@ #
+#@ foreach __cmd {itcl::ensemble ensemble} {
+#@     auto_mkindex_parser::command $__cmd {name {body ""}} {
+#@ 	variable index
+#@ 	variable scriptFile
+#@ 	append index "set [list auto_index([fullname $name])]"
+#@ 	append index " \[list source \[file join \$dir [list $scriptFile]\]\]\n"
+#@     }
+#@ }
+#@ 
+#@ #
+#@ # USAGE:  public arg ?arg arg...?
+#@ #         protected arg ?arg arg...?
+#@ #         private arg ?arg arg...?
+#@ #
+#@ # Evaluates the arguments as commands, so we can recognize proc
+#@ # declarations within classes.
+#@ #
+#@ foreach __cmd {public protected private} {
+#@     auto_mkindex_parser::command $__cmd {args} {
+#@         variable parser
+#@         $parser eval $args
+#@     }
+#@ }
+#@ 
+#@ # SF bug #246 unset variable __cmd to avoid problems in user programs!!
+#@ unset __cmd
+#@ 
+#@ # ----------------------------------------------------------------------
+#@ # auto_import
+#@ # ----------------------------------------------------------------------
+#@ # This procedure overrides the usual "auto_import" function in the
+#@ # Tcl library.  It is invoked during "namespace import" to make see
+#@ # if the imported commands reside in an autoloaded library.  If so,
+#@ # stubs are created to represent the commands.  Executing a stub
+#@ # later on causes the real implementation to be autoloaded.
+#@ #
+#@ # Arguments -
+#@ # pattern	The pattern of commands being imported (like "foo::*")
+#@ #               a canonical namespace as returned by [namespace current]
+#@ 
+#@ proc auto_import {pattern} {
+#@     global auto_index
+#@ 
+#@     set ns [uplevel namespace current]
+#@     set patternList [auto_qualify $pattern $ns]
+#@ 
+#@     auto_load_index
+#@ 
+#@     foreach pattern $patternList {
+#@         foreach name [array names auto_index $pattern] {
+#@             if {"" == [info commands $name]} {
+#@                 ::itcl::import::stub create $name
+#@             }
+#@         }
+#@     }
+#@ }
+#@ # -- End source /home/synopsys/pts/O-2018.06-SP1/auxx/tcllib/lib/itcl4.0.2/itcl.tcl
+
+sh sync
+ current_design 
+ set_propagated_clock [all_clocks ] 
+#@ # -- Starting source /home/ICer/ASIC/RISCV/qor/dmsa/work/.eco_change.tcl.38797.0
+
+#@ size_cell {CTS_copt_h_inst_9892} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9875} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9874} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10398} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9888} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9893} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_225_905} {IBUFFX4_RVT}
+#@ size_cell {CTS_copt_h_inst_9824} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9852} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9842} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9831} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_2559} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9860} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10424} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9836} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9863} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9845} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9835} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9834} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9861} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9839} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9829} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9830} {DELLN2X2_RVT}
+#@ size_cell {CTS_copt_h_inst_10431} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10438} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9837} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9822} {DELLN2X2_RVT}
+#@ size_cell {CTS_copt_h_inst_9828} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9843} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9821} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9838} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9474} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9899} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U26} {NAND3X1_LVT}
+#@ size_cell {CTS_copt_h_inst_9442} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_652_746} {IBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_8954} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U412} {NAND3X1_LVT}
+#@ size_cell {CTS_copt_h_inst_10533} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9661} {DELLN1X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3621} {NBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_9095} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10518} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9900} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9047} {DELLN1X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8398} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_1082_903} {IBUFFX8_LVT}
+#@ size_cell {CTS_copt_h_inst_9957} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9898} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/CTS_copt_h_inst_9870} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9881} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/CTS_copt_h_inst_10578} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8921} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_1043} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1480} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1200} {DELLN1X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2829} {DELLN2X2_HVT}
+#@ size_cell {CTS_copt_h_inst_10795} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1228} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9923} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2538} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2311} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2046} {DELLN1X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3612} {DELLN2X2_LVT}
+#@ size_cell {PLACE_HFSINV_992_824} {IBUFFX2_LVT}
+#@ size_cell {id_stage_i/U2407} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1084} {NAND3X0_LVT}
+#@ size_cell {CTS_copt_h_inst_9423} {DELLN2X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8408} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_33_912} {INVX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1106} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U850} {NAND4X0_LVT}
+#@ size_cell {CTS_copt_h_inst_9873} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1078} {AND3X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1105} {NAND3X0_LVT}
+#@ size_cell {CTS_ZBUF_inst_8411} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9866} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1076} {NAND3X0_LVT}
+#@ size_cell {CTS_ZBUF_inst_10907} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2097} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2045} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1101} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2047} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2186} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3768} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2184} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2994} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3214} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3257} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2308} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1098} {AND3X1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3095} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1227} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3215} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2310} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3176} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3138} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2792} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3416} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2791} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1687} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2428} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2313} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/U262} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1063} {NOR2X1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3448} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8661} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2543} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_8757} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9975} {DELLN2X2_RVT}
+#@ size_cell {CTS_copt_h_inst_9181} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9969} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2347} {NOR3X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8886} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3736} {DELLN2X2_RVT}
+#@ size_cell {CTS_copt_h_inst_9885} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1060} {NOR2X0_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3691} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1023} {NAND4X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3733} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2436} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1083} {NAND2X0_RVT}
+#@ size_cell {PLACE_ZBUF_inst_2736} {DELLN2X2_RVT}
+#@ size_cell {CTS_copt_h_inst_9020} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1022} {AND2X1_LVT}
+#@ size_cell {id_stage_i/U290} {NAND2X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3665} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8782} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U21} {XOR2X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3775} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1082} {NAND2X0_RVT}
+#@ size_cell {CTS_copt_h_inst_8698} {DELLN1X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8410} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3680} {DELLN1X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8156} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9858} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3498} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2657} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/U2337} {NAND4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U23} {XOR2X2_LVT}
+#@ size_cell {id_stage_i/U2325} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U16} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U17} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1123} {OA21X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3741} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9859} {DELLN2X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8409} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_937} {NBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_9646} {DELLN1X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3774} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1024} {AND2X1_LVT}
+#@ size_cell {id_stage_i/U862} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1026} {AND2X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1124} {OA21X1_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1153} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3478} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1161} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/U87} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1179} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1152} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1176} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1122} {OA21X1_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1163} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9142} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8586} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3044} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1397} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_1171} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2304} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2316} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2434} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ropt_mt_inst_11044} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2314} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ZBUF_inst_8263} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2435} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2048} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2856} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3767} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1230} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2540} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2317} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9856} {DELLN2X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8405} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_1600} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1234} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2315} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2433} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2539} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9894} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1080} {AO21X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1079} {AO21X2_RVT}
+#@ size_cell {CTS_copt_h_inst_9804} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1008} {NAND2X0_RVT}
+#@ size_cell {CTS_copt_h_inst_9862} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2737} {DELLN2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2954} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9880} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/U402} {AOI21X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8858} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/U1501} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U321} {NAND2X1_LVT}
+#@ size_cell {id_stage_i/U295} {AO21X1_LVT}
+#@ size_cell {id_stage_i/U1256} {NAND4X0_LVT}
+#@ size_cell {PLACE_HFSINV_959_872} {IBUFFX2_LVT}
+#@ size_cell {id_stage_i/U272} {MUX21X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8842} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/U357} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U144} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U354} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U1466} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U222} {MUX21X1_LVT}
+#@ size_cell {id_stage_i/U169} {NAND3X1_LVT}
+#@ size_cell {id_stage_i/U359} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U82} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1103} {AND3X1_LVT}
+#@ size_cell {id_stage_i/U167} {NAND3X1_LVT}
+#@ size_cell {id_stage_i/U129} {NAND3X1_LVT}
+#@ size_cell {id_stage_i/U130} {NAND3X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2348} {OA22X1_RVT}
+#@ size_cell {CTS_copt_h_inst_9192} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1100} {AND2X1_LVT}
+#@ size_cell {CTS_copt_h_inst_9882} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U1349} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U83} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U242} {NAND2X4_RVT}
+#@ size_cell {id_stage_i/registers_i/U952} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U584} {AND4X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2733} {AO222X1_LVT}
+#@ size_cell {PLACE_HFSINV_599_869} {IBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_9300} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2364} {NAND2X0_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2893} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/U1357} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U274} {NAND4X0_LVT}
+#@ size_cell {CTS_copt_h_inst_8443} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1579} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1075} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U343} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/registers_i/U1265} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1217} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1061} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U838} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U896} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U916} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U936} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1022} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1399} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1141} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1380} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1161} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1320} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1120} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U977} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U817} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1299} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1257} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1081} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1199} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1181} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1359} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U999} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1041} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U956} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1281} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1237} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1340} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U874} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U854} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1099} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U798} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U922} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U825} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1408} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1149} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1327} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1169} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U964} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1307} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1007} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U860} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1346} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1267} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1220} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1064} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1026} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1124} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U980} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U840} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1323} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U918} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U939} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1383} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1402} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1165} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U898} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1144} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1303} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U820} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1084} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1002} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1343} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1202} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1284} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U960} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1261} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U856} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U877} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1044} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1240} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1184} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U801} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1102} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1363} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1029} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U827} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1288} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1048} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1347} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U862} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U806} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1108} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1245} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1009} {AO222X1_LVT}
+#@ size_cell {id_stage_i/U128} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/registers_i/U1213} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1018} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1057} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U892} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1316} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U912} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U973} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U813} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1137} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1116} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1157} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1195} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1395} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1376} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U932} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U834} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1077} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1295} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1277} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1037} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1233} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1336} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U850} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1177} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U995} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1253} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U870} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1355} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1095} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U794} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U984} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1406} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1326} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U944} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U824} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1287} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U880} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U963} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U804} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1366} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U901} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1068} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U985} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1407} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1266} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1243} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1088} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1306} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1006} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1107} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1223} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1028} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1067} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U983} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1148} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1127} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U900} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1405} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1168} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U842} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1325} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U823} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U943} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1385} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U921} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1305} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1345} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1087} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1206} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1365} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1046} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1242} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U879} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U859} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U962} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1286} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1005} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1187} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1264} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U803} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1106} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1219} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1025} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U819} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1063} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1123} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1382} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1164} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U979} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U938} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U897} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1401} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U839} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1322} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1143} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1302} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U917} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1342} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1083} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1283} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1201} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U855} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1043} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1239} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1362} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1001} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U876} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1260} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U959} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1183} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U800} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1101} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1222} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1027} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U822} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1066} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1126} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U982} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U841} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U899} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U920} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1324} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1167} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1404} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1147} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U942} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1384} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1205} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1344} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1086} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1285} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1304} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U858} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1045} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1241} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U878} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U961} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1004} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1186} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1263} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U802} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1364} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1105} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1210} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1014} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1053} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1373} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1312} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U810} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1113} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U908} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U929} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U831} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U970} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U888} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1392} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1154} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1133} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1292} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1073} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1273} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1191} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U867} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U949} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U847} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1333} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1250} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1229} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1174} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1034} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U991} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U790} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1092} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1352} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1214} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1096} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U902} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1328} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U923} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1409} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U881} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1215} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1059} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U894} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U914} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1318} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1020} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1139} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U836} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U815} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U934} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1378} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1118} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U975} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1397} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1159} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U997} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1338} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1079} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U852} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1297} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1039} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1255} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1197} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U872} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U954} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1279} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1235} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1179} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1097} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U796} {AO222X1_LVT}
+#@ size_cell {id_stage_i/U355} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_2209_644} {IBUFFX4_LVT}
+#@ size_cell {id_stage_i/registers_i/U1212} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1056} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1017} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U833} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U891} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1315} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1115} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U812} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U972} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1136} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U931} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1294} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1394} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1194} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1375} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U911} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1156} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1076} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1354} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1036} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1232} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1335} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U951} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U849} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1276} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1176} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U994} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1252} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U869} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1094} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U793} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1277} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U469} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U464} {AO21X1_LVT}
+#@ size_cell {id_stage_i/CTS_ZBUF_inst_8319} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/U465} {NAND3X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U456} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U446} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U1515} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3667} {NOR4X1_LVT}
+#@ size_cell {CTS_copt_h_inst_10325} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8818} {DELLN1X2_RVT}
+#@ size_cell {CTS_ZBUF_inst_8399} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_9519} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1363} {NAND2X1_LVT}
+#@ size_cell {id_stage_i/U323} {NAND3X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2355} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U977} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3896} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1002} {OR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2454} {XOR2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U445} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U982} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U2195} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3666} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U468} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/U403} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1030} {AO21X1_LVT}
+#@ size_cell {id_stage_i/U903} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U466} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/U32} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U2147} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2350} {AO21X1_RVT}
+#@ size_cell {id_stage_i/U2188} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1027} {AO21X1_LVT}
+#@ size_cell {id_stage_i/U1120} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U2281} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U2277} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U225} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U2186} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U221} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U2162} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U217} {AO222X1_RVT}
+#@ size_cell {PLACE_ZBUF_inst_2500} {DELLN2X2_RVT}
+#@ size_cell {id_stage_i/U224} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U2160} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1021} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U1496} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U300} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U22} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1368} {AO21X1_LVT}
+#@ size_cell {id_stage_i/U408} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U273} {NAND4X0_LVT}
+#@ size_cell {PLACE_HFSINV_585_860} {IBUFFX2_RVT}
+#@ size_cell {id_stage_i/U330} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1121} {NAND2X0_RVT}
+#@ size_cell {id_stage_i/U337} {MUX21X1_LVT}
+#@ size_cell {id_stage_i/U1475} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U1481} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U401} {MUX21X1_LVT}
+#@ size_cell {id_stage_i/U131} {AO22X1_LVT}
+#@ size_cell {id_stage_i/U1486} {NAND3X0_LVT}
+#@ size_cell {id_stage_i/U1483} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_886_292} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U508} {AO21X1_LVT}
+#@ size_cell {id_stage_i/U1300} {MUX21X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U837} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U935} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U915} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1119} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1398} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U998} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U853} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U955} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U873} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1236} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1180} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1358} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U797} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1098} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1216} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1060} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1021} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1140} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1160} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U816} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U895} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1379} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1298} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1080} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1198} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1280} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1040} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1256} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1339} {AO222X1_RVT}
+#@ size_cell {id_stage_i/U1455} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U551} {AO21X1_LVT}
+#@ size_cell {id_stage_i/CTS_ZBUF_inst_8384} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U479} {AO21X1_LVT}
+#@ size_cell {CTS_ZBUF_inst_8394} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/U1221} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1166} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1145} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U940} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1085} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1203} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U857} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1262} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1185} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1103} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1058} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1019} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1158} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1138} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1117} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U893} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1396} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1317} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U974} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U835} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1377} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U913} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U814} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U933} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1196} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1296} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1078} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1278} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1337} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U851} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1234} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U871} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U953} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1038} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1254} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U996} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1178} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1356} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U795} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U821} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1403} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1146} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U919} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1204} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1104} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U496} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U494} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U516} {AO21X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3449} {DELLN2X2_HVT}
+#@ size_cell {CTS_ZBUF_inst_8412} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_1786_897} {INVX0_LVT}
+#@ size_cell {id_stage_i/registers_i/U1209} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1052} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1013} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1132} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U830} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U887} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1311} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U907} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U969} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U809} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1112} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1153} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U928} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1391} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1372} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1072} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1190} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1272} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1291} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1033} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1332} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U846} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U948} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1249} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1228} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U866} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U990} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1173} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1351} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U789} {AO222X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U1091} {AO222X1_RVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2042} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/U471} {AO222X1_LVT}
+#@ size_cell {id_stage_i/U412} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2351} {NAND2X0_RVT}
+#@ size_cell {id_stage_i/U1445} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U15} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U386} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U384} {INVX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1017} {AO22X1_RVT}
+#@ size_cell {id_stage_i/U1516} {NAND3X0_RVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ropt_h_inst_11156} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2460} {OR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_1806} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_599_672} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/alu_i/U388} {XOR2X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8801} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/U1444} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1039} {NAND3X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2230} {DELLN1X2_LVT}
+#@ size_cell {CTS_ZBUF_inst_8390} {DELLN2X2_HVT}
+#@ size_cell {CTS_copt_h_inst_9348} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1359} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_454_880} {IBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_9883} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_3045} {NBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2341} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2337} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1094} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U992} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/U39} {AO222X1_LVT}
+#@ size_cell {id_stage_i/U2271} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_2254} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U560} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1090} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1050} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1130} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U828} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U561} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U946} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1330} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U808} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U906} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U967} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U989} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1110} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U926} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1208} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1189} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1289} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1247} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1011} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U864} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1413} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U153} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1226} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1270} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U844} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1309} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1370} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1389} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1031} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U885} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U126} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U127} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U129} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U115} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U141} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U108} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U117} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U79} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U68} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U113} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U78} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U69} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U125} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U92} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U128} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U76} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U93} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U80} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U85} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_2388} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U966} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1170} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1207} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U58} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U987} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1151} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U57} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1368} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U50} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U904} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1069} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1268} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1387} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1128} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U924} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U56} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1411} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1224} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U883} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1308} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U152} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U258} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U269} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U166} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U236} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U234} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U200} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U150} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U305} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U201} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U262} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U203} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U187} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U218} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U312} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U279} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U235} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U324} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U345} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U252} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U244} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U110} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U378} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U383} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U375} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U353} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U359} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U382} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U349} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U385} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U354} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U367} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U363} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U352} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U356} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U379} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U357} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U366} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U360} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U376} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U369} {AO222X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U365} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1091} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_931} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_1587_642} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/alu_i/U522} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_223_859} {INVX2_HVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_3290} {NBUFFX8_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1052} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_932} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_297_594} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1051} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1050} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_295_614} {IBUFFX2_LVT}
+#@ size_cell {PLACE_HFSINV_459_650} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_99_759} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1146} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2870} {MUX21X1_LVT}
+#@ size_cell {PLACE_HFSINV_356_761} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1223} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_443_631} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_350_558} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_480_647} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_81_891} {INVX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U964} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_336_625} {IBUFFX2_LVT}
+#@ size_cell {PLACE_HFSINV_512_621} {IBUFFX2_RVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3472} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2993} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2934} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1031} {NAND2X0_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_3047} {NBUFFX2_LVT}
+#@ size_cell {PLACE_HFSINV_440_653} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_728_853} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1125} {MUX21X1_LVT}
+#@ size_cell {PLACE_HFSINV_320_779} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_341_593} {IBUFFX2_RVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_8652} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/U241} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_421_536} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1308} {NAND4X0_LVT}
+#@ size_cell {PLACE_HFSINV_802_780} {IBUFFX2_LVT}
+#@ size_cell {PLACE_HFSINV_418_620} {INVX4_LVT}
+#@ size_cell {CTS_copt_h_inst_9645} {DELLN1X2_LVT}
+#@ size_cell {PLACE_HFSINV_896_760} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_159_626} {INVX2_HVT}
+#@ size_cell {ex_stage_i/mult_i/CTS_ZBUF_inst_8400} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/U2164} {AO22X1_HVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_231_596} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_328_560} {INVX2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U3194} {NAND2X1_LVT}
+#@ size_cell {id_stage_i/U202} {NAND3X0_LVT}
+#@ size_cell {CTS_copt_h_inst_9392} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9321} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1216} {MUX21X1_RVT}
+#@ size_cell {CTS_copt_h_inst_9378} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2376} {IBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_9526} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U18} {NAND2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1149} {MUX21X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U205} {AO21X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U224} {INVX0_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_349_578} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_419_624} {INVX2_HVT}
+#@ size_cell {CTS_copt_h_inst_8690} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1056} {NAND3X2_LVT}
+#@ size_cell {id_stage_i/CTS_ZBUF_inst_10898} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_394_645} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_1506_556} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_389_576} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2344} {INVX0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1586} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U543} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_388_511} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_377_693} {IBUFFX4_LVT}
+#@ size_cell {CTS_copt_h_inst_8868} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_348_668} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_428_629} {IBUFFX4_RVT}
+#@ size_cell {ex_stage_i/alu_i/U467} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2636} {FADDX1_LVT}
+#@ size_cell {PLACE_HFSINV_658_812} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U51} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_348_685} {IBUFFX8_LVT}
+#@ size_cell {CTS_copt_h_inst_8774} {DELLN1X2_HVT}
+#@ size_cell {CTS_copt_h_inst_8736} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1360} {XOR2X1_RVT}
+#@ size_cell {PLACE_HFSINV_756_811} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_351_501} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_409_633} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U215} {NAND3X0_LVT}
+#@ size_cell {CTS_copt_h_inst_8619} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1533} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1200} {MUX21X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8885} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1616} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_530_497} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U207} {IBUFFX2_LVT}
+#@ size_cell {PLACE_HFSINV_999_781} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3016} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_2141} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1584} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1559} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1222} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U171} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U546} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1532} {HADDX1_LVT}
+#@ size_cell {id_stage_i/U805} {NAND4X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8930} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/U193} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1215} {MUX21X1_LVT}
+#@ size_cell {CTS_copt_h_inst_9106} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U527} {AND4X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U533} {AND4X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1186} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1609} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_8625} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U3424} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U550} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U585} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2540} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1612} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1615} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1630} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_8614} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U453} {AND2X1_LVT}
+#@ size_cell {if_stage_i/CTS_copt_h_inst_8627} {DELLN2X2_LVT}
+#@ size_cell {if_stage_i/CTS_copt_h_inst_8646} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1017} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U951} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1590} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2637} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1692} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_8640} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1695} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1690} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_9458} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/U544} {OA21X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8651} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_554_545} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/mult_i/U378} {AOI22X1_LVT}
+#@ size_cell {CTS_copt_h_inst_9163} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U3400} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U593} {AND4X1_RVT}
+#@ size_cell {CTS_copt_h_inst_8741} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2544} {INVX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1545} {HADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U542} {OA21X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8655} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1570} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2096} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U71} {OA22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1698} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U189} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1706} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3029} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U164} {NAND3X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U377} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2634} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U926} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1761} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1238} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2654} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_287_718} {INVX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U424} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1256} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2643} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1252} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U894} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U57} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U933} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U935} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1516} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1309} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1226} {FADDX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1687} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_8610} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1583} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1163} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U932} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2663} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_579_473} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U913} {AND3X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8964} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U449} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2668} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1676} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U428} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1124} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2689} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3097} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1306} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U924} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U207} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U452} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2327} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_10775} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3096} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U435} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2507} {INVX0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U920} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1258} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1292} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3014} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U957} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3428} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U327} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1591} {OR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3430} {XOR2X1_LVT}
+#@ size_cell {PLACE_HFSINV_587_784} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U209} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1686} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1198} {FADDX1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1786} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1293} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3209} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3186} {MUX21X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U961} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1326} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U969} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U179} {AO22X1_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1697} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1339} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U195} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1070} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U206} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U878} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U530} {NAND3X0_LVT}
+#@ size_cell {CTS_copt_h_inst_8759} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1610} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1328} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1696} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U330} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U967} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U456} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSBUF_967_782} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U335} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_9295} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9165} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1564} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2605} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1276} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1299} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U971} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U331} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U205} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U963} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1790} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1680} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1295} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U937} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U326} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U192} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U884} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U930} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U552} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSBUF_991_457} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U515} {NAND4X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U199} {NOR2X4_RVT}
+#@ size_cell {PLACE_HFSBUF_379_566} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1127} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U339} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1688} {NOR2X4_RVT}
+#@ size_cell {CTS_copt_h_inst_9435} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1627} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1484} {NOR2X4_RVT}
+#@ size_cell {id_stage_i/U244} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1494} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2831} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1551} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U977} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3144} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1744} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1053} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U978} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U908} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U913} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3091} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2163} {FADDX1_LVT}
+#@ size_cell {PLACE_HFSBUF_375_635} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U909} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1573} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1176} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2244} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3394} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U874} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3699} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3667} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1883} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3708} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U995} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1626} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3677} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3676} {NOR2X0_LVT}
+#@ size_cell {id_stage_i/U1713} {NAND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3678} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1798} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1495} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2228} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3397} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3439} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1475} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1379} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1397} {NOR2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3686} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2235} {NOR2X0_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3681} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1884} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3683} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3143} {OA22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1624} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U333} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U949} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U318} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1020} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U410} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2155} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2232} {NOR2X0_LVT}
+#@ size_cell {if_stage_i/U713} {NAND4X0_LVT}
+#@ size_cell {PLACE_HFSINV_716_752} {IBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_8669} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2172} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3682} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2355} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U858} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U351} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U176} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1235} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U313} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_9802} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U931} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1497} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U848} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U347} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_1309_431} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_876_456} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U354} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3715} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2249} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U820} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3687} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U311} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U167} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U512} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U907} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U871} {FADDX1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U137} {AO222X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2181} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U185} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1780} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3671} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1239} {AND3X1_HVT}
+#@ size_cell {CTS_copt_h_inst_8717} {DELLN2X2_HVT}
+#@ size_cell {if_stage_i/U478} {AO222X1_LVT}
+#@ size_cell {id_stage_i/U1786} {NAND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U847} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3079} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U968} {OR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3381} {OR2X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1477} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1094} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3049} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2204} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3433} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U800} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2161} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_10388} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U880} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U98} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_10376} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U917} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U877} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U349} {NOR2X0_LVT}
+#@ size_cell {if_stage_i/U735} {NAND4X1_LVT}
+#@ size_cell {CTS_copt_h_inst_9326} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9351} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9318} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2498} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2260} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1016} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U939} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2282} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_9998} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2484} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2501} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3719} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2205} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3661} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2487} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2290} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2507} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U827} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2252} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1072} {AND3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U516} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2386} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2265} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3675} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2262} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1736} {NAND4X1_LVT}
+#@ size_cell {CTS_copt_h_inst_8840} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3673} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U7} {XOR3X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2527} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2268} {FADDX2_LVT}
+#@ size_cell {if_stage_i/U479} {AO221X1_LVT}
+#@ size_cell {if_stage_i/U48} {NAND4X0_LVT}
+#@ size_cell {CTS_ZBUF_inst_8407} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2404} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U323} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2274} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2142} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U337} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U616} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3415} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2400} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1630} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U900} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2742} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2390} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2145} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1724} {NAND4X1_LVT}
+#@ size_cell {if_stage_i/U744} {NAND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2489} {FADDX1_RVT}
+#@ size_cell {if_stage_i/CTS_copt_h_inst_10741} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U477} {OR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2148} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2173} {OAI22X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U908} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2257} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1461} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2530} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U959} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2192} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2123} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U888} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2190} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2525} {FADDX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2373} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U491} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2286} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3413} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2515} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2104} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2492} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2107} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2254} {HADDX1_LVT}
+#@ size_cell {CTS_ZBUF_inst_8152} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2943} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3135} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3090} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3137} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2488} {FADDX1_RVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10789} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U289} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2216} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2377} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U348} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U784} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3756} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2510} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2213} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2099} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3146} {OA22X1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1885} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9216} {DELLN1X2_RVT}
+#@ size_cell {if_stage_i/CTS_copt_h_inst_8965} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U970} {OR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2504} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3568} {NOR2X0_LVT}
+#@ size_cell {if_stage_i/U679} {OR3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1005} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2085} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3148} {AND3X1_LVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10737} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1399} {NOR2X0_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3777} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2459} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2519} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2532} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2517} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U711} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2518} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2512} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2139} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2041} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2120} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1220} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1908} {HADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U380} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/alu_i/U409} {XOR2X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/PLACE_ZBUF_inst_1429} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2566} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2563} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3056} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2568} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2369} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U922} {OR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2048} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2478} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2315} {XOR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2045} {FADDX1_LVT}
+#@ size_cell {CTS_copt_h_inst_10038} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_8626} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2461} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2705} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3360} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2572} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U210} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2362} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U322} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2366} {HADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1228} {OR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1736} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2102} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2573} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2382} {FADDX1_RVT}
+#@ size_cell {if_stage_i/PLACE_ZBUF_inst_3553} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2258} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2284} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2577} {NAND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2054} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2067} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_1105} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_1574} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3083} {FADDX1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U737} {OAI221X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U648} {AO21X1_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2279} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1179} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3359} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3110} {FADDX1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_2187} {DELLN1X2_RVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_9770} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_8441} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10052} {DELLN2X2_HVT}
+#@ size_cell {CTS_copt_h_inst_9627} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2394} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2270} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3688} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2059} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1515} {NOR2X0_RVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_8846} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U350} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2259} {NOR2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2567} {FADDX1_RVT}
+#@ size_cell {PLACE_ZBUF_inst_1164} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2759} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2691} {FADDX1_LVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10799} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2455} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1080} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3048} {NOR2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2060} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2904} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_2779} {NBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2448} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2402} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U370} {NOR2X0_LVT}
+#@ size_cell {CTS_ropt_h_inst_11051} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2753} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2031} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2051} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3566} {NOR2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2471} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2057} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2542} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2683} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2750} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2016} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2275} {NOR2X0_LVT}
+#@ size_cell {CTS_copt_h_inst_9765} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2374} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1479} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2698} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2140} {NOR2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2106} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U624} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3556} {NOR2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2749} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2276} {NOR2X0_LVT}
+#@ size_cell {CTS_ZBUF_inst_8140} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U539} {NAND3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2393} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U881} {OA21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2761} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2364} {NOR2X0_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U247} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U255} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U274} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U281} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U291} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U278} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U295} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U301} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U303} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U268} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U212} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U280} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U289} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U253} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U287} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U299} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U293} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U285} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U270} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U283} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U272} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U276} {AO22X1_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/U297} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2480} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3151} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2396} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2375} {NOR2X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2465} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2708} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3546} {NOR2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1985} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2813} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2371} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2105} {NOR2X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1405} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2814} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2686} {HADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2751} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U986} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2990} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2757} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1961} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2474} {XNOR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1970} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2399} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2907} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2496} {NOR2X0_RVT}
+#@ size_cell {id_stage_i/U1406} {AO222X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_692_413} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3527} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2703} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U17} {OR3X1_LVT}
+#@ size_cell {CTS_copt_h_inst_9925} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2755} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2766} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U2115} {AO22X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3672} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1164} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1622} {MUX21X1_LVT}
+#@ size_cell {id_stage_i/PLACE_HFSINV_1621_696} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_676_394} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2699} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2457} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2529} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3082} {FADDX1_LVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10552} {DELLN1X2_RVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10284} {DELLN1X2_RVT}
+#@ size_cell {if_stage_i/U669} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U630} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U683} {AOI22X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U922} {NAND2X4_RVT}
+#@ size_cell {id_stage_i/registers_i/U775} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2630} {XOR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2463} {FADDX1_RVT}
+#@ size_cell {if_stage_i/U432} {NAND3X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2768} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2696} {NOR2X0_LVT}
+#@ size_cell {U1655} {OR3X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3094} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1204} {NAND4X1_LVT}
+#@ size_cell {U2532} {OR3X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U125} {XOR3X2_LVT}
+#@ size_cell {if_stage_i/U433} {NAND3X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2024} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2685} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3005} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2446} {FADDX1_LVT}
+#@ size_cell {U2805} {NAND3X1_LVT}
+#@ size_cell {U2797} {NAND3X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U905} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3043} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2899} {NOR2X0_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2475} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2758} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2147} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/alu_i/U369} {NAND3X1_LVT}
+#@ size_cell {id_stage_i/U759} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U632} {AO21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2106} {OR2X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U773} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/registers_i/U777} {NAND4X0_LVT}
+#@ size_cell {id_stage_i/registers_i/U774} {NAND4X0_LVT}
+#@ size_cell {if_stage_i/U703} {AO22X1_RVT}
+#@ size_cell {if_stage_i/PLACE_ZBUF_inst_1632} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3809} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1967} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_21_248} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2736} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3508} {NOR2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1946} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2222} {OR3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2445} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2764} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U759} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2828} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2738} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2386} {OR3X1_LVT}
+#@ size_cell {if_stage_i/U184} {AOI22X1_LVT}
+#@ size_cell {id_stage_i/U1691} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2737} {FADDX1_RVT}
+#@ size_cell {if_stage_i/U575} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U572} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U571} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U593} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U516} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U587} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U586} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U517} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U574} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U569} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U590} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U589} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U594} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U588} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U570} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U596} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U597} {AO22X1_RVT}
+#@ size_cell {if_stage_i/U637} {NAND4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_1501} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2449} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2913} {NOR2X0_LVT}
+#@ size_cell {id_stage_i/registers_i/U771} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1955} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U484} {MUX21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U341} {NOR2X0_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1648} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3069} {FADDX1_RVT}
+#@ size_cell {if_stage_i/U188} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1975} {FADDX1_RVT}
+#@ size_cell {if_stage_i/U436} {AND2X1_LVT}
+#@ size_cell {if_stage_i/U512} {AND3X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2906} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2862} {FADDX1_LVT}
+#@ size_cell {U2787} {NAND3X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2908} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2860} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1991} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2694} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2729} {FADDX1_LVT}
+#@ size_cell {U2541} {OR3X2_RVT}
+#@ size_cell {U2544} {OR3X2_RVT}
+#@ size_cell {U2548} {OR3X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2733} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3021} {HADDX1_LVT}
+#@ size_cell {if_stage_i/U592} {AO22X1_LVT}
+#@ size_cell {if_stage_i/U591} {AO22X1_LVT}
+#@ size_cell {if_stage_i/U598} {AO22X1_LVT}
+#@ size_cell {if_stage_i/U595} {AO22X1_LVT}
+#@ size_cell {if_stage_i/U573} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2735} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1942} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U171} {AOI22X1_RVT}
+#@ size_cell {U2839} {NAND3X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2450} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1993} {FADDX1_RVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_10743} {DELLN1X2_RVT}
+#@ size_cell {id_stage_i/U661} {AND3X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2717} {NOR4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2452} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2899} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_405_406} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2839} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U769} {NAND4X0_LVT}
+#@ size_cell {if_stage_i/U100} {AOI21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2325} {AOI21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2863} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2550} {NOR4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1173} {OA22X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2303} {OR3X2_RVT}
+#@ size_cell {id_stage_i/U2100} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1992} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_9323} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9212} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3027} {NOR2X4_RVT}
+#@ size_cell {if_stage_i/CTS_copt_h_inst_10656} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1951} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2817} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1667} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1931} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2859} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U11} {XOR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U851} {OR2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2363} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2905} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2730} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2952} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1958} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3068} {FADDX1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1283} {DELLN1X2_RVT}
+#@ size_cell {id_stage_i/registers_i/U2592} {NOR4X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2766} {NOR4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2821} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1934} {FADDX1_RVT}
+#@ size_cell {id_stage_i/PLACE_HFSINV_1351_733} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2050} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1660} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1940} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2725} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3483} {NOR2X4_RVT}
+#@ size_cell {if_stage_i/U211} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U195} {AOI22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1937} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2857} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U212} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U219} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U450} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U206} {AOI22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1949} {FADDX1_LVT}
+#@ size_cell {if_stage_i/PLACE_HFSINV_1590_240} {IBUFFX2_LVT}
+#@ size_cell {if_stage_i/U205} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U190} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U448} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U199} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U201} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U194} {AOI22X1_RVT}
+#@ size_cell {if_stage_i/U210} {AOI22X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2914} {OA22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1928} {FADDX1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1912} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U3405} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1987} {NOR2X4_RVT}
+#@ size_cell {PLACE_ZBUF_inst_1166} {NBUFFX2_LVT}
+#@ size_cell {if_stage_i/U493} {AO221X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1154} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_373_418} {INVX0_LVT}
+#@ size_cell {if_stage_i/CTS_ropt_h_inst_11097} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2675} {NOR4X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1664} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2947} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2436} {FADDX1_RVT}
+#@ size_cell {id_stage_i/U1689} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2895} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3088} {FADDX1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2745} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/U2221} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_ZBUF_inst_2921} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2427} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2433} {FADDX1_RVT}
+#@ size_cell {if_stage_i/U198} {AOI22X1_RVT}
+#@ size_cell {id_stage_i/U1617} {OA221X1_LVT}
+#@ size_cell {id_stage_i/U1677} {OA221X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2856} {FADDX1_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1505} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2773} {NOR4X1_LVT}
+#@ size_cell {id_stage_i/U1158} {NAND3X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1956} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2854} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2726} {FADDX1_RVT}
+#@ size_cell {if_stage_i/U800} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2428} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2422} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U751} {AND4X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2695} {NOR4X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1718} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2557} {NOR4X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2723} {NOR4X1_LVT}
+#@ size_cell {id_stage_i/U1080} {AND4X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1207} {AOI22X1_LVT}
+#@ size_cell {if_stage_i/U404} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1205} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2728} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2932} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_9431} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2815} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1135} {AOI22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U5} {XOR3X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3585} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2850} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1143} {IBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2716} {OR4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3423} {NOR2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2765} {OR4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1822} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U221} {NAND2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2216} {NOR4X0_LVT}
+#@ size_cell {id_stage_i/U1687} {OR2X1_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2866} {FADDX1_RVT}
+#@ size_cell {id_stage_i/U685} {AND3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1828} {FADDX1_LVT}
+#@ size_cell {if_stage_i/PLACE_HFSINV_1734_238} {IBUFFX2_RVT}
+#@ size_cell {id_stage_i/registers_i/U2549} {OR4X1_LVT}
+#@ size_cell {if_stage_i/CTS_copt_h_inst_10628} {DELLN2X2_HVT}
+#@ size_cell {CTS_ZBUF_inst_8218} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U1834} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U2095} {OA21X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2417} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2929} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2424} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U995} {OA21X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3102} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2950} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2423} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2416} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1917} {FADDX2_LVT}
+#@ size_cell {id_stage_i/U764} {NAND3X2_LVT}
+#@ size_cell {id_stage_i/PLACE_HFSINV_1807_700} {IBUFFX2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3569} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1719} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2628} {XOR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2893} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U568} {AO21X1_RVT}
+#@ size_cell {id_stage_i/U578} {AND2X1_LVT}
+#@ size_cell {id_stage_i/U574} {AND2X1_LVT}
+#@ size_cell {id_stage_i/U572} {AND2X1_LVT}
+#@ size_cell {id_stage_i/U569} {AND2X1_LVT}
+#@ size_cell {id_stage_i/U568} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1913} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3152} {NAND2X0_LVT}
+#@ size_cell {id_stage_i/registers_i/U2599} {NOR4X0_RVT}
+#@ size_cell {id_stage_i/registers_i/U2702} {NOR4X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2901} {AND2X1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1231} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1841} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2927} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2719} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U2088} {NAND4X1_LVT}
+#@ size_cell {U2614} {AO22X1_LVT}
+#@ size_cell {id_stage_i/U581} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2718} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3055} {IBUFFX2_LVT}
+#@ size_cell {if_stage_i/U204} {AND2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2723} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2715} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2591} {OR4X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2632} {OR4X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1825} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3076} {IBUFFX2_LVT}
+#@ size_cell {id_stage_i/U1808} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3061} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2841} {AND2X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1912} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2724} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3019} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3114} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_410_401} {IBUFFX2_LVT}
+#@ size_cell {if_stage_i/U229} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1863} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1831} {FADDX1_RVT}
+#@ size_cell {CTS_ZBUF_inst_8295} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U3041} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2847} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1813} {OA21X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1738} {AND2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U709} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1079} {OA221X1_LVT}
+#@ size_cell {id_stage_i/U1690} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U344} {IBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2627} {OR3X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2545} {OR3X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1515} {OR3X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1761} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2839} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2713} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1187} {AND2X4_LVT}
+#@ size_cell {if_stage_i/U565} {OR2X2_RVT}
+#@ size_cell {if_stage_i/U566} {OR2X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1717} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2845} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1716} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U2850} {INVX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2849} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U407} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2716} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1302} {OA22X1_LVT}
+#@ size_cell {id_stage_i/U595} {AND2X1_LVT}
+#@ size_cell {U1348} {AO221X1_LVT}
+#@ size_cell {PLACE_HFSINV_241_661} {IBUFFX4_LVT}
+#@ size_cell {U1856} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1721} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_4_247} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1857} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1848} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U180} {AO22X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2844} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1860} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3018} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1842} {FADDX1_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2209} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1850} {FADDX1_LVT}
+#@ size_cell {if_stage_i/U249} {NAND3X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_9416} {DELLN2X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1868} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U665} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2717} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2846} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_10407} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/U3115} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3066} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1645} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2306} {FADDX1_LVT}
+#@ size_cell {id_stage_i/U1290} {AO22X1_HVT}
+#@ size_cell {id_stage_i/U1431} {OA21X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2307} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2711} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3100} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2317} {XOR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2998} {NAND2X0_RVT}
+#@ size_cell {if_stage_i/U156} {NAND2X0_LVT}
+#@ size_cell {if_stage_i/U168} {NAND2X0_LVT}
+#@ size_cell {if_stage_i/U167} {NAND2X0_LVT}
+#@ size_cell {if_stage_i/U185} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2311} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1492} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1821} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2945} {XOR3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1911} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2415} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSBUF_1841_514} {NBUFFX16_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3261} {NAND4X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3466} {NOR2X0_RVT}
+#@ size_cell {id_stage_i/U2107} {NAND4X1_LVT}
+#@ size_cell {U1316} {NOR2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1473} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_9844} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/U1493} {AND4X1_LVT}
+#@ size_cell {id_stage_i/U1936} {AND3X1_HVT}
+#@ size_cell {ex_stage_i/alu_i/U3556} {NAND3X0_RVT}
+#@ size_cell {id_stage_i/U235} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1409} {OA221X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2410} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1824} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2408} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3010} {NOR2X2_LVT}
+#@ size_cell {if_stage_i/U262} {NAND2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2805} {FADDX1_RVT}
+#@ size_cell {id_stage_i/U888} {NOR2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1862} {NOR2X4_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1798} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3721} {NOR4X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U44} {INVX0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1474} {HADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3780} {NOR4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3768} {NOR4X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1722} {NAND2X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3733} {NOR4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2340} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3757} {NOR4X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2768} {AO21X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2706} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3238} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2319} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U1477} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2320} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1869} {NOR2X0_RVT}
+#@ size_cell {id_stage_i/registers_i/U2758} {AO21X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2677} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2678} {FADDX1_RVT}
+#@ size_cell {U1969} {INVX0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2651} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1710} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1475} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U1858} {NOR2X0_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2890} {XOR3X2_LVT}
+#@ size_cell {id_stage_i/U590} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2625} {XOR2X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2611} {FADDX1_RVT}
+#@ size_cell {id_stage_i/U997} {INVX0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3881} {AND4X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2598} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3015} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3746} {NOR4X0_RVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1976} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2674} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2318} {FADDX1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2761} {AO22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2759} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2984} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2767} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_10685} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/U2763} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3039} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U3152} {NAND2X0_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3494} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2633} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_10677} {DELLN1X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U541} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2027} {MUX21X1_LVT}
+#@ size_cell {id_stage_i/U96} {INVX0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3734} {OA21X1_LVT}
+#@ size_cell {id_stage_i/registers_i/U2712} {AO22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZINV_inst_2407} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2791} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3778} {NAND3X0_LVT}
+#@ size_cell {CTS_copt_h_inst_10682} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U529} {AND2X1_RVT}
+#@ size_cell {CTS_copt_h_inst_10428} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10681} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3755} {NAND3X0_LVT}
+#@ size_cell {CTS_copt_h_inst_9848} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1549} {AND4X1_RVT}
+#@ size_cell {CTS_copt_h_inst_9846} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10423} {DELLN2X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10419} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2769} {AO22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2718} {AO22X1_RVT}
+#@ size_cell {CTS_copt_h_inst_10422} {DELLN2X2_LVT}
+#@ size_cell {id_stage_i/registers_i/U2551} {AO22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2721} {AO22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2714} {AO22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZINV_inst_2411} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3062} {FADDX1_RVT}
+#@ size_cell {PLACE_ZBUF_inst_3558} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2882} {XOR3X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2000} {NBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2889} {XOR3X1_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2287} {NBUFFX2_LVT}
+#@ size_cell {CTS_copt_h_inst_10689} {DELLN1X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3726} {DELLN2X2_HVT}
+#@ size_cell {ex_stage_i/alu_i/U1713} {FADDX1_RVT}
+#@ size_cell {id_stage_i/registers_i/U2757} {AO22X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3092} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3731} {NAND3X0_RVT}
+#@ size_cell {CTS_copt_h_inst_9906} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10691} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10686} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10687} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10688} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10684} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_9912} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2673} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2780} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2783} {FADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1837} {NBUFFX4_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2403} {NBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2609} {NOR2X4_RVT}
+#@ size_cell {CTS_copt_h_inst_9938} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2787} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2795} {FADDX1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2659} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2643} {FADDX1_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2800} {XOR3X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2664} {FADDX1_RVT}
+#@ size_cell {CTS_copt_h_inst_9959} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1709} {HADDX1_LVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10072} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10026} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ZBUF_inst_8333} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10017} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ZBUF_inst_8397} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10089} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10028} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10013} {DELLN2X2_HVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2406} {NBUFFX4_RVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1090} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2796} {XOR3X1_RVT}
+#@ size_cell {CTS_copt_h_inst_10692} {DELLN1X2_RVT}
+#@ size_cell {CTS_copt_h_inst_9972} {DELLN1X2_LVT}
+#@ size_cell {CTS_copt_h_inst_10693} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2801} {XOR3X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3138} {NAND2X0_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_3010} {DELLN1X2_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3636} {NAND2X1_LVT}
+#@ size_cell {U2642} {NAND3X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3465} {NAND4X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U3713} {AO22X1_RVT}
+#@ size_cell {U2646} {NAND3X0_LVT}
+#@ size_cell {U2650} {NAND3X0_LVT}
+#@ size_cell {U2640} {NAND3X0_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1547} {MUX21X1_RVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9625} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9591} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9337} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9354} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9558} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ropt_h_inst_11072} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9367} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_ZBUF_inst_8280} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10182} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10171} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10152} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10221} {DELLN1X2_HVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_9613} {DELLN1X2_HVT}
+#@ size_cell {ex_stage_i/mult_i/U2662} {NOR2X4_RVT}
+#@ size_cell {ex_stage_i/mult_i/U2792} {XOR3X2_LVT}
+#@ size_cell {U1769} {NAND3X0_RVT}
+#@ size_cell {U2653} {NAND3X0_RVT}
+#@ size_cell {U2655} {NAND3X0_RVT}
+#@ size_cell {ex_stage_i/alu_i/U3470} {NAND2X1_RVT}
+#@ size_cell {U2663} {NAND3X0_RVT}
+#@ size_cell {U1360} {OAI221X1_RVT}
+#@ size_cell {id_stage_i/registers_i/U3023} {AO22X1_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_21_266} {IBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/CTS_copt_h_inst_10241} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2636} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1936} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_997} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2087} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1922} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2225} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/U675} {AO22X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/U1511} {AND2X1_HVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1516} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2082} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1929} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1014} {NBUFFX2_LVT}
+#@ size_cell {U1723} {OA22X1_RVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1525} {NBUFFX2_RVT}
+#@ size_cell {id_stage_i/U715} {AO22X2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2450} {NBUFFX2_RVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_1942} {NBUFFX2_RVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2242} {NBUFFX4_RVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_10778} {DELLN1X2_RVT}
+#@ size_cell {U1612} {AND3X1_LVT}
+#@ size_cell {U1616} {AND3X1_LVT}
+#@ size_cell {U1620} {AND3X1_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_3513} {NBUFFX2_LVT}
+#@ size_cell {id_stage_i/registers_i/PLACE_ZBUF_inst_2340} {NBUFFX4_LVT}
+#@ size_cell {CTS_copt_h_inst_8573} {DELLN3X2_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1655} {NBUFFX16_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2025} {NBUFFX16_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_9815} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_9191} {DELLN1X2_LVT}
+#@ # -- End source /home/ICer/ASIC/RISCV/qor/dmsa/work/.eco_change.tcl.38797.0
+
+#@ # -- Starting source /home/ICer/ASIC/RISCV/qor/dmsa/work/.eco_change.tcl.38797.1
+
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_886_292} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_1742_516} {IBUFFX16_LVT}
+#@ size_cell {PLACE_HFSINV_428_629} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1383} {NAND2X0_LVT}
+#@ size_cell {PLACE_HFSBUF_379_566} {NBUFFX8_LVT}
+#@ size_cell {PLACE_HFSBUF_375_635} {NBUFFX8_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_335_682} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_1097} {NBUFFX16_LVT}
+#@ size_cell {id_stage_i/PLACE_HFSBUF_2174_775} {NBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_1607_458} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_2366_524} {INVX16_LVT}
+#@ size_cell {PLACE_HFSINV_24458_165} {INVX32_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_1357} {NBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSBUF_1841_514} {NBUFFX32_LVT}
+#@ size_cell {ex_stage_i/mult_i/U116} {NAND2X4_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1677} {NBUFFX16_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_copt_h_inst_9431} {DELLN1X2_LVT}
+#@ size_cell {PLACE_HFSINV_9061_93} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_9252_99} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_10026_96} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_ZBUF_inst_2143} {NBUFFX16_LVT}
+#@ size_cell {PLACE_HFSINV_1491_424} {INVX32_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSBUF_1428_491} {NBUFFX8_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/PLACE_HFSINV_1114_67} {IBUFFX16_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1637} {NBUFFX8_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1419} {NBUFFX4_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_558_199} {IBUFFX16_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/CTS_copt_h_inst_9546} {DELLN2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/CTS_ZBUF_inst_8303} {DELLN1X2_LVT}
+#@ # -- End source /home/ICer/ASIC/RISCV/qor/dmsa/work/.eco_change.tcl.38797.1
+
+#@ # -- Starting source /home/ICer/ASIC/RISCV/qor/dmsa/work/.eco_change.tcl.38797.2
+
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_225_905} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_290_909} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/U26} {NAND3X4_LVT}
+#@ size_cell {PLACE_ZBUF_inst_3679} {NBUFFX8_LVT}
+#@ size_cell {PLACE_HFSBUF_1081_895} {NBUFFX4_RVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_2209_644} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_108_874} {IBUFFX2_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_1587_642} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_820_754} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_518_674} {IBUFFX16_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_1797_671} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSBUF_1555_670} {NBUFFX8_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1383} {NAND2X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/U1620} {AND2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_349_578} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_333_609} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_388_511} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_409_633} {IBUFFX8_LVT}
+#@ size_cell {id_stage_i/PLACE_HFSBUF_1779_770} {NBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_305_627} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3194} {NAND2X4_LVT}
+#@ size_cell {id_stage_i/CTS_copt_h_inst_9190} {DELLN1X2_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_104_798} {IBUFFX2_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/PLACE_HFSINV_496_476} {IBUFFX8_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1711} {DELLN1X2_LVT}
+#@ size_cell {PLACE_HFSINV_623_425} {INVX8_LVT}
+#@ size_cell {PLACE_HFSINV_2366_524} {INVX32_LVT}
+#@ size_cell {ex_stage_i/alu_i/U2576} {OA21X1_RVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_1028_464} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/alu_i/U926} {NAND2X4_LVT}
+#@ size_cell {if_stage_i/prefetch_32_prefetch_buffer_i_fifo_i/PLACE_ZBUF_inst_1867} {NBUFFX8_LVT}
+#@ size_cell {id_stage_i/PLACE_ZBUF_inst_1636} {NBUFFX8_LVT}
+#@ size_cell {U2068} {NAND2X1_LVT}
+#@ size_cell {PLACE_HFSINV_422_295} {IBUFFX4_LVT}
+#@ size_cell {id_stage_i/U1204} {AND2X2_LVT}
+#@ size_cell {PLACE_HFSINV_20541_131} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/mult_i/PLACE_HFSINV_278_398} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSBUF_12989_104} {NBUFFX32_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1160} {AND2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U2964} {NOR2X4_LVT}
+#@ size_cell {id_stage_i/PLACE_HFSINV_517_486} {IBUFFX4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U3122} {AND2X4_LVT}
+#@ size_cell {ex_stage_i/mult_i/U1058} {AND2X4_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2989} {NBUFFX8_LVT}
+#@ size_cell {id_stage_i/PLACE_ZINV_inst_1048} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_627_539} {IBUFFX8_LVT}
+#@ size_cell {ex_stage_i/alu_i/PLACE_HFSINV_641_403} {IBUFFX4_LVT}
+#@ size_cell {PLACE_ZBUF_inst_2990} {NBUFFX4_LVT}
+#@ size_cell {id_stage_i/PLACE_HFSINV_440_607} {IBUFFX4_LVT}
+#@ size_cell {PLACE_HFSINV_14946_109} {IBUFFX8_LVT}
+#@ size_cell {PLACE_HFSINV_965_157} {IBUFFX16_LVT}
+#@ size_cell {PLACE_ZBUF_inst_1193} {NBUFFX8_LVT}
+#@ size_cell {ex_stage_i/PLACE_ZBUF_inst_3786} {NBUFFX4_LVT}
+#@ size_cell {PLACE_HFSINV_14452_111} {IBUFFX8_LVT}
+#@ size_cell {U1524} {AND4X4_LVT}
+#@ size_cell {PLACE_ZBUF_inst_119

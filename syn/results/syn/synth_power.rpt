@@ -1,0 +1,156 @@
+Loading db file '/home/ICer/ASIC/RISCV/pdk/dbs/hvt/saed32hvt_ss0p75vn40c.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Thu Jul 30 05:56:08 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32hvt_ss0p75vn40c (File: /home/ICer/ASIC/RISCV/pdk/dbs/hvt/saed32hvt_ss0p75vn40c.db)
+
+
+Operating Conditions: ss0p75vn40c   Library: saed32hvt_ss0p75vn40c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+riscv_core             140000            saed32hvt_ss0p75vn40c
+cluster_clock_gating   ForQA             saed32hvt_ss0p75vn40c
+riscv_if_stage_N_HWLP2_RDATA_WIDTH32_SUPPORT_COMPRESS1
+                       8000              saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2 35000             saed32hvt_ss0p75vn40c
+riscv_ex_stage         35000             saed32hvt_ss0p75vn40c
+riscv_load_store_unit  8000              saed32hvt_ss0p75vn40c
+riscv_cs_registers_N_EXT_CNT0
+                       8000              saed32hvt_ss0p75vn40c
+riscv_debug_unit       8000              saed32hvt_ss0p75vn40c
+riscv_prefetch_buffer  8000              saed32hvt_ss0p75vn40c
+riscv_hwloop_controller_N_REGS2
+                       8000              saed32hvt_ss0p75vn40c
+riscv_compressed_decoder
+                       8000              saed32hvt_ss0p75vn40c
+riscv_register_file    35000             saed32hvt_ss0p75vn40c
+riscv_decoder          8000              saed32hvt_ss0p75vn40c
+riscv_controller       8000              saed32hvt_ss0p75vn40c
+riscv_exc_controller   8000              saed32hvt_ss0p75vn40c
+riscv_hwloop_regs_N_REGS2
+                       8000              saed32hvt_ss0p75vn40c
+riscv_alu              16000             saed32hvt_ss0p75vn40c
+riscv_mult             35000             saed32hvt_ss0p75vn40c
+riscv_fetch_fifo       8000              saed32hvt_ss0p75vn40c
+alu_popcnt             8000              saed32hvt_ss0p75vn40c
+alu_ff                 ForQA             saed32hvt_ss0p75vn40c
+riscv_alu_div          8000              saed32hvt_ss0p75vn40c
+riscv_cs_registers_N_EXT_CNT0_DW01_inc_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW01_ash_0  ForQA             saed32hvt_ss0p75vn40c
+riscv_alu_div_DW01_sub_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_alu_div_DW01_add_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_alu_div_DW01_sub_1
+                       8000              saed32hvt_ss0p75vn40c
+riscv_alu_div_DW01_cmp6_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_add_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_add_1
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_add_2
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_add_3
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_dec_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_ash_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_id_stage_N_HWLP2_DW01_add_4
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_hwloop_regs_N_REGS2_DW01_dec_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_hwloop_regs_N_REGS2_DW01_dec_1
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_hwloop_controller_N_REGS2_DW01_cmp6_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_hwloop_controller_N_REGS2_DW01_cmp6_1
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_prefetch_buffer_DW01_add_0
+                       8000              saed32hvt_ss0p75vn40c
+riscv_fetch_fifo_DW01_inc_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_load_store_unit_DW01_add_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_load_store_unit_DW02_mult_0
+                       ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_0 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_1 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_3  ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_7  ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_2 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_3 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_4 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_10 ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_5 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_11 ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_6 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_14 ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW02_mult_7 8000              saed32hvt_ss0p75vn40c
+riscv_alu_DW_rash_15   8000              saed32hvt_ss0p75vn40c
+riscv_alu_DW_rash_16   8000              saed32hvt_ss0p75vn40c
+riscv_alu_DW01_ash_2   ForQA             saed32hvt_ss0p75vn40c
+riscv_alu_DW01_ash_3   8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW_rash_1   8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_20 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_21 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_23 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_26 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_27 8000              saed32hvt_ss0p75vn40c
+riscv_alu_DW01_add_5   8000              saed32hvt_ss0p75vn40c
+riscv_alu_DW01_add_6   8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_28 ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_29 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_30 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_31 ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_32 ForQA             saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_33 8000              saed32hvt_ss0p75vn40c
+riscv_mult_DW01_add_34 8000              saed32hvt_ss0p75vn40c
+
+
+Global Operating Voltage = 0.75 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+  Cell Internal Power  = 395.7620 uW   (92%)
+  Net Switching Power  =  35.3363 uW    (8%)
+                         ---------
+Total Dynamic Power    = 431.0983 uW  (100%)
+
+Cell Leakage Power     = 516.6616 nW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network  -1.4602e-01           27.8680           24.8042           27.7220 (   6.42%)
+register         389.7650            0.3812        1.5783e+05          390.3040  (  90.43%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      6.1436            7.0873        3.5881e+05           13.5893  (   3.15%)
+--------------------------------------------------------------------------------------------------
+Total            395.7625 uW        35.3365 uW     5.1666e+05 pW       431.6153 uW
+1

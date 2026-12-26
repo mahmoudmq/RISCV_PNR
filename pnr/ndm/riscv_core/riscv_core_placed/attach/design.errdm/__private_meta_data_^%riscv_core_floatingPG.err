@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<errorData typeCount="7" majorVersion="1" minorVersion="8" name="__private_meta_data_:riscv_core_floatingPG.err" designName="riscv_core_placed" info="" checker="check_pg_connectivity" checkerVersion="" created="1788332566" createdDate="09:02:2026:15:02:46:CST" modified="1788332836" modifiedDate="09:02:2026:15:07:16:CST" interactive="false" internal="false" metaData="true" numTypes="7" numInsts="38438"/>

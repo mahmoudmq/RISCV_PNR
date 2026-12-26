@@ -1,0 +1,21 @@
+
+Loading user preference file /home/ICer/.synopsys_icc2_gui/preferences.tcl
+##############################################
+########### 1. DESIGN SETUP ##################
+##############################################
+set_host_options -max_cores 4
+1
+sh date
+Wed Aug 12 22:17:06 CST 2026
+set_host_options -max_cores 20
+1
+##################### INT Design #####################
+source ./script/int_design.tcl
+Error: could not open script file "./script/int_design.tcl" (CMD-015)
+Information: script '/home/ICer/ASIC/RISCV/pnr/script/pnr.tcl'
+        stopped at line 14 due to error. (CMD-081)
+Extended error info:
+
+    while executing
+"source ./script/int_design.tcl"
+ -- End Extended Error Info

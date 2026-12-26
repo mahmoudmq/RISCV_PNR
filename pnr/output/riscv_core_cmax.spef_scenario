@@ -1,0 +1,3 @@
+./output/riscv_core_cmax.nxt_slow_-40.spef.gz for scenarios: 
+	 scenario: func_cmax, corner type: late/early
+

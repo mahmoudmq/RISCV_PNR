@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : area
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Thu Jul 30 05:56:05 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'riscv_core' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed32hvt_ss0p75vn40c (File: /home/ICer/ASIC/RISCV/pdk/dbs/hvt/saed32hvt_ss0p75vn40c.db)
+
+Number of ports:                         9637
+Number of nets:                         36615
+Number of cells:                        25908
+Number of combinational cells:          23497
+Number of sequential cells:              2337
+Number of macros/black boxes:               0
+Number of buf/inv:                       4288
+Number of references:                      16
+
+Combinational area:              56488.841215
+Buf/Inv area:                     5783.046736
+Noncombinational area:           15657.303817
+Macro/Black Box area:                0.000000
+Net Interconnect area:           22948.973330
+
+Total cell area:                 72146.145033
+Total area:                      95095.118363
+1

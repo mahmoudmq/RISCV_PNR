@@ -1,0 +1,1067 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Thu Jul 30 06:19:21 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ss0p75vn40c   Library: saed32hvt_ss0p75vn40c
+Wire Load Model Mode: enclosed
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[10][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U14/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1095/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[10][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[10][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[31][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U16/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1100/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[31][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[31][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[26][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U15/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1097/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[26][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[26][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[29][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U17/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1101/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[29][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[29][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[19][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U30/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1096/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[19][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[19][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[20][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U29/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1094/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[20][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[20][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[27][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U21/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1099/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[27][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[27][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[2][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U33/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1075/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[2][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[2][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[5][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U34/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1081/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[5][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[5][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+  Startpoint: id_stage_i/alu_operator_ex_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg[7][25]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         140000                saed32hvt_ss0p75vn40c
+  riscv_id_stage_N_HWLP2
+                     35000                 saed32hvt_ss0p75vn40c
+  riscv_alu          16000                 saed32hvt_ss0p75vn40c
+  riscv_ex_stage     35000                 saed32hvt_ss0p75vn40c
+  riscv_register_file
+                     35000                 saed32hvt_ss0p75vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  id_stage_i/alu_operator_ex_o_reg[3]/CLK (DFFARX1_HVT)
+                                                          0.00 #     0.00 r
+  id_stage_i/alu_operator_ex_o_reg[3]/QN (DFFARX1_HVT)
+                                                          0.79       0.79 r
+  id_stage_i/U105/Y (INVX1_HVT)                           0.23       1.02 f
+  id_stage_i/alu_operator_ex_o[3] (riscv_id_stage_N_HWLP2)
+                                                          0.00       1.02 f
+  ex_stage_i/alu_operator_i[3] (riscv_ex_stage)           0.00       1.02 f
+  ex_stage_i/alu_i/operator_i[3] (riscv_alu)              0.00       1.02 f
+  ex_stage_i/alu_i/U43/Y (INVX1_HVT)                      0.15       1.18 r
+  ex_stage_i/alu_i/U42/Y (AND2X1_HVT)                     0.40       1.58 r
+  ex_stage_i/alu_i/U204/Y (NAND2X0_HVT)                   0.27       1.85 f
+  ex_stage_i/alu_i/U202/Y (OR2X1_HVT)                     0.58       2.42 f
+  ex_stage_i/alu_i/U268/Y (INVX4_HVT)                     0.22       2.64 r
+  ex_stage_i/alu_i/U70/Y (XNOR2X2_HVT)                    0.63       3.27 f
+  ex_stage_i/alu_i/U1082/Y (OR2X1_HVT)                    0.53       3.80 f
+  ex_stage_i/alu_i/U748/Y (AND2X1_HVT)                    0.36       4.15 f
+  ex_stage_i/alu_i/U633/Y (AO21X1_HVT)                    0.62       4.77 f
+  ex_stage_i/alu_i/U74/Y (NAND2X0_HVT)                    0.28       5.05 r
+  ex_stage_i/alu_i/U80/Y (AND2X1_HVT)                     0.42       5.47 r
+  ex_stage_i/alu_i/U63/Y (XNOR2X2_HVT)                    0.69       6.15 r
+  ex_stage_i/alu_i/U62/Y (NAND2X0_HVT)                    0.34       6.49 f
+  ex_stage_i/alu_i/U94/Y (NAND2X0_HVT)                    0.33       6.82 r
+  ex_stage_i/alu_i/U2357/Y (AND2X1_HVT)                   0.40       7.23 r
+  ex_stage_i/alu_i/U77/Y (NAND2X0_HVT)                    0.26       7.49 f
+  ex_stage_i/alu_i/U834/Y (AO22X1_HVT)                    0.49       7.98 f
+  ex_stage_i/alu_i/U76/Y (NAND2X0_HVT)                    0.25       8.23 r
+  ex_stage_i/alu_i/U91/Y (NAND2X0_HVT)                    0.28       8.51 f
+  ex_stage_i/alu_i/U125/Y (AO21X1_HVT)                    0.71       9.22 f
+  ex_stage_i/alu_i/U78/Y (NAND2X0_HVT)                    0.29       9.52 r
+  ex_stage_i/alu_i/U626/Y (AND2X1_HVT)                    0.51      10.03 r
+  ex_stage_i/alu_i/U620/Y (INVX2_HVT)                     0.23      10.26 f
+  ex_stage_i/alu_i/U83/Y (NAND2X0_HVT)                    0.20      10.47 r
+  ex_stage_i/alu_i/U55/Y (NAND2X0_HVT)                    0.27      10.74 f
+  ex_stage_i/alu_i/U54/Y (AND2X1_HVT)                     0.44      11.18 f
+  ex_stage_i/alu_i/U274/Y (INVX2_HVT)                     0.18      11.36 r
+  ex_stage_i/alu_i/U2039/Y (AO21X1_HVT)                   0.59      11.95 r
+  ex_stage_i/alu_i/U56/Y (AND2X1_HVT)                     0.51      12.46 r
+  ex_stage_i/alu_i/U270/Y (INVX2_HVT)                     0.19      12.66 f
+  ex_stage_i/alu_i/U610/Y (AND2X1_HVT)                    0.32      12.98 f
+  ex_stage_i/alu_i/U609/Y (NAND2X0_HVT)                   0.23      13.21 r
+  ex_stage_i/alu_i/U61/Y (NAND3X0_HVT)                    0.37      13.58 f
+  ex_stage_i/alu_i/U60/Y (OR2X1_HVT)                      0.63      14.22 f
+  ex_stage_i/alu_i/U612/Y (NAND2X0_HVT)                   0.22      14.43 r
+  ex_stage_i/alu_i/U2795/Y (NAND3X0_HVT)                  0.34      14.77 f
+  ex_stage_i/alu_i/U75/Y (AND3X1_HVT)                     0.54      15.31 f
+  ex_stage_i/alu_i/U922/Y (AND2X1_HVT)                    0.39      15.69 f
+  ex_stage_i/alu_i/U2319/Y (AND2X1_HVT)                   0.40      16.09 f
+  ex_stage_i/alu_i/U4689/Y (INVX4_HVT)                    0.22      16.32 r
+  ex_stage_i/alu_i/U310/Y (INVX8_HVT)                     0.15      16.47 f
+  ex_stage_i/alu_i/U72/Y (OA22X1_HVT)                     0.50      16.97 f
+  ex_stage_i/alu_i/result_o[25] (riscv_alu)               0.00      16.97 f
+  ex_stage_i/U37/Y (NAND2X0_HVT)                          0.26      17.23 r
+  ex_stage_i/U34/Y (AND2X1_HVT)                           0.44      17.67 r
+  ex_stage_i/U9/Y (INVX2_HVT)                             0.16      17.83 f
+  ex_stage_i/regfile_alu_wdata_fw_o[25] (riscv_ex_stage)
+                                                          0.00      17.83 f
+  id_stage_i/regfile_alu_wdata_fw_i[25] (riscv_id_stage_N_HWLP2)
+                                                          0.00      17.83 f
+  id_stage_i/U413/Y (NAND2X0_HVT)                         0.17      17.99 r
+  id_stage_i/U501/Y (AND2X1_HVT)                          0.48      18.47 r
+  id_stage_i/U899/Y (INVX4_HVT)                           0.24      18.71 f
+  id_stage_i/registers_i/wdata_b_i[25] (riscv_register_file)
+                                                          0.00      18.71 f
+  id_stage_i/registers_i/U24/Y (NAND2X0_HVT)              0.24      18.95 r
+  id_stage_i/registers_i/U1091/Y (NAND2X0_HVT)            0.25      19.20 f
+  id_stage_i/registers_i/rf_reg_reg[7][25]/D (DFFARX1_HVT)
+                                                          0.00      19.20 f
+  data arrival time                                                 19.20
+
+  clock clk_i (rise edge)                                20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.35      19.65
+  id_stage_i/registers_i/rf_reg_reg[7][25]/CLK (DFFARX1_HVT)
+                                                          0.00      19.65 r
+  library setup time                                     -0.68      18.97
+  data required time                                                18.97
+  --------------------------------------------------------------------------
+  data required time                                                18.97
+  data arrival time                                                -19.20
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.23
+
+
+1

@@ -1,0 +1,143 @@
+sh sync
+
+restore_session /home/ICer/ASIC/RISCV/qor/sta/min/min.session
+Information: Clean up the current session for restore:
+	 removing all loaded designs and libraries in memory.... (SR-004)
+Date session saved: Fri Aug 21 23:01:59 2026
+Restoring variable information.....
+Restoring netlist information.....
+Loading db file '/home/ICer/ASIC/RISCV/pdk/dbs/hvt/saed32hvt_ff0p95v125c.db'
+Loading db file '/home/ICer/ASIC/RISCV/pdk/dbs/lvt/saed32lvt_ff0p95v125c.db'
+Loading db file '/home/ICer/ASIC/RISCV/pdk/dbs/rvt/saed32rvt_ff0p95v125c.db'
+Restoring environmental constraints.....
+Restoring timing information.....
+Restoring miscellaneous application information.....
+Completing timing information.....
+Information: Defining new variable 'lc'. (CMD-041)
+Information: Defining new variable 'command'. (CMD-041)
+Information: Defining new variable 'gui_auto_start'. (CMD-041)
+Information: Defining new variable 'tcl_prompt1'. (CMD-041)
+Information: Defining new variable 'PI_CAT'. (CMD-041)
+Information: Defining new variable 'longstr'. (CMD-041)
+Information: Defining new variable 'gui_online_browser'. (CMD-041)
+Information: Defining new variable 'HIERARCHY_DELIMITER'. (CMD-041)
+1
+ current_design 
+{"riscv_core"}
+ set_propagated_clock [all_clocks ] 
+Information: Invalidating logical update. (PTE-139)
+1
+Information: Setting timing_save_pin_arrival_and_required to TRUE and updating timing. (PTE-076)
+Information: It is recommended that the variable timing_save_pin_arrival_and_required be set before the initial timing update for optimal performance of this command. (PTE-077)
+Information: Inferring 1 clock-gating checks. (PTE-017)
+Information: Starting fix_eco_timing    at [ Sat Aug 22 00:16:03 2026 ] (memory usage:   1205.1 MB)
+Information: 4530 violating endpoints have been found...
+Information: 4530 violating endpoints found...
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32hvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32lvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Information: Loading library 'saed32rvt_ff0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+ECO Summary:
+--------------------------------------------------------
+Number of size_cell commands                           4
+Total number of commands                               4
+Area increased by cell sizing                       0.00
+Total area increased                                0.00
+Information: Starting ECO timing update at [ Sat Aug 22 00:16:20 2026 ] (memory usage:   1205.1 MB)
+Information: Finished ECO timing update at [ Sat Aug 22 00:16:25 2026 ] (memory usage:   1205.1 MB)
+Information: 4530 violating endpoints have been found...
+Information: 4530 violating endpoints found...
+ECO Summary:
+--------------------------------------------------------
+Number of size_cell commands                          29
+Total number of commands                              29
+Area increased by cell sizing                       0.00
+Total area increased                                0.00
+Information: Starting ECO timing update at [ Sat Aug 22 00:16:41 2026 ] (memory usage:   1205.1 MB)
+Information: Finished ECO timing update at [ Sat Aug 22 00:16:44 2026 ] (memory usage:   1205.1 MB)
+Information: 4530 violating endpoints have been found...
+Information: 4530 violating endpoints found...
+ECO Summary:
+--------------------------------------------------------
+Number of size_cell commands                         115
+Total number of commands                             115
+Area increased by cell sizing                       0.00
+Total area increased                                0.00
+Information: Starting ECO timing update at [ Sat Aug 22 00:17:00 2026 ] (memory usage:   1206.4 MB)
+Information: Finished ECO timing update at [ Sat Aug 22 00:17:04 2026 ] (memory usage:   1206.4 MB)
+Information: 4530 violating endpoints have been found...
+Information: Starting fix_eco_timing    at [ Sat Aug 22 00:17:07 2026 ] (memory usage:   1206.4 MB)
+
+Available buffers:
+
+Information: 2084 violating endpoints have been found...
+report_constraint -all_violators -nosplit -min_delay -pba_mode { path }
+1
+report_constraint -all_violators -nosplit -max_delay -pba_mode { path }
+1
+ write_changes -format icctcl -output /mnt/hgfs/R4/RISCV/qor/dmsa/eco.tcl 
+0

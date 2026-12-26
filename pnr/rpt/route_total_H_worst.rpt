@@ -1,0 +1,1795 @@
+****************************************
+Report : timing
+        -path_type full_clock_expanded
+        -delay_type min
+        -max_paths 20
+        -report_by design
+        -nosplit
+        -input_pins
+        -nets
+        -transition_time
+        -capacitance
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Wed Sep  2 15:14:45 2026
+****************************************
+
+  Startpoint: id_stage_i/mult_dot_op_a_ex_o_reg_25_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_dot_op_a_ex_o_reg_25_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                    Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                0.00      0.00
+  source latency                                                                         0.00      0.00
+  clk_i (in)                                                                   0.00      0.00      0.00 r
+  clk_i (net)                                                 2     30.73
+  U2860/A1 (AND2X1_HVT)                                                        0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                         0.02      0.04      0.04 r ~
+  clk (net)                                                   1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                           0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                           0.01      0.01      0.04 f ~
+  cts1 (net)                                                  1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                           0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                           0.01      0.01      0.05 r ~
+  cts0 (net)                                                  3     22.37
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                           0.01      0.00      0.05 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                           0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                     1      4.83
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                           0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                           0.01      0.01      0.07 r ~
+  ctsbuf_net_244245 (net)                                     5     30.89
+  CTS_cts_inv_26286443/A (INVX8_LVT)                                           0.01      0.00      0.07 r
+  CTS_cts_inv_26286443/Y (INVX8_LVT)                                           0.02      0.01      0.08 f ~
+  ctsbuf_net_226227 (net)                                     7     29.58
+  CTS_cts_inv_24406255/A (INVX4_LVT)                                           0.02      0.00      0.08 f
+  CTS_cts_inv_24406255/Y (INVX4_LVT)                                           0.02      0.01      0.10 r ~
+  ctsbuf_net_139140 (net)                                    10     13.23
+  id_stage_i/mult_dot_op_a_ex_o_reg_25_/CLK (DFFARX1_HVT)                      0.02      0.00      0.10 r
+
+  id_stage_i/mult_dot_op_a_ex_o_reg_25_/CLK (DFFARX1_HVT)                      0.02      0.00      0.10 r
+  id_stage_i/mult_dot_op_a_ex_o_reg_25_/Q (DFFARX1_HVT)                        0.03      0.12      0.22 r ~
+  id_stage_i/mult_dot_op_a_ex_o[25] (net)                     2      3.03
+  CTS_copt_h_inst_9682/A (DELLN1X2_HVT)                                        0.03      0.00      0.22 r
+  CTS_copt_h_inst_9682/Y (DELLN1X2_HVT)                                        0.02      0.12      0.34 r ~
+  copt_net_1526 (net)                                         1      0.79
+  PLACE_HFSINV_549_651/A (INVX0_HVT)                                           0.02      0.00      0.34 r
+  PLACE_HFSINV_549_651/Y (INVX0_HVT)                                           0.02      0.02      0.36 f ~
+  PLACE_HFSNET_526 (net)                                      1      0.82
+  PLACE_HFSINV_459_650/A (IBUFFX8_HVT)                                         0.02      0.00      0.36 f
+  PLACE_HFSINV_459_650/Y (IBUFFX8_HVT)                                         0.03      0.05      0.41 r ~
+  PLACE_HFSNET_525 (net)                                     20     31.24
+  id_stage_i/U301/A2 (MUX21X1_RVT)                                             0.03      0.00      0.41 r
+  id_stage_i/U301/Y (MUX21X1_RVT)                                              0.02      0.04      0.45 r ~
+  id_stage_i/n1911 (net)                                      1      1.10
+  id_stage_i/mult_dot_op_a_ex_o_reg_25_/D (DFFARX1_HVT)                        0.02      0.00      0.45 r
+  data arrival time                                                                                0.45
+
+  clock clk_i (rise edge)                                                                0.00      0.00
+  source latency                                                                         0.00      0.00
+  clk_i (in)                                                                   0.00      0.00      0.00 r
+  clk_i (net)                                                 2     31.78
+  U2860/A1 (AND2X1_HVT)                                                        0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                         0.03      0.04      0.04 r ~
+  clk (net)                                                   1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                           0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                           0.02      0.01      0.04 f ~
+  cts1 (net)                                                  1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                           0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                           0.02      0.01      0.06 r ~
+  cts0 (net)                                                  3     29.22
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                           0.02      0.00      0.06 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                           0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                     1      6.37
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                           0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                           0.02      0.01      0.08 r ~
+  ctsbuf_net_244245 (net)                                     5     38.60
+  CTS_cts_inv_26286443/A (INVX8_LVT)                                           0.02      0.00      0.08 r
+  CTS_cts_inv_26286443/Y (INVX8_LVT)                                           0.02      0.01      0.09 f ~
+  ctsbuf_net_226227 (net)                                     7     35.31
+  CTS_cts_inv_24406255/A (INVX4_LVT)                                           0.02      0.00      0.09 f
+  CTS_cts_inv_24406255/Y (INVX4_LVT)                                           0.02      0.02      0.11 r ~
+  ctsbuf_net_139140 (net)                                    10     15.24
+  id_stage_i/mult_dot_op_a_ex_o_reg_25_/CLK (DFFARX1_HVT)                      0.02      0.00      0.11 r
+
+  clock uncertainty                                                                      0.35      0.46
+  library hold time                                                                     -0.01      0.45
+  data required time                                                                               0.45
+  --------------------------------------------------------------------------------------------------------------
+  data required time                                                                               0.45
+  data arrival time                                                                               -0.45
+  --------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_16__15_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_16__15_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                         Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     30.73
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.02      0.04      0.04 r ~
+  clk (net)                                                        1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.01      0.01      0.04 f ~
+  cts1 (net)                                                       1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.01      0.01      0.05 r ~
+  cts0 (net)                                                       3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                               0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                               0.01      0.01      0.06 f ~
+  cts4 (net)                                                       2     31.50
+  CTS_cts_inv_26666481/A (INVX8_LVT)                                                0.01      0.00      0.06 f
+  CTS_cts_inv_26666481/Y (INVX8_LVT)                                                0.01      0.01      0.07 r ~
+  ctsbuf_net_241242 (net)                                          4     27.94
+  CTS_cts_inv_26226437/A (INVX8_LVT)                                                0.01      0.00      0.07 r
+  CTS_cts_inv_26226437/Y (INVX8_LVT)                                                0.01      0.01      0.08 f ~
+  ctsbuf_net_220221 (net)                                          6     19.23
+  CTS_cts_inv_23296144/A (INVX4_LVT)                                                0.01      0.00      0.08 f
+  CTS_cts_inv_23296144/Y (INVX4_LVT)                                                0.02      0.02      0.10 r ~
+  ctsbuf_net_2829 (net)                                           10     19.28
+  id_stage_i/registers_i/rf_reg_reg_16__15_/CLK (DFFARX1_HVT)                       0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_16__15_/CLK (DFFARX1_HVT)                       0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_16__15_/Q (DFFARX1_HVT)                         0.02      0.11      0.21 f ~
+  id_stage_i/registers_i/rf_reg_16__15_ (net)                      1      1.49
+  id_stage_i/registers_i/CTS_copt_h_inst_10225/A (NBUFFX2_HVT)                      0.02      0.00      0.21 f
+  id_stage_i/registers_i/CTS_copt_h_inst_10225/Y (NBUFFX2_HVT)                      0.01      0.03      0.24 f ~
+  id_stage_i/registers_i/copt_net_2062 (net)                       1      0.74
+  id_stage_i/registers_i/PLACE_ZBUF_inst_2240/A (DELLN1X2_HVT)                      0.01      0.00      0.24 f
+  id_stage_i/registers_i/PLACE_ZBUF_inst_2240/Y (DELLN1X2_HVT)                      0.05      0.16      0.41 f ~
+  id_stage_i/registers_i/PLACE_ZBUF_483 (net)                      4     10.99
+  id_stage_i/registers_i/U1103/A4 (AO222X1_HVT)                                     0.05      0.00      0.41 f
+  id_stage_i/registers_i/U1103/Y (AO222X1_HVT)                                      0.02      0.06      0.46 f ~
+  id_stage_i/registers_i/n2746 (net)                               1      1.22
+  id_stage_i/registers_i/rf_reg_reg_16__15_/D (DFFARX1_HVT)                         0.02      0.00      0.46 f
+  data arrival time                                                                                     0.46
+
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     31.78
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.03      0.04      0.04 r ~
+  clk (net)                                                        1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.02      0.01      0.04 f ~
+  cts1 (net)                                                       1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.02      0.01      0.06 r ~
+  cts0 (net)                                                       3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                               0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                               0.01      0.01      0.07 f ~
+  cts4 (net)                                                       2     35.79
+  CTS_cts_inv_26666481/A (INVX8_LVT)                                                0.01      0.00      0.07 f
+  CTS_cts_inv_26666481/Y (INVX8_LVT)                                                0.02      0.01      0.08 r ~
+  ctsbuf_net_241242 (net)                                          4     32.61
+  CTS_cts_inv_26226437/A (INVX8_LVT)                                                0.02      0.00      0.08 r
+  CTS_cts_inv_26226437/Y (INVX8_LVT)                                                0.02      0.01      0.09 f ~
+  ctsbuf_net_220221 (net)                                          6     24.15
+  CTS_cts_inv_23296144/A (INVX4_LVT)                                                0.02      0.00      0.09 f
+  CTS_cts_inv_23296144/Y (INVX4_LVT)                                                0.02      0.02      0.11 r ~
+  ctsbuf_net_2829 (net)                                           10     21.29
+  id_stage_i/registers_i/rf_reg_reg_16__15_/CLK (DFFARX1_HVT)                       0.02      0.00      0.11 r
+
+  clock uncertainty                                                                           0.35      0.46
+  library hold time                                                                           0.00      0.47
+  data required time                                                                                    0.47
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                    0.47
+  data arrival time                                                                                    -0.46
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                     -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_28__27_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_28__27_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                         Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     30.73
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.02      0.04      0.04 r ~
+  clk (net)                                                        1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.01      0.01      0.04 f ~
+  cts1 (net)                                                       1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.01      0.01      0.05 r ~
+  cts0 (net)                                                       3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                               0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                               0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                          3     28.09
+  CTS_cts_inv_26676482/A (INVX16_LVT)                                               0.01      0.00      0.06 f
+  CTS_cts_inv_26676482/Y (INVX16_LVT)                                               0.01      0.01      0.07 r ~
+  ctsbuf_net_242243 (net)                                          5     36.96
+  CTS_cts_inv_26316446/A (INVX8_LVT)                                                0.01      0.00      0.07 r
+  CTS_cts_inv_26316446/Y (INVX8_LVT)                                                0.02      0.01      0.08 f ~
+  ctsbuf_net_229230 (net)                                         10     32.89
+  CTS_cts_inv_24316246/A (INVX4_LVT)                                                0.02      0.00      0.08 f
+  CTS_cts_inv_24316246/Y (INVX4_LVT)                                                0.02      0.01      0.10 r ~
+  ctsbuf_net_130131 (net)                                         10     11.91
+  id_stage_i/registers_i/rf_reg_reg_28__27_/CLK (DFFARX1_HVT)                       0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_28__27_/CLK (DFFARX1_HVT)                       0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_28__27_/Q (DFFARX1_HVT)                         0.04      0.14      0.23 r ~
+  id_stage_i/registers_i/rf_reg_28__27_ (net)                      3      6.97
+  id_stage_i/registers_i/CTS_copt_h_inst_9058/A (DELLN2X2_HVT)                      0.04      0.00      0.23 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9058/Y (DELLN2X2_HVT)                      0.02      0.17      0.40 r ~
+  id_stage_i/registers_i/copt_net_906 (net)                        1      3.42
+  id_stage_i/registers_i/U861/A4 (AO222X1_RVT)                                      0.02      0.00      0.40 r
+  id_stage_i/registers_i/U861/Y (AO222X1_RVT)                                       0.02      0.05      0.45 r ~
+  id_stage_i/registers_i/n2374 (net)                               1      1.07
+  id_stage_i/registers_i/rf_reg_reg_28__27_/D (DFFARX1_HVT)                         0.02      0.00      0.45 r
+  data arrival time                                                                                     0.45
+
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     31.78
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.03      0.04      0.04 r ~
+  clk (net)                                                        1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.02      0.01      0.04 f ~
+  cts1 (net)                                                       1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.02      0.01      0.06 r ~
+  cts0 (net)                                                       3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                               0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                               0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                          3     35.13
+  CTS_cts_inv_26676482/A (INVX16_LVT)                                               0.01      0.00      0.07 f
+  CTS_cts_inv_26676482/Y (INVX16_LVT)                                               0.01      0.01      0.08 r ~
+  ctsbuf_net_242243 (net)                                          5     43.92
+  CTS_cts_inv_26316446/A (INVX8_LVT)                                                0.01      0.00      0.08 r
+  CTS_cts_inv_26316446/Y (INVX8_LVT)                                                0.02      0.01      0.09 f ~
+  ctsbuf_net_229230 (net)                                         10     41.09
+  CTS_cts_inv_24316246/A (INVX4_LVT)                                                0.02      0.00      0.10 f
+  CTS_cts_inv_24316246/Y (INVX4_LVT)                                                0.02      0.02      0.11 r ~
+  ctsbuf_net_130131 (net)                                         10     13.91
+  id_stage_i/registers_i/rf_reg_reg_28__27_/CLK (DFFARX1_HVT)                       0.02      0.00      0.11 r
+
+  clock uncertainty                                                                           0.35      0.46
+  library hold time                                                                          -0.01      0.45
+  data required time                                                                                    0.45
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                    0.45
+  data arrival time                                                                                    -0.45
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                     -0.00
+
+
+
+  Startpoint: id_stage_i/mult_operator_ex_o_reg_0_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_operator_ex_o_reg_0_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                         Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     30.73
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.02      0.04      0.04 r ~
+  clk (net)                                                        1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.01      0.01      0.04 f ~
+  cts1 (net)                                                       1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.01      0.01      0.05 r ~
+  cts0 (net)                                                       3     22.37
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                                0.01      0.00      0.05 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                                0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                          1      4.83
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                                0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                                0.01      0.01      0.07 r ~
+  ctsbuf_net_244245 (net)                                          5     30.89
+  CTS_cts_inv_26346449/A (INVX8_LVT)                                                0.01      0.00      0.07 r
+  CTS_cts_inv_26346449/Y (INVX8_LVT)                                                0.02      0.01      0.08 f ~
+  ctsbuf_net_232233 (net)                                          8     28.98
+  CTS_cts_inv_24776292/A (INVX4_LVT)                                                0.02      0.00      0.08 f
+  CTS_cts_inv_24776292/Y (INVX4_LVT)                                                0.02      0.01      0.10 r ~
+  ctsbuf_net_176177 (net)                                         10     13.89
+  id_stage_i/mult_operator_ex_o_reg_0_/CLK (DFFARX1_HVT)                            0.02      0.00      0.10 r
+
+  id_stage_i/mult_operator_ex_o_reg_0_/CLK (DFFARX1_HVT)                            0.02      0.00      0.10 r
+  id_stage_i/mult_operator_ex_o_reg_0_/Q (DFFARX1_HVT)                              0.04      0.13      0.23 r ~
+  id_stage_i/mult_operator_ex_o[0] (net)                           4      5.44
+  id_stage_i/CTS_copt_h_inst_9877/A (DELLN2X2_HVT)                                  0.04      0.00      0.23 r
+  id_stage_i/CTS_copt_h_inst_9877/Y (DELLN2X2_HVT)                                  0.02      0.16      0.39 r ~
+  id_stage_i/copt_net_1721 (net)                                   1      0.99
+  id_stage_i/U1569/A1 (MUX21X1_HVT)                                                 0.02      0.00      0.39 r
+  id_stage_i/U1569/Y (MUX21X1_HVT)                                                  0.03      0.06      0.45 r ~
+  id_stage_i/n1835 (net)                                           1      1.26
+  id_stage_i/mult_operator_ex_o_reg_0_/D (DFFARX1_HVT)                              0.03      0.00      0.45 r
+  data arrival time                                                                                     0.45
+
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     31.78
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.03      0.04      0.04 r ~
+  clk (net)                                                        1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.02      0.01      0.04 f ~
+  cts1 (net)                                                       1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.02      0.01      0.06 r ~
+  cts0 (net)                                                       3     29.22
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                                0.02      0.00      0.06 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                                0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                          1      6.37
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                                0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                                0.02      0.01      0.08 r ~
+  ctsbuf_net_244245 (net)                                          5     38.60
+  CTS_cts_inv_26346449/A (INVX8_LVT)                                                0.02      0.00      0.08 r
+  CTS_cts_inv_26346449/Y (INVX8_LVT)                                                0.02      0.01      0.09 f ~
+  ctsbuf_net_232233 (net)                                          8     36.26
+  CTS_cts_inv_24776292/A (INVX4_LVT)                                                0.02      0.00      0.09 f
+  CTS_cts_inv_24776292/Y (INVX4_LVT)                                                0.02      0.02      0.11 r ~
+  ctsbuf_net_176177 (net)                                         10     15.90
+  id_stage_i/mult_operator_ex_o_reg_0_/CLK (DFFARX1_HVT)                            0.02      0.00      0.11 r
+
+  clock uncertainty                                                                           0.35      0.46
+  library hold time                                                                          -0.01      0.45
+  data required time                                                                                    0.45
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                    0.45
+  data arrival time                                                                                    -0.45
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                     -0.00
+
+
+
+  Startpoint: if_stage_i/pc_id_o_reg_12_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: if_stage_i/pc_id_o_reg_12_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                         Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     30.73
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.02      0.04      0.04 r ~
+  clk (net)                                                        1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.01      0.01      0.04 f ~
+  cts1 (net)                                                       1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.01      0.01      0.05 r ~
+  cts0 (net)                                                       3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                               0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                               0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                          3     28.09
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                0.01      0.00      0.06 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                0.01      0.01      0.07 r ~
+  ctsbuf_net_243244 (net)                                          3     25.60
+  CTS_cts_inv_26386453/A (INVX16_LVT)                                               0.01      0.00      0.07 r
+  CTS_cts_inv_26386453/Y (INVX16_LVT)                                               0.01      0.01      0.08 f ~
+  ctsbuf_net_236237 (net)                                         10     32.55
+  CTS_cts_inv_24566271/A (INVX4_LVT)                                                0.01      0.00      0.08 f
+  CTS_cts_inv_24566271/Y (INVX4_LVT)                                                0.02      0.01      0.10 r ~
+  ctsbuf_net_155156 (net)                                         10     14.57
+  if_stage_i/pc_id_o_reg_12_/CLK (DFFARX1_HVT)                                      0.02      0.00      0.10 r
+
+  if_stage_i/pc_id_o_reg_12_/CLK (DFFARX1_HVT)                                      0.02      0.00      0.10 r
+  if_stage_i/pc_id_o_reg_12_/Q (DFFARX1_HVT)                                        0.02      0.12      0.21 r ~
+  if_stage_i/pc_id_o[12] (net)                                     1      1.60
+  CTS_copt_h_inst_9176/A (DELLN2X2_HVT)                                             0.02      0.00      0.21 r
+  CTS_copt_h_inst_9176/Y (DELLN2X2_HVT)                                             0.03      0.17      0.38 r ~
+  copt_net_1023 (net)                                              4      8.10
+  PLACE_ZINV_inst_2093/A (INVX0_LVT)                                                0.03      0.00      0.38 r
+  PLACE_ZINV_inst_2093/Y (INVX0_LVT)                                                0.02      0.01      0.39 f ~
+  PLACE_ZINV_17 (net)                                              1      0.91
+  PLACE_ZINV_inst_2092/A (INVX0_LVT)                                                0.02      0.00      0.39 f
+  PLACE_ZINV_inst_2092/Y (INVX0_LVT)                                                0.01      0.01      0.40 r ~
+  PLACE_ZINV_16 (net)                                              2      1.66
+  if_stage_i/U517/A4 (AO22X1_HVT)                                                   0.01      0.00      0.40 r
+  if_stage_i/U517/Y (AO22X1_HVT)                                                    0.02      0.05      0.45 r ~
+  if_stage_i/n436 (net)                                            1      1.44
+  if_stage_i/pc_id_o_reg_12_/D (DFFARX1_HVT)                                        0.02      0.00      0.45 r
+  data arrival time                                                                                     0.45
+
+  clock clk_i (rise edge)                                                                     0.00      0.00
+  source latency                                                                              0.00      0.00
+  clk_i (in)                                                                        0.00      0.00      0.00 r
+  clk_i (net)                                                      2     31.78
+  U2860/A1 (AND2X1_HVT)                                                             0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                              0.03      0.04      0.04 r ~
+  clk (net)                                                        1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                0.02      0.01      0.04 f ~
+  cts1 (net)                                                       1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                0.02      0.01      0.06 r ~
+  cts0 (net)                                                       3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                               0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                               0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                          3     35.13
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                0.01      0.00      0.07 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                0.02      0.01      0.08 r ~
+  ctsbuf_net_243244 (net)                                          3     31.34
+  CTS_cts_inv_26386453/A (INVX16_LVT)                                               0.02      0.00      0.08 r
+  CTS_cts_inv_26386453/Y (INVX16_LVT)                                               0.02      0.01      0.09 f ~
+  ctsbuf_net_236237 (net)                                         10     40.75
+  CTS_cts_inv_24566271/A (INVX4_LVT)                                                0.02      0.00      0.09 f
+  CTS_cts_inv_24566271/Y (INVX4_LVT)                                                0.02      0.02      0.11 r ~
+  ctsbuf_net_155156 (net)                                         10     16.58
+  if_stage_i/pc_id_o_reg_12_/CLK (DFFARX1_HVT)                                      0.02      0.00      0.11 r
+
+  clock uncertainty                                                                           0.35      0.46
+  library hold time                                                                          -0.01      0.45
+  data required time                                                                                    0.45
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                    0.45
+  data arrival time                                                                                    -0.45
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                     -0.00
+
+
+
+  Startpoint: id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                             Fanout    Cap      Trans      Incr      Path  
+  -----------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.02      0.04      0.04 r ~
+  clk (net)                                                            1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.01      0.01      0.04 f ~
+  cts1 (net)                                                           1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.01      0.01      0.05 r ~
+  cts0 (net)                                                           3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                   0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                   0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                              3     28.09
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                    0.01      0.00      0.06 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                    0.01      0.01      0.07 r ~
+  ctsbuf_net_243244 (net)                                              3     25.60
+  CTS_cts_inv_26386453/A (INVX16_LVT)                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26386453/Y (INVX16_LVT)                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_236237 (net)                                             10     32.55
+  CTS_cts_inv_25146329/A (INVX4_LVT)                                                    0.01      0.00      0.08 f
+  CTS_cts_inv_25146329/Y (INVX4_LVT)                                                    0.01      0.01      0.09 r ~
+  ctsbuf_net_213214 (net)                                             10     12.48
+  id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_/CLK (DFFARX1_HVT)                      0.01      0.00      0.09 r
+
+  id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_/CLK (DFFARX1_HVT)                      0.01      0.00      0.09 r
+  id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_/Q (DFFARX1_HVT)                        0.03      0.11      0.21 f ~
+  id_stage_i/hwlp_end_o[46] (net)                                      1      1.87
+  CTS_copt_h_inst_10656/A (DELLN1X2_HVT)                                                0.03      0.00      0.21 f
+  CTS_copt_h_inst_10656/Y (DELLN1X2_HVT)                                                0.04      0.16      0.37 f ~
+  copt_net_2487 (net)                                                  4      8.67
+  id_stage_i/U1384/A2 (AO222X1_HVT)                                                     0.04      0.00      0.37 f
+  id_stage_i/U1384/Y (AO222X1_HVT)                                                      0.04      0.08      0.45 f ~
+  id_stage_i/n1494 (net)                                               1      4.39
+  id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_/D (DFFARX1_HVT)                        0.04      0.00      0.45 f
+  data arrival time                                                                                         0.45
+
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.03      0.04      0.04 r ~
+  clk (net)                                                            1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.02      0.01      0.04 f ~
+  cts1 (net)                                                           1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.02      0.01      0.06 r ~
+  cts0 (net)                                                           3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                   0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                   0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                              3     35.13
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                    0.01      0.00      0.07 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                    0.02      0.01      0.08 r ~
+  ctsbuf_net_243244 (net)                                              3     31.34
+  CTS_cts_inv_26386453/A (INVX16_LVT)                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26386453/Y (INVX16_LVT)                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_236237 (net)                                             10     40.75
+  CTS_cts_inv_25146329/A (INVX4_LVT)                                                    0.02      0.00      0.09 f
+  CTS_cts_inv_25146329/Y (INVX4_LVT)                                                    0.02      0.01      0.11 r ~
+  ctsbuf_net_213214 (net)                                             10     14.49
+  id_stage_i/hwloop_regs_i_hwlp_end_q_reg_1__14_/CLK (DFFARX1_HVT)                      0.02      0.00      0.11 r
+
+  clock uncertainty                                                                               0.35      0.46
+  library hold time                                                                              -0.01      0.45
+  data required time                                                                                        0.45
+  -----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                        0.45
+  data arrival time                                                                                        -0.45
+  -----------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                         -0.00
+
+
+
+  Startpoint: cs_registers_i_mstatus_q_reg_0_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: cs_registers_i_mstatus_q_reg_0_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                             Fanout    Cap      Trans      Incr      Path  
+  -----------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.02      0.04      0.04 r ~
+  clk (net)                                                            1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.01      0.01      0.04 f ~
+  cts1 (net)                                                           1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.01      0.01      0.05 r ~
+  cts0 (net)                                                           3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                   0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                   0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                              3     28.09
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                    0.01      0.00      0.06 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                    0.01      0.01      0.07 r ~
+  ctsbuf_net_243244 (net)                                              3     25.60
+  CTS_cts_inv_26386453/A (INVX16_LVT)                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26386453/Y (INVX16_LVT)                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_236237 (net)                                             10     32.55
+  CTS_cts_inv_24376252/A (INVX4_LVT)                                                    0.01      0.00      0.08 f
+  CTS_cts_inv_24376252/Y (INVX4_LVT)                                                    0.02      0.02      0.10 r ~
+  ctsbuf_net_136137 (net)                                             10     25.21
+  cs_registers_i_mstatus_q_reg_0_/CLK (DFFARX1_HVT)                                     0.02      0.00      0.10 r
+
+  cs_registers_i_mstatus_q_reg_0_/CLK (DFFARX1_HVT)                                     0.02      0.00      0.10 r
+  cs_registers_i_mstatus_q_reg_0_/Q (DFFARX1_HVT)                                       0.02      0.12      0.22 r ~
+  irq_enable (net)                                                     1      1.25
+  CTS_copt_h_inst_9825/A (DELLN2X2_HVT)                                                 0.02      0.00      0.22 r
+  CTS_copt_h_inst_9825/Y (DELLN2X2_HVT)                                                 0.04      0.18      0.40 r ~
+  copt_net_1669 (net)                                                  5     12.70
+  U1824/A4 (AO22X1_HVT)                                                                 0.04      0.00      0.40 r
+  U1824/Y (AO22X1_HVT)                                                                  0.02      0.06      0.46 r ~
+  n1063 (net)                                                          1      2.14
+  cs_registers_i_mstatus_q_reg_0_/D (DFFARX1_HVT)                                       0.02      0.00      0.46 r
+  data arrival time                                                                                         0.46
+
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.03      0.04      0.04 r ~
+  clk (net)                                                            1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.02      0.01      0.04 f ~
+  cts1 (net)                                                           1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.02      0.01      0.06 r ~
+  cts0 (net)                                                           3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                   0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                   0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                              3     35.13
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                    0.01      0.00      0.07 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                    0.02      0.01      0.08 r ~
+  ctsbuf_net_243244 (net)                                              3     31.34
+  CTS_cts_inv_26386453/A (INVX16_LVT)                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26386453/Y (INVX16_LVT)                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_236237 (net)                                             10     40.75
+  CTS_cts_inv_24376252/A (INVX4_LVT)                                                    0.02      0.00      0.09 f
+  CTS_cts_inv_24376252/Y (INVX4_LVT)                                                    0.03      0.02      0.11 r ~
+  ctsbuf_net_136137 (net)                                             10     27.22
+  cs_registers_i_mstatus_q_reg_0_/CLK (DFFARX1_HVT)                                     0.03      0.00      0.12 r
+
+  clock uncertainty                                                                               0.35      0.47
+  library hold time                                                                              -0.01      0.46
+  data required time                                                                                        0.46
+  -----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                        0.46
+  data arrival time                                                                                        -0.46
+  -----------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                         -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_13__29_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_13__29_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                             Fanout    Cap      Trans      Incr      Path  
+  -----------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.02      0.04      0.04 r ~
+  clk (net)                                                            1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.01      0.01      0.04 f ~
+  cts1 (net)                                                           1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.01      0.01      0.05 r ~
+  cts0 (net)                                                           3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                   0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                   0.01      0.01      0.06 f ~
+  cts4 (net)                                                           2     31.50
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                   0.01      0.01      0.07 r ~
+  ctsbuf_net_240241 (net)                                              7     46.08
+  CTS_cts_inv_26166431/A (INVX4_LVT)                                                    0.01      0.00      0.07 r
+  CTS_cts_inv_26166431/Y (INVX4_LVT)                                                    0.02      0.01      0.08 f ~
+  ctsbuf_net_214215 (net)                                              5     12.49
+  CTS_cts_inv_23286143/A (INVX4_LVT)                                                    0.02      0.00      0.08 f
+  CTS_cts_inv_23286143/Y (INVX4_LVT)                                                    0.01      0.01      0.10 r ~
+  ctsbuf_net_2728 (net)                                               10     11.24
+  id_stage_i/registers_i/rf_reg_reg_13__29_/CLK (DFFARX1_HVT)                           0.01      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_13__29_/CLK (DFFARX1_HVT)                           0.01      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_13__29_/Q (DFFARX1_HVT)                             0.02      0.11      0.21 r ~
+  id_stage_i/registers_i/rf_reg_13__29_ (net)                          1      0.41
+  id_stage_i/registers_i/CTS_copt_h_inst_10124/A (DELLN2X2_HVT)                         0.02      0.00      0.21 r
+  id_stage_i/registers_i/CTS_copt_h_inst_10124/Y (DELLN2X2_HVT)                         0.04      0.18      0.38 r ~
+  id_stage_i/registers_i/copt_net_1963 (net)                           4     12.57
+  id_stage_i/registers_i/U1171/A4 (AO222X1_RVT)                                         0.04      0.00      0.38 r
+  id_stage_i/registers_i/U1171/Y (AO222X1_RVT)                                          0.03      0.06      0.44 r ~
+  id_stage_i/registers_i/n2856 (net)                                   1      4.40
+  id_stage_i/registers_i/rf_reg_reg_13__29_/D (DFFARX1_HVT)                             0.03      0.00      0.44 r
+  data arrival time                                                                                         0.44
+
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.03      0.04      0.04 r ~
+  clk (net)                                                            1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.02      0.01      0.04 f ~
+  cts1 (net)                                                           1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.02      0.01      0.06 r ~
+  cts0 (net)                                                           3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                   0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                   0.01      0.01      0.07 f ~
+  cts4 (net)                                                           2     35.79
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                   0.01      0.00      0.07 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                   0.02      0.01      0.08 r ~
+  ctsbuf_net_240241 (net)                                              7     54.63
+  CTS_cts_inv_26166431/A (INVX4_LVT)                                                    0.02      0.00      0.08 r
+  CTS_cts_inv_26166431/Y (INVX4_LVT)                                                    0.02      0.01      0.09 f ~
+  ctsbuf_net_214215 (net)                                              5     16.58
+  CTS_cts_inv_23286143/A (INVX4_LVT)                                                    0.02      0.00      0.10 f
+  CTS_cts_inv_23286143/Y (INVX4_LVT)                                                    0.02      0.01      0.11 r ~
+  ctsbuf_net_2728 (net)                                               10     13.25
+  id_stage_i/registers_i/rf_reg_reg_13__29_/CLK (DFFARX1_HVT)                           0.02      0.00      0.11 r
+
+  clock uncertainty                                                                               0.35      0.46
+  library hold time                                                                              -0.01      0.44
+  data required time                                                                                        0.44
+  -----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                        0.44
+  data arrival time                                                                                        -0.44
+  -----------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                         -0.00
+
+
+
+  Startpoint: id_stage_i/mult_dot_op_a_ex_o_reg_7_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/mult_dot_op_a_ex_o_reg_7_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                             Fanout    Cap      Trans      Incr      Path  
+  -----------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.02      0.04      0.04 r ~
+  clk (net)                                                            1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.01      0.01      0.04 f ~
+  cts1 (net)                                                           1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.01      0.01      0.05 r ~
+  cts0 (net)                                                           3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                   0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                   0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                              3     28.09
+  CTS_inv_drc_cln8097/A (INVX16_LVT)                                                    0.01      0.00      0.06 f
+  CTS_inv_drc_cln8097/Y (INVX16_LVT)                                                    0.01      0.01      0.07 r ~
+  cts2 (net)                                                           3     27.61
+  CTS_cts_inv_26376452/A (INVX8_LVT)                                                    0.01      0.00      0.07 r
+  CTS_cts_inv_26376452/Y (INVX8_LVT)                                                    0.02      0.01      0.08 f ~
+  ctsbuf_net_235236 (net)                                             10     27.98
+  CTS_cts_inv_24936308/A (INVX4_LVT)                                                    0.02      0.00      0.08 f
+  CTS_cts_inv_24936308/Y (INVX4_LVT)                                                    0.02      0.01      0.09 r ~
+  ctsbuf_net_192193 (net)                                             10     12.34
+  id_stage_i/mult_dot_op_a_ex_o_reg_7_/CLK (DFFARX1_HVT)                                0.02      0.00      0.10 r
+
+  id_stage_i/mult_dot_op_a_ex_o_reg_7_/CLK (DFFARX1_HVT)                                0.02      0.00      0.10 r
+  id_stage_i/mult_dot_op_a_ex_o_reg_7_/Q (DFFARX1_HVT)                                  0.02      0.11      0.21 r ~
+  id_stage_i/mult_dot_op_a_ex_o[7] (net)                               1      1.33
+  CTS_copt_h_inst_9803/A (DELLN2X2_HVT)                                                 0.02      0.00      0.21 r
+  CTS_copt_h_inst_9803/Y (DELLN2X2_HVT)                                                 0.01      0.16      0.37 r ~
+  copt_net_1647 (net)                                                  1      0.81
+  PLACE_ZBUF_inst_3520/A (NBUFFX2_HVT)                                                  0.01      0.00      0.37 r
+  PLACE_ZBUF_inst_3520/Y (NBUFFX2_HVT)                                                  0.03      0.04      0.41 r ~
+  PLACE_ZBUF_520 (net)                                                 4      9.18
+  id_stage_i/U470/A2 (MUX21X1_RVT)                                                      0.03      0.00      0.41 r
+  id_stage_i/U470/Y (MUX21X1_RVT)                                                       0.02      0.04      0.45 r ~
+  id_stage_i/n1929 (net)                                               1      1.37
+  id_stage_i/mult_dot_op_a_ex_o_reg_7_/D (DFFARX1_HVT)                                  0.02      0.00      0.45 r
+  data arrival time                                                                                         0.45
+
+  clock clk_i (rise edge)                                                                         0.00      0.00
+  source latency                                                                                  0.00      0.00
+  clk_i (in)                                                                            0.00      0.00      0.00 r
+  clk_i (net)                                                          2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                 0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                  0.03      0.04      0.04 r ~
+  clk (net)                                                            1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                    0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                    0.02      0.01      0.04 f ~
+  cts1 (net)                                                           1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                    0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                    0.02      0.01      0.06 r ~
+  cts0 (net)                                                           3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                   0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                   0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                              3     35.13
+  CTS_inv_drc_cln8097/A (INVX16_LVT)                                                    0.01      0.00      0.07 f
+  CTS_inv_drc_cln8097/Y (INVX16_LVT)                                                    0.01      0.01      0.08 r ~
+  cts2 (net)                                                           3     33.35
+  CTS_cts_inv_26376452/A (INVX8_LVT)                                                    0.01      0.00      0.08 r
+  CTS_cts_inv_26376452/Y (INVX8_LVT)                                                    0.02      0.01      0.09 f ~
+  ctsbuf_net_235236 (net)                                             10     36.18
+  CTS_cts_inv_24936308/A (INVX4_LVT)                                                    0.02      0.00      0.09 f
+  CTS_cts_inv_24936308/Y (INVX4_LVT)                                                    0.02      0.01      0.11 r ~
+  ctsbuf_net_192193 (net)                                             10     14.35
+  id_stage_i/mult_dot_op_a_ex_o_reg_7_/CLK (DFFARX1_HVT)                                0.02      0.00      0.11 r
+
+  clock uncertainty                                                                               0.35      0.46
+  library hold time                                                                              -0.01      0.45
+  data required time                                                                                        0.45
+  -----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                        0.45
+  data arrival time                                                                                        -0.45
+  -----------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                         -0.00
+
+
+
+  Startpoint: if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                                             3     28.09
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                                   0.01      0.01      0.07 r ~
+  ctsbuf_net_243244 (net)                                                             3     25.60
+  CTS_cts_inv_26356450/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26356450/Y (INVX8_LVT)                                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_233234 (net)                                                            10     23.18
+  CTS_cts_inv_24426257/A (INVX4_LVT)                                                                   0.01      0.00      0.08 f
+  CTS_cts_inv_24426257/Y (INVX4_LVT)                                                                   0.01      0.01      0.09 r ~
+  ctsbuf_net_141142 (net)                                                            10     11.48
+  if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_/CLK (DFFARX1_HVT)                      0.01      0.00      0.10 r
+
+  if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_/CLK (DFFARX1_HVT)                      0.01      0.00      0.10 r
+  if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_/Q (DFFARX1_HVT)                        0.02      0.11      0.21 r ~
+  if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q[13] (net)                     1      1.02
+  if_stage_i/CTS_copt_h_inst_10426/A (DELLN2X2_HVT)                                                    0.02      0.00      0.21 r
+  if_stage_i/CTS_copt_h_inst_10426/Y (DELLN2X2_HVT)                                                    0.04      0.18      0.38 r ~
+  if_stage_i/copt_net_2260 (net)                                                      7     12.24
+  if_stage_i/U583/A2 (AO22X1_HVT)                                                                      0.04      0.00      0.38 r
+  if_stage_i/U583/Y (AO22X1_HVT)                                                                       0.02      0.07      0.45 r ~
+  if_stage_i/prefetch_32_prefetch_buffer_i_n274 (net)                                 1      1.03
+  if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_/D (DFFARX1_HVT)                        0.02      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                                             3     35.13
+  CTS_cts_inv_26686483/A (INVX8_LVT)                                                                   0.01      0.00      0.07 f
+  CTS_cts_inv_26686483/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 r ~
+  ctsbuf_net_243244 (net)                                                             3     31.34
+  CTS_cts_inv_26356450/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26356450/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_233234 (net)                                                            10     31.37
+  CTS_cts_inv_24426257/A (INVX4_LVT)                                                                   0.02      0.00      0.10 f
+  CTS_cts_inv_24426257/Y (INVX4_LVT)                                                                   0.02      0.01      0.11 r ~
+  ctsbuf_net_141142 (net)                                                            10     13.49
+  if_stage_i/prefetch_32_prefetch_buffer_i_instr_addr_q_reg_13_/CLK (DFFARX1_HVT)                      0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_29__19_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_29__19_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  cts4 (net)                                                                          2     31.50
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                                  0.01      0.00      0.06 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 r ~
+  ctsbuf_net_240241 (net)                                                             7     46.08
+  CTS_cts_inv_26276442/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26276442/Y (INVX8_LVT)                                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_225226 (net)                                                             9     22.23
+  CTS_cts_inv_24006215/A (INVX4_LVT)                                                                   0.01      0.00      0.08 f
+  CTS_cts_inv_24006215/Y (INVX4_LVT)                                                                   0.02      0.01      0.10 r ~
+  ctsbuf_net_99100 (net)                                                             10     13.41
+  id_stage_i/registers_i/rf_reg_reg_29__19_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_29__19_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_29__19_/Q (DFFARX1_HVT)                                            0.02      0.12      0.21 r ~
+  id_stage_i/registers_i/rf_reg_29__19_ (net)                                         1      1.51
+  id_stage_i/registers_i/CTS_copt_h_inst_9986/A (DELLN1X2_HVT)                                         0.02      0.00      0.21 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9986/Y (DELLN1X2_HVT)                                         0.02      0.12      0.33 r ~
+  id_stage_i/registers_i/copt_net_1829 (net)                                          1      0.94
+  id_stage_i/registers_i/PLACE_ZBUF_inst_2389/A (DELLN1X2_LVT)                                         0.02      0.00      0.33 r
+  id_stage_i/registers_i/PLACE_ZBUF_inst_2389/Y (DELLN1X2_LVT)                                         0.03      0.07      0.40 r ~
+  id_stage_i/registers_i/PLACE_ZBUF_559 (net)                                         4     13.94
+  id_stage_i/registers_i/U187/A4 (AO222X1_RVT)                                                         0.03      0.00      0.40 r
+  id_stage_i/registers_i/U187/Y (AO222X1_RVT)                                                          0.02      0.05      0.45 r ~
+  id_stage_i/registers_i/n2334 (net)                                                  1      0.83
+  id_stage_i/registers_i/rf_reg_reg_29__19_/D (DFFARX1_HVT)                                            0.02      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  cts4 (net)                                                                          2     35.79
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                                  0.01      0.00      0.07 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                                  0.02      0.01      0.08 r ~
+  ctsbuf_net_240241 (net)                                                             7     54.63
+  CTS_cts_inv_26276442/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26276442/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_225226 (net)                                                             9     29.61
+  CTS_cts_inv_24006215/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_24006215/Y (INVX4_LVT)                                                                   0.02      0.01      0.11 r ~
+  ctsbuf_net_99100 (net)                                                             10     15.42
+  id_stage_i/registers_i/rf_reg_reg_29__19_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_7__25_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_7__25_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                                             3     28.09
+  CTS_cts_inv_26676482/A (INVX16_LVT)                                                                  0.01      0.00      0.06 f
+  CTS_cts_inv_26676482/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 r ~
+  ctsbuf_net_242243 (net)                                                             5     36.96
+  CTS_cts_inv_26326447/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26326447/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 f ~
+  ctsbuf_net_230231 (net)                                                            10     32.19
+  CTS_cts_inv_24136228/A (INVX4_LVT)                                                                   0.02      0.00      0.08 f
+  CTS_cts_inv_24136228/Y (INVX4_LVT)                                                                   0.02      0.02      0.10 r ~
+  ctsbuf_net_112113 (net)                                                            10     17.01
+  id_stage_i/registers_i/rf_reg_reg_7__25_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_7__25_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_7__25_/Q (DFFARX1_HVT)                                             0.04      0.14      0.24 r ~
+  id_stage_i/registers_i/rf_reg_7__25_ (net)                                          3      6.89
+  id_stage_i/registers_i/CTS_ZBUF_inst_10812/A (DELLN2X2_HVT)                                          0.04      0.00      0.24 r
+  id_stage_i/registers_i/CTS_ZBUF_inst_10812/Y (DELLN2X2_HVT)                                          0.02      0.17      0.41 r ~
+  id_stage_i/registers_i/CTS_ZBUF_3 (net)                                             1      2.86
+  id_stage_i/registers_i/U329/A4 (AO222X1_RVT)                                                         0.02      0.00      0.41 r
+  id_stage_i/registers_i/U329/Y (AO222X1_RVT)                                                          0.02      0.05      0.46 r ~
+  id_stage_i/registers_i/n3044 (net)                                                  1      1.55
+  id_stage_i/registers_i/rf_reg_reg_7__25_/D (DFFARX1_HVT)                                             0.02      0.00      0.46 r
+  data arrival time                                                                                                        0.46
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                                             3     35.13
+  CTS_cts_inv_26676482/A (INVX16_LVT)                                                                  0.01      0.00      0.07 f
+  CTS_cts_inv_26676482/Y (INVX16_LVT)                                                                  0.01      0.01      0.08 r ~
+  ctsbuf_net_242243 (net)                                                             5     43.92
+  CTS_cts_inv_26326447/A (INVX8_LVT)                                                                   0.01      0.00      0.08 r
+  CTS_cts_inv_26326447/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_230231 (net)                                                            10     40.39
+  CTS_cts_inv_24136228/A (INVX4_LVT)                                                                   0.02      0.00      0.10 f
+  CTS_cts_inv_24136228/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_112113 (net)                                                            10     19.02
+  id_stage_i/registers_i/rf_reg_reg_7__25_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.46
+  data required time                                                                                                       0.46
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.46
+  data arrival time                                                                                                       -0.46
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_3__18_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_3__18_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  cts4 (net)                                                                          2     31.50
+  CTS_cts_inv_26666481/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26666481/Y (INVX8_LVT)                                                                   0.01      0.01      0.07 r ~
+  ctsbuf_net_241242 (net)                                                             4     27.94
+  CTS_cts_inv_26216436/A (INVX4_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26216436/Y (INVX4_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_219220 (net)                                                             7     16.26
+  CTS_cts_inv_23376152/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_23376152/Y (INVX4_LVT)                                                                   0.02      0.01      0.10 r ~
+  ctsbuf_net_3637 (net)                                                              10     11.39
+  id_stage_i/registers_i/rf_reg_reg_3__18_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_3__18_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_3__18_/Q (DFFARX1_HVT)                                             0.02      0.11      0.21 f ~
+  id_stage_i/registers_i/rf_reg_3__18_ (net)                                          1      0.42
+  id_stage_i/registers_i/CTS_copt_h_inst_9406/A (DELLN1X2_HVT)                                         0.02      0.00      0.21 f
+  id_stage_i/registers_i/CTS_copt_h_inst_9406/Y (DELLN1X2_HVT)                                         0.02      0.15      0.35 f ~
+  id_stage_i/registers_i/copt_net_1251 (net)                                          1      2.66
+  id_stage_i/registers_i/PLACE_ZBUF_inst_1277/A (NBUFFX4_HVT)                                          0.02      0.00      0.35 f
+  id_stage_i/registers_i/PLACE_ZBUF_inst_1277/Y (NBUFFX4_HVT)                                          0.03      0.04      0.40 f ~
+  id_stage_i/registers_i/PLACE_ZBUF_99 (net)                                          4     17.21
+  id_stage_i/registers_i/U1365/A4 (AO222X1_HVT)                                                        0.03      0.00      0.40 f
+  id_stage_i/registers_i/U1365/Y (AO222X1_HVT)                                                         0.04      0.06      0.46 f ~
+  id_stage_i/registers_i/n3165 (net)                                                  1      3.78
+  id_stage_i/registers_i/rf_reg_reg_3__18_/D (DFFARX1_HVT)                                             0.04      0.00      0.46 f
+  data arrival time                                                                                                        0.46
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  cts4 (net)                                                                          2     35.79
+  CTS_cts_inv_26666481/A (INVX8_LVT)                                                                   0.01      0.00      0.07 f
+  CTS_cts_inv_26666481/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 r ~
+  ctsbuf_net_241242 (net)                                                             4     32.61
+  CTS_cts_inv_26216436/A (INVX4_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26216436/Y (INVX4_LVT)                                                                   0.02      0.02      0.10 f ~
+  ctsbuf_net_219220 (net)                                                             7     22.00
+  CTS_cts_inv_23376152/A (INVX4_LVT)                                                                   0.02      0.00      0.10 f
+  CTS_cts_inv_23376152/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_3637 (net)                                                              10     13.40
+  id_stage_i/registers_i/rf_reg_reg_3__18_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.12 r
+
+  clock uncertainty                                                                                              0.35      0.47
+  library hold time                                                                                             -0.00      0.46
+  data required time                                                                                                       0.46
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.46
+  data arrival time                                                                                                       -0.46
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_18__28_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_18__28_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  cts4 (net)                                                                          2     31.50
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                                  0.01      0.00      0.06 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 r ~
+  ctsbuf_net_240241 (net)                                                             7     46.08
+  CTS_cts_inv_26276442/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26276442/Y (INVX8_LVT)                                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_225226 (net)                                                             9     22.23
+  CTS_cts_inv_23786193/A (INVX4_LVT)                                                                   0.01      0.00      0.08 f
+  CTS_cts_inv_23786193/Y (INVX4_LVT)                                                                   0.01      0.01      0.10 r ~
+  ctsbuf_net_7778 (net)                                                              10     12.43
+  id_stage_i/registers_i/rf_reg_reg_18__28_/CLK (DFFARX1_HVT)                                          0.01      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_18__28_/CLK (DFFARX1_HVT)                                          0.01      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_18__28_/Q (DFFARX1_HVT)                                            0.04      0.13      0.22 r ~
+  id_stage_i/registers_i/rf_reg_18__28_ (net)                                         4      4.94
+  id_stage_i/registers_i/CTS_copt_h_inst_9087/A (DELLN2X2_HVT)                                         0.04      0.00      0.22 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9087/Y (DELLN2X2_HVT)                                         0.02      0.16      0.39 r ~
+  id_stage_i/registers_i/copt_net_934 (net)                                           1      1.49
+  id_stage_i/registers_i/U1069/A4 (AO222X1_RVT)                                                        0.02      0.00      0.39 r
+  id_stage_i/registers_i/U1069/Y (AO222X1_RVT)                                                         0.03      0.06      0.44 r ~
+  id_stage_i/registers_i/n2695 (net)                                                  1      3.68
+  id_stage_i/registers_i/rf_reg_reg_18__28_/D (DFFARX1_HVT)                                            0.03      0.00      0.44 r
+  data arrival time                                                                                                        0.44
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  cts4 (net)                                                                          2     35.79
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                                  0.01      0.00      0.07 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                                  0.02      0.01      0.08 r ~
+  ctsbuf_net_240241 (net)                                                             7     54.63
+  CTS_cts_inv_26276442/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26276442/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_225226 (net)                                                             9     29.61
+  CTS_cts_inv_23786193/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_23786193/Y (INVX4_LVT)                                                                   0.02      0.01      0.11 r ~
+  ctsbuf_net_7778 (net)                                                              10     14.44
+  id_stage_i/registers_i/rf_reg_reg_18__28_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.44
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/alu_operand_b_ex_o_reg_25_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: ex_stage_i/alu_i/div_i_AReg_DP_reg_25_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                                                   0.01      0.00      0.05 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                                                   0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                                             1      4.83
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                                                   0.01      0.01      0.07 r ~
+  ctsbuf_net_244245 (net)                                                             5     30.89
+  CTS_cts_inv_26416456/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26416456/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 f ~
+  ctsbuf_net_239240 (net)                                                             7     27.96
+  CTS_cts_inv_24106225/A (INVX4_LVT)                                                                   0.02      0.00      0.08 f
+  CTS_cts_inv_24106225/Y (INVX4_LVT)                                                                   0.02      0.02      0.10 r ~
+  ctsbuf_net_109110 (net)                                                            10     16.93
+  id_stage_i/alu_operand_b_ex_o_reg_25_/CLK (DFFARX1_HVT)                                              0.02      0.00      0.10 r
+
+  id_stage_i/alu_operand_b_ex_o_reg_25_/CLK (DFFARX1_HVT)                                              0.02      0.00      0.10 r
+  id_stage_i/alu_operand_b_ex_o_reg_25_/Q (DFFARX1_HVT)                                                0.05      0.13      0.23 f ~
+  id_stage_i/alu_operand_b_ex_o[25] (net)                                             3      5.27
+  ex_stage_i/alu_i/PLACE_HFSBUF_967_782/A (NBUFFX4_RVT)                                                0.05      0.00      0.23 f
+  ex_stage_i/alu_i/PLACE_HFSBUF_967_782/Y (NBUFFX4_RVT)                                                0.04      0.04      0.27 f ~
+  ex_stage_i/alu_i/PLACE_HFSNET_632 (net)                                             9     22.23
+  ex_stage_i/alu_i/U1928/A1 (MUX21X1_HVT)                                                              0.04      0.00      0.27 f
+  ex_stage_i/alu_i/U1928/Y (MUX21X1_HVT)                                                               0.03      0.06      0.33 f ~
+  ex_stage_i/alu_i/n366 (net)                                                         1      1.82
+  ex_stage_i/alu_i/U1927/A1 (XOR2X1_HVT)                                                               0.03      0.00      0.33 f
+  ex_stage_i/alu_i/U1927/Y (XOR2X1_HVT)                                                                0.03      0.05      0.39 f ~
+  ex_stage_i/alu_i/n375 (net)                                                         1      2.61
+  ex_stage_i/alu_i/U1324/B (FADDX1_LVT)                                                                0.03      0.00      0.39 f
+  ex_stage_i/alu_i/U1324/S (FADDX1_LVT)                                                                0.01      0.03      0.42 f ~
+  ex_stage_i/alu_i/n372 (net)                                                         1      1.14
+  ex_stage_i/alu_i/U2005/A2 (MUX21X1_HVT)                                                              0.01      0.00      0.42 f
+  ex_stage_i/alu_i/U2005/Y (MUX21X1_HVT)                                                               0.02      0.04      0.46 f ~
+  ex_stage_i/alu_i/n2411 (net)                                                        1      0.75
+  ex_stage_i/alu_i/div_i_AReg_DP_reg_25_/D (DFFARX1_HVT)                                               0.02      0.00      0.46 f
+  data arrival time                                                                                                        0.46
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                                                   0.02      0.00      0.06 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                                                   0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                                             1      6.37
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 r ~
+  ctsbuf_net_244245 (net)                                                             5     38.60
+  CTS_cts_inv_26266441/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26266441/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_224225 (net)                                                             6     35.57
+  CTS_cts_inv_23436158/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_23436158/Y (INVX4_LVT)                                                                   0.02      0.01      0.11 r ~
+  ctsbuf_net_4243 (net)                                                              10     13.80
+  ex_stage_i/alu_i/div_i_AReg_DP_reg_25_/CLK (DFFARX1_HVT)                                             0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                              0.00      0.46
+  data required time                                                                                                       0.46
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.46
+  data arrival time                                                                                                       -0.46
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_25__27_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_25__27_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                                             3     28.09
+  CTS_cts_inv_26676482/A (INVX16_LVT)                                                                  0.01      0.00      0.06 f
+  CTS_cts_inv_26676482/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 r ~
+  ctsbuf_net_242243 (net)                                                             5     36.96
+  CTS_cts_inv_26326447/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26326447/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 f ~
+  ctsbuf_net_230231 (net)                                                            10     32.19
+  CTS_cts_inv_24136228/A (INVX4_LVT)                                                                   0.02      0.00      0.08 f
+  CTS_cts_inv_24136228/Y (INVX4_LVT)                                                                   0.02      0.02      0.10 r ~
+  ctsbuf_net_112113 (net)                                                            10     17.01
+  id_stage_i/registers_i/rf_reg_reg_25__27_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_25__27_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_25__27_/Q (DFFARX1_HVT)                                            0.04      0.13      0.23 r ~
+  id_stage_i/registers_i/rf_reg_25__27_ (net)                                         4      4.84
+  id_stage_i/registers_i/CTS_copt_h_inst_9052/A (DELLN2X2_HVT)                                         0.04      0.00      0.23 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9052/Y (DELLN2X2_HVT)                                         0.02      0.16      0.39 r ~
+  id_stage_i/registers_i/copt_net_901 (net)                                           1      1.13
+  id_stage_i/registers_i/U317/A4 (AO222X1_RVT)                                                         0.02      0.00      0.39 r
+  id_stage_i/registers_i/U317/Y (AO222X1_RVT)                                                          0.03      0.06      0.45 r ~
+  id_stage_i/registers_i/n2470 (net)                                                  1      4.25
+  id_stage_i/registers_i/rf_reg_reg_25__27_/D (DFFARX1_HVT)                                            0.03      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                                             3     35.13
+  CTS_cts_inv_26676482/A (INVX16_LVT)                                                                  0.01      0.00      0.07 f
+  CTS_cts_inv_26676482/Y (INVX16_LVT)                                                                  0.01      0.01      0.08 r ~
+  ctsbuf_net_242243 (net)                                                             5     43.92
+  CTS_cts_inv_26326447/A (INVX8_LVT)                                                                   0.01      0.00      0.08 r
+  CTS_cts_inv_26326447/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_230231 (net)                                                            10     40.39
+  CTS_cts_inv_24136228/A (INVX4_LVT)                                                                   0.02      0.00      0.10 f
+  CTS_cts_inv_24136228/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_112113 (net)                                                            10     19.02
+  id_stage_i/registers_i/rf_reg_reg_25__27_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_14__11_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_14__11_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  cts4 (net)                                                                          2     31.50
+  CTS_cts_inv_26666481/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26666481/Y (INVX8_LVT)                                                                   0.01      0.01      0.07 r ~
+  ctsbuf_net_241242 (net)                                                             4     27.94
+  CTS_cts_inv_26226437/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26226437/Y (INVX8_LVT)                                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_220221 (net)                                                             6     19.23
+  CTS_cts_inv_23776192/A (INVX4_LVT)                                                                   0.01      0.00      0.08 f
+  CTS_cts_inv_23776192/Y (INVX4_LVT)                                                                   0.02      0.01      0.10 r ~
+  ctsbuf_net_7677 (net)                                                              10     14.86
+  id_stage_i/registers_i/rf_reg_reg_14__11_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_14__11_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_14__11_/Q (DFFARX1_HVT)                                            0.04      0.13      0.23 r ~
+  id_stage_i/registers_i/rf_reg_14__11_ (net)                                         4      5.94
+  id_stage_i/registers_i/CTS_copt_h_inst_9083/A (DELLN2X2_HVT)                                         0.04      0.00      0.23 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9083/Y (DELLN2X2_HVT)                                         0.02      0.17      0.40 r ~
+  id_stage_i/registers_i/copt_net_930 (net)                                           1      5.82
+  id_stage_i/registers_i/U1142/A4 (AO222X1_RVT)                                                        0.02      0.00      0.40 r
+  id_stage_i/registers_i/U1142/Y (AO222X1_RVT)                                                         0.02      0.05      0.45 r ~
+  id_stage_i/registers_i/n2806 (net)                                                  1      1.02
+  id_stage_i/registers_i/rf_reg_reg_14__11_/D (DFFARX1_HVT)                                            0.02      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  cts4 (net)                                                                          2     35.79
+  CTS_cts_inv_26666481/A (INVX8_LVT)                                                                   0.01      0.00      0.07 f
+  CTS_cts_inv_26666481/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 r ~
+  ctsbuf_net_241242 (net)                                                             4     32.61
+  CTS_cts_inv_26226437/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26226437/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_220221 (net)                                                             6     24.15
+  CTS_cts_inv_23776192/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_23776192/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_7677 (net)                                                              10     16.87
+  id_stage_i/registers_i/rf_reg_reg_14__11_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_18__15_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_18__15_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  cts4 (net)                                                                          2     31.50
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                                  0.01      0.00      0.06 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 r ~
+  ctsbuf_net_240241 (net)                                                             7     46.08
+  CTS_cts_inv_26246439/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26246439/Y (INVX8_LVT)                                                                   0.01      0.01      0.08 f ~
+  ctsbuf_net_222223 (net)                                                             7     23.36
+  CTS_cts_inv_23636178/A (INVX4_LVT)                                                                   0.01      0.00      0.08 f
+  CTS_cts_inv_23636178/Y (INVX4_LVT)                                                                   0.02      0.01      0.10 r ~
+  ctsbuf_net_6263 (net)                                                              10     13.81
+  id_stage_i/registers_i/rf_reg_reg_18__15_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_18__15_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_18__15_/Q (DFFARX1_HVT)                                            0.04      0.13      0.23 r ~
+  id_stage_i/registers_i/rf_reg_18__15_ (net)                                         4      6.38
+  id_stage_i/registers_i/CTS_copt_h_inst_9093/A (DELLN2X2_HVT)                                         0.04      0.00      0.23 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9093/Y (DELLN2X2_HVT)                                         0.02      0.17      0.40 r ~
+  id_stage_i/registers_i/copt_net_940 (net)                                           1      2.92
+  id_stage_i/registers_i/U122/A4 (AO222X1_RVT)                                                         0.02      0.00      0.40 r
+  id_stage_i/registers_i/U122/Y (AO222X1_RVT)                                                          0.02      0.05      0.45 r ~
+  id_stage_i/registers_i/n2682 (net)                                                  1      1.74
+  id_stage_i/registers_i/rf_reg_reg_18__15_/D (DFFARX1_HVT)                                            0.02      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cto_inv_cln_8108/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cto_inv_cln_8108/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  cts4 (net)                                                                          2     35.79
+  CTS_cts_inv_26656480/A (INVX16_LVT)                                                                  0.01      0.00      0.07 f
+  CTS_cts_inv_26656480/Y (INVX16_LVT)                                                                  0.02      0.01      0.08 r ~
+  ctsbuf_net_240241 (net)                                                             7     54.63
+  CTS_cts_inv_26246439/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26246439/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_222223 (net)                                                             7     29.09
+  CTS_cts_inv_23636178/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_23636178/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_6263 (net)                                                              10     15.82
+  id_stage_i/registers_i/rf_reg_reg_18__15_/CLK (DFFARX1_HVT)                                          0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                        -0.00
+
+
+
+  Startpoint: ex_stage_i/alu_i/div_i_State_SP_reg_0_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: ex_stage_i/alu_i/div_i_State_SP_reg_1_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                                                   0.01      0.00      0.05 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                                                   0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                                             1      4.83
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                                                   0.01      0.01      0.07 r ~
+  ctsbuf_net_244245 (net)                                                             5     30.89
+  CTS_cts_inv_26266441/A (INVX8_LVT)                                                                   0.01      0.00      0.07 r
+  CTS_cts_inv_26266441/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 f ~
+  ctsbuf_net_224225 (net)                                                             6     30.65
+  CTS_cts_inv_23446159/A (INVX4_LVT)                                                                   0.02      0.00      0.08 f
+  CTS_cts_inv_23446159/Y (INVX4_LVT)                                                                   0.02      0.01      0.10 r ~
+  ctsbuf_net_4344 (net)                                                              10     12.63
+  ex_stage_i/alu_i/div_i_State_SP_reg_0_/CLK (DFFARX1_HVT)                                             0.02      0.00      0.10 r
+
+  ex_stage_i/alu_i/div_i_State_SP_reg_0_/CLK (DFFARX1_HVT)                                             0.02      0.00      0.10 r
+  ex_stage_i/alu_i/div_i_State_SP_reg_0_/Q (DFFARX1_HVT)                                               0.02      0.12      0.21 r ~
+  ex_stage_i/alu_i/div_i_State_SP[0] (net)                                            2      1.56
+  ex_stage_i/alu_i/CTS_copt_h_inst_10411/A (NBUFFX2_HVT)                                               0.02      0.00      0.21 r
+  ex_stage_i/alu_i/CTS_copt_h_inst_10411/Y (NBUFFX2_HVT)                                               0.02      0.03      0.25 r ~
+  ex_stage_i/alu_i/copt_net_2245 (net)                                                2      1.64
+  ex_stage_i/alu_i/U2400/A1 (AO22X1_HVT)                                                               0.02      0.00      0.25 r
+  ex_stage_i/alu_i/U2400/Y (AO22X1_HVT)                                                                0.02      0.05      0.30 r ~
+  ex_stage_i/alu_i/n2472 (net)                                                        1      0.60
+  ex_stage_i/alu_i/CTS_copt_h_inst_10741/A (DELLN2X2_HVT)                                              0.02      0.00      0.30 r
+  ex_stage_i/alu_i/CTS_copt_h_inst_10741/Y (DELLN2X2_HVT)                                              0.02      0.16      0.45 r ~
+  ex_stage_i/alu_i/copt_net_2572 (net)                                                1      0.95
+  ex_stage_i/alu_i/div_i_State_SP_reg_1_/D (DFFARX1_HVT)                                               0.02      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cts_inv_26796494/A (INVX8_LVT)                                                                   0.02      0.00      0.06 r
+  CTS_cts_inv_26796494/Y (INVX8_LVT)                                                                   0.01      0.00      0.06 f ~
+  ctsbuf_net_246247 (net)                                                             1      6.37
+  CTS_cts_inv_26696484/A (INVX8_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_cts_inv_26696484/Y (INVX8_LVT)                                                                   0.02      0.01      0.08 r ~
+  ctsbuf_net_244245 (net)                                                             5     38.60
+  CTS_cts_inv_26266441/A (INVX8_LVT)                                                                   0.02      0.00      0.08 r
+  CTS_cts_inv_26266441/Y (INVX8_LVT)                                                                   0.02      0.01      0.09 f ~
+  ctsbuf_net_224225 (net)                                                             6     35.57
+  CTS_cts_inv_23446159/A (INVX4_LVT)                                                                   0.02      0.00      0.09 f
+  CTS_cts_inv_23446159/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_4344 (net)                                                              10     14.64
+  ex_stage_i/alu_i/div_i_State_SP_reg_1_/CLK (DFFARX1_HVT)                                             0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                              0.00
+
+
+
+  Startpoint: id_stage_i/registers_i/rf_reg_reg_21__3_ (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: id_stage_i/registers_i/rf_reg_reg_21__3_ (rising edge-triggered flip-flop clocked by clk_i)
+  Mode: func
+  Corner: cmax
+  Scenario: func_cmax
+  Path Group: clk_i
+  Path Type: min
+
+  Point                                                                            Fanout    Cap      Trans      Incr      Path  
+  --------------------------------------------------------------------------------------------------------------------------------------
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     30.73
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.02      0.04      0.04 r ~
+  clk (net)                                                                           1      2.77
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.02      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.01      0.01      0.04 f ~
+  cts1 (net)                                                                          1      4.64
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.01      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.01      0.01      0.05 r ~
+  cts0 (net)                                                                          3     22.37
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.01      0.00      0.05 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.06 f ~
+  ctsbuf_net_245246 (net)                                                             3     28.09
+  CTS_inv_drc_cln8097/A (INVX16_LVT)                                                                   0.01      0.00      0.06 f
+  CTS_inv_drc_cln8097/Y (INVX16_LVT)                                                                   0.01      0.01      0.07 r ~
+  cts2 (net)                                                                          3     27.61
+  CTS_cts_inv_26336448/A (INVX16_LVT)                                                                  0.01      0.00      0.07 r
+  CTS_cts_inv_26336448/Y (INVX16_LVT)                                                                  0.02      0.01      0.08 f ~
+  ctsbuf_net_231232 (net)                                                            10     40.32
+  CTS_cts_inv_24056220/A (INVX4_LVT)                                                                   0.02      0.01      0.08 f
+  CTS_cts_inv_24056220/Y (INVX4_LVT)                                                                   0.02      0.01      0.10 r ~
+  ctsbuf_net_104105 (net)                                                            10     13.52
+  id_stage_i/registers_i/rf_reg_reg_21__3_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.10 r
+
+  id_stage_i/registers_i/rf_reg_reg_21__3_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.10 r
+  id_stage_i/registers_i/rf_reg_reg_21__3_/Q (DFFARX1_HVT)                                             0.02      0.11      0.21 r ~
+  id_stage_i/registers_i/rf_reg_21__3_ (net)                                          1      0.73
+  id_stage_i/registers_i/CTS_copt_h_inst_9605/A (DELLN2X2_HVT)                                         0.02      0.00      0.21 r
+  id_stage_i/registers_i/CTS_copt_h_inst_9605/Y (DELLN2X2_HVT)                                         0.02      0.16      0.37 r ~
+  id_stage_i/registers_i/copt_net_1450 (net)                                          1      1.07
+  id_stage_i/registers_i/PLACE_ZBUF_inst_2225/A (NBUFFX2_LVT)                                          0.02      0.00      0.37 r
+  id_stage_i/registers_i/PLACE_ZBUF_inst_2225/Y (NBUFFX2_LVT)                                          0.03      0.03      0.40 r ~
+  id_stage_i/registers_i/PLACE_ZBUF_476 (net)                                         4     15.21
+  id_stage_i/registers_i/U38/A4 (AO222X1_RVT)                                                          0.03      0.00      0.40 r
+  id_stage_i/registers_i/U38/Y (AO222X1_RVT)                                                           0.03      0.06      0.45 r ~
+  id_stage_i/registers_i/n2574 (net)                                                  1      2.71
+  id_stage_i/registers_i/rf_reg_reg_21__3_/D (DFFARX1_HVT)                                             0.03      0.00      0.45 r
+  data arrival time                                                                                                        0.45
+
+  clock clk_i (rise edge)                                                                                        0.00      0.00
+  source latency                                                                                                 0.00      0.00
+  clk_i (in)                                                                                           0.00      0.00      0.00 r
+  clk_i (net)                                                                         2     31.78
+  U2860/A1 (AND2X1_HVT)                                                                                0.00      0.00      0.00 r
+  U2860/Y (AND2X1_HVT)                                                                                 0.03      0.04      0.04 r ~
+  clk (net)                                                                           1      3.56
+  CTS_cto_inv_drc_6580/A (INVX4_LVT)                                                                   0.03      0.00      0.04 r
+  CTS_cto_inv_drc_6580/Y (INVX4_LVT)                                                                   0.02      0.01      0.04 f ~
+  cts1 (net)                                                                          1      6.18
+  CTS_cto_inv_drc_6579/A (INVX8_LVT)                                                                   0.02      0.00      0.04 f
+  CTS_cto_inv_drc_6579/Y (INVX8_LVT)                                                                   0.02      0.01      0.06 r ~
+  cts0 (net)                                                                          3     29.22
+  CTS_cts_inv_26786493/A (INVX16_LVT)                                                                  0.02      0.00      0.06 r
+  CTS_cts_inv_26786493/Y (INVX16_LVT)                                                                  0.01      0.01      0.07 f ~
+  ctsbuf_net_245246 (net)                                                             3     35.13
+  CTS_inv_drc_cln8097/A (INVX16_LVT)                                                                   0.01      0.00      0.07 f
+  CTS_inv_drc_cln8097/Y (INVX16_LVT)                                                                   0.01      0.01      0.08 r ~
+  cts2 (net)                                                                          3     33.35
+  CTS_cts_inv_26336448/A (INVX16_LVT)                                                                  0.01      0.00      0.08 r
+  CTS_cts_inv_26336448/Y (INVX16_LVT)                                                                  0.02      0.01      0.09 f ~
+  ctsbuf_net_231232 (net)                                                            10     48.52
+  CTS_cts_inv_24056220/A (INVX4_LVT)                                                                   0.02      0.01      0.10 f
+  CTS_cts_inv_24056220/Y (INVX4_LVT)                                                                   0.02      0.02      0.11 r ~
+  ctsbuf_net_104105 (net)                                                            10     15.53
+  id_stage_i/registers_i/rf_reg_reg_21__3_/CLK (DFFARX1_HVT)                                           0.02      0.00      0.11 r
+
+  clock uncertainty                                                                                              0.35      0.46
+  library hold time                                                                                             -0.01      0.45
+  data required time                                                                                                       0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.45
+  data arrival time                                                                                                       -0.45
+  --------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                              0.00
+
+
+1

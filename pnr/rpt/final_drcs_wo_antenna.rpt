@@ -1,0 +1,191 @@
+Cell Min-Routing-Layer = M1
+Cell Max-Routing-Layer = M8
+Warning: Cannot find a default contact code for layer CO. (ZRT-022)
+Warning: Ignore 2 top cell ports with no pins. (ZRT-027)
+Info: number of net_type_blockage: 0 
+
+
+Start checking for open nets ... 
+
+Total number of nets = 25737, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 25737 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used  125  Alloctr  136  Proc 5194 
+Printing options for 'route.common.*'
+common.connect_within_pins_by_layer_name                :	 {M1 via_wire_standard_cell_pins}
+common.global_min_layer_mode                            :	 allow_pin_connection
+common.verbose_level                                    :	 0                   
+
+Printing options for 'route.detail.*'
+detail.antenna                                          :	 false               
+detail.antenna_fixing_preference                        :	 use_diodes          
+detail.diode_libcell_names                              :	 */saed32_lvt_std/ANTENNA_LVT */ */
+detail.force_end_on_preferred_grid                      :	 true                
+detail.hop_layers_to_fix_antenna                        :	 true                
+detail.insert_diodes_during_routing                     :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+Begin full DRC check ...
+
+Information: Using 16 threads for routing. (ZRT-444)
+Checked	1/32 Partitions, Violations =	0
+Checked	2/32 Partitions, Violations =	0
+Checked	3/32 Partitions, Violations =	0
+Checked	4/32 Partitions, Violations =	0
+Checked	5/32 Partitions, Violations =	0
+Checked	6/32 Partitions, Violations =	6
+Checked	7/32 Partitions, Violations =	6
+Checked	8/32 Partitions, Violations =	6
+Checked	9/32 Partitions, Violations =	6
+Checked	10/32 Partitions, Violations =	22
+Checked	11/32 Partitions, Violations =	26
+Checked	12/32 Partitions, Violations =	26
+Checked	13/32 Partitions, Violations =	28
+Checked	14/32 Partitions, Violations =	28
+Checked	15/32 Partitions, Violations =	63
+Checked	16/32 Partitions, Violations =	63
+Checked	17/32 Partitions, Violations =	69
+Checked	18/32 Partitions, Violations =	69
+Checked	19/32 Partitions, Violations =	69
+Checked	20/32 Partitions, Violations =	69
+Checked	21/32 Partitions, Violations =	89
+Checked	22/32 Partitions, Violations =	89
+Checked	23/32 Partitions, Violations =	149
+Checked	24/32 Partitions, Violations =	175
+Checked	25/32 Partitions, Violations =	175
+Checked	26/32 Partitions, Violations =	175
+Checked	27/32 Partitions, Violations =	175
+Checked	28/32 Partitions, Violations =	175
+Checked	29/32 Partitions, Violations =	176
+Checked	30/32 Partitions, Violations =	186
+Checked	31/32 Partitions, Violations =	244
+Checked	32/32 Partitions, Violations =	316
+[DRC CHECK] Elapsed real time: 0:00:05 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:26 total=0:00:27
+[DRC CHECK] Stage (MB): Used    0  Alloctr    1  Proc   37 
+[DRC CHECK] Total (MB): Used  144  Alloctr  156  Proc 5231 
+Information: Merged away 148 aligned/redundant DRCs. (ZRT-305)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	168
+	Diff net spacing : 12
+	Short : 156
+
+
+Total Wire Length =                    883844 micron
+Total Number of Contacts =             247932
+Total Number of Wires =                268452
+Total Number of PtConns =              25657
+Total Number of Routed Wires =       268452
+Total Routed Wire Length =           880950 micron
+Total Number of Routed Contacts =       247932
+	Layer             M1 :      16535 micron
+	Layer             M2 :     250722 micron
+	Layer             M3 :     234111 micron
+	Layer             M4 :     156940 micron
+	Layer             M5 :     116057 micron
+	Layer             M6 :      53065 micron
+	Layer             M7 :      43386 micron
+	Layer             M8 :      13027 micron
+	Layer             M9 :          0 micron
+	Layer           MRDL :          0 micron
+	Via        VIA78SQ_C :        626
+	Via   VIA67SQ_C(rot) :       2502
+	Via        VIA56SQ_C :       4977
+	Via   VIA56SQ_C(rot) :          4
+	Via        VIA45SQ_C :         18
+	Via   VIA45SQ_C(rot) :      12050
+	Via        VIA34SQ_C :      25089
+	Via   VIA34SQ_C(rot) :        273
+	Via        VIA23SQ_C :       1654
+	Via   VIA23SQ_C(rot) :     102758
+	Via        VIA12SQ_C :      79118
+	Via   VIA12SQ_C(rot) :      16011
+	Via       VIA12BAR_C :       2810
+	Via         VIA12BAR :         41
+	Via    VIA12BAR(rot) :          1
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 247932 vias)
+ 
+    Layer VIA1       =  0.00% (0      / 97981   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (97981   vias)
+    Layer VIA2       =  0.00% (0      / 104412  vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (104412  vias)
+    Layer VIA3       =  0.00% (0      / 25362   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (25362   vias)
+    Layer VIA4       =  0.00% (0      / 12068   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (12068   vias)
+    Layer VIA5       =  0.00% (0      / 4981    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (4981    vias)
+    Layer VIA6       =  0.00% (0      / 2502    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (2502    vias)
+    Layer VIA7       =  0.00% (0      / 626     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (626     vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 247932 vias)
+ 
+    Layer VIA1       =  0.00% (0      / 97981   vias)
+    Layer VIA2       =  0.00% (0      / 104412  vias)
+    Layer VIA3       =  0.00% (0      / 25362   vias)
+    Layer VIA4       =  0.00% (0      / 12068   vias)
+    Layer VIA5       =  0.00% (0      / 4981    vias)
+    Layer VIA6       =  0.00% (0      / 2502    vias)
+    Layer VIA7       =  0.00% (0      / 626     vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 247932 vias)
+ 
+    Layer VIA1       =  0.00% (0      / 97981   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (97981   vias)
+    Layer VIA2       =  0.00% (0      / 104412  vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (104412  vias)
+    Layer VIA3       =  0.00% (0      / 25362   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (25362   vias)
+    Layer VIA4       =  0.00% (0      / 12068   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (12068   vias)
+    Layer VIA5       =  0.00% (0      / 4981    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (4981    vias)
+    Layer VIA6       =  0.00% (0      / 2502    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (2502    vias)
+    Layer VIA7       =  0.00% (0      / 626     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (626     vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 25737, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 168
+Total number of antenna violations = not checked
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+

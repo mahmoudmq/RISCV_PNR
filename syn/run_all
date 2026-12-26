@@ -1,0 +1,90 @@
+#!/bin/bash
+
+# ==============================================================================
+#            AUTOMATED SYNTHESIS & FORMALITY REGRESSION SUITE
+# ==============================================================================
+
+# Define trial scripts and names (The 4 Main Compile Commands)
+TRIALS=(
+  "syn"          # Trial 1: compile -area_effort high
+  "syn_ef"       # Trial 2: compile -map_effort high
+  "syn_ultra"    # Trial 3: compile_ultra -area_high_effort_script
+  "syn_ef_ultra" # Trial 4: compile_ultra -timing_high_effort_script
+)
+
+echo "======================================================"
+echo "      STARTING AUTOMATED SYNTHESIS REGRESSION         "
+echo "======================================================"
+
+# Ensure results folder exists
+mkdir -p results
+
+for TRIAL in "${TRIALS[@]}"; do
+    echo ""
+    echo "------------------------------------------------------"
+    echo " Running $TRIAL..."
+    echo "------------------------------------------------------"
+
+    # 1. Clean previous outputs
+    rm -rf output/* log/* report/*
+
+    # 2. Run Design Compiler with specific trial script
+    if [ -f "scripts/${TRIAL}.tcl" ]; then
+        dc_shell -f scripts/${TRIAL}.tcl | tee log/${TRIAL}_dc.log
+    else
+        echo "ERROR: Script scripts/${TRIAL}.tcl not found! Skipping..."
+        continue
+    fi
+
+    # 3. Run Formality verification
+    if [ -f "scripts/formal.tcl" ]; then
+        fm_shell -f scripts/formal.tcl | tee log/${TRIAL}_fm.log
+    fi
+
+    # 4. Save and organize results in a dedicated directory
+    mkdir -p results/${TRIAL}
+    if [ -d "report" ]; then
+        cp -r report/* results/${TRIAL}/
+    fi
+    [ -f "log/${TRIAL}_dc.log" ] && cp log/${TRIAL}_dc.log results/${TRIAL}/
+    [ -f "log/${TRIAL}_fm.log" ] && cp log/${TRIAL}_fm.log results/${TRIAL}/
+
+    echo " Finished $TRIAL -> Reports saved in results/${TRIAL}/"
+done
+
+# ==============================================================================
+#                      POST-PROCESSING SUMMARY TABLE
+# ==============================================================================
+echo ""
+echo "========================================================================"
+echo "                         SUMMARY OF RESULTS                             "
+echo "========================================================================"
+printf "%-15s | %-12s | %-14s | %-14s | %-10s\n" "Trial" "Slack (ns)" "Area (um^2)" "Power (mW)" "Runtime (s)"
+echo "------------------------------------------------------------------------"
+
+for TRIAL in "${TRIALS[@]}"; do
+    QOR_FILE="results/${TRIAL}/synth_qor.rpt"
+    PWR_FILE="results/${TRIAL}/synth_power.rpt"
+    
+    if [ -f "$QOR_FILE" ]; then
+        SLACK=$(grep -m1 "Critical Path Slack:" "$QOR_FILE" | awk '{print $NF}')
+        AREA=$(grep -m1 "Cell Area:" "$QOR_FILE" | awk '{print $NF}')
+        TIME=$(grep -m1 "Overall Compile Wall Clock Time:" "$QOR_FILE" | awk '{print $NF}')
+        
+        # Extract total power if power report exists
+        if [ -f "$PWR_FILE" ]; then
+            POWER=$(grep -i -m1 "Total Power" "$PWR_FILE" | awk '{print $(NF-1)}')
+            [ -z "$POWER" ] && POWER="N/A"
+        else
+            POWER="N/A"
+        fi
+        
+        printf "%-15s | %-12s | %-14s | %-14s | %-10s\n" "$TRIAL" "$SLACK" "$AREA" "$POWER" "$TIME"
+    else
+        printf "%-15s | %-12s | %-14s | %-14s | %-10s\n" "$TRIAL" "N/A" "N/A" "N/A" "N/A"
+    fi
+done
+
+echo "========================================================================"
+echo "    ALL TRIALS COMPLETED! DETAILED REPORTS ARE IN ./results FOLDER      "
+echo "========================================================================"

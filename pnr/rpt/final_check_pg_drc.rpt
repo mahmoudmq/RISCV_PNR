@@ -1,0 +1,5 @@
+Command check_pg_drc started  at Wed Sep  2 15:15:24 2026
+Command check_pg_drc finished at Wed Sep  2 15:15:29 2026
+CPU usage for check_pg_drc: 36.71 seconds ( 0.01 hours)
+Elapsed time for check_pg_drc: 4.74 seconds ( 0.00 hours)
+No errors found.

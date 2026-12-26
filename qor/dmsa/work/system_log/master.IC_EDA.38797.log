@@ -1,0 +1,283 @@
+1787328944.973658: 38797-7fed33ee0200: cdpl_log.c:221: in cdpl_log_open(): debug: @@start_of_log@@
+1787328944.973741: 38797-7fed33ee0200: cdpl_log.c:729: in cdpl_log_dump_sysinfo(): info: time: 2026/08/22 00:15:44 CST +0800
+1787328944.973790: 38797-7fed33ee0200: cdpl_log.c:731: in cdpl_log_dump_sysinfo(): info: version: O_2018.06_PRIVATE_CDPL_HO2 
+1787328944.973829: 38797-7fed33ee0200: cdpl_log.c:736: in cdpl_log_dump_sysinfo(): info: system: Linux 3.10.0-1160.6.1.el7.x86_64 #1 SMP Tue Nov 17 13:59:11 UTC 2020
+1787328944.973865: 38797-7fed33ee0200: cdpl_log.c:740: in cdpl_log_dump_sysinfo(): info: processor: x86_64 64-bits
+1787328944.973900: 38797-7fed33ee0200: cdpl_log.c:742: in cdpl_log_dump_sysinfo(): info: hostname: IC_EDA
+1787328944.973935: 38797-7fed33ee0200: cdpl_log.c:223: in cdpl_log_open(): debug: path: /home/ICer/ASIC/RISCV/qor/dmsa/work/system_log/master.IC_EDA.38797.log
+1787328944.973970: 38797-7fed33ee0200: cdpl_log.c:224: in cdpl_log_open(): debug: dir: /home/ICer/ASIC/RISCV/qor/dmsa/work/system_log
+1787328944.974007: 38797-7fed33ee0200: cdpl_log.c:621: in cdpl_log_set_filter(): info: filter level 1
+1787328944.974101: 38797-7fed33ee0200: cdpl_server.c:522: in cdpl_sv_init(): info: new server S1358459422
+1787328944.974150: 38797-7fed33ee0200: cdpl_ipc.c:2731: in cdpl_ipc_init(): info: using IPv4 protocol
+1787328944.976246: 38797-7fed33ee0200: cdpl_server.c:649: in cdpl_sv_new_master(): info: new master M1
+1787328944.976317: 38797-7fed33ee0200: cdpl_compat_master.c:1995: in cdplInitMaster(): info: bcast dir is `/home/ICer/ASIC/RISCV/qor/dmsa/work/system_log'
+1787328944.976643: 38797-7fed33ee0200: cdpl_compat_master.c:4048: in cdplMasterLogInfo(): info: PrimeTime Version   : O-2018.06-SP1
+1787328944.976691: 38797-7fed33ee0200: cdpl_compat_master.c:4048: in cdplMasterLogInfo(): info: PrimeTime Build Date: Jul 19, 2018
+1787328944.976731: 38797-7fed33ee0200: cdpl_compat_master.c:4048: in cdplMasterLogInfo(): info: PrimeTime Executable: /home/synopsys/pts/O-2018.06-SP1/linux64/syn/bin/pt_shell_exec
+1787328944.976783: 38797-7fed33ee0200: cdpl_server.c:4347: in cdpl_sv_ctl_master(): warning: CUSTOM WORKER MANAGEMENT
+1787328944.976821: 38797-7fed33ee0200: cdpl_server.c:4417: in cdpl_sv_ctl_master(): warning: master will ignore spurious communication
+1787328944.977919: 38797-7fed07933700: cdpl_monitor.c:406: in cdpl_mn_init_client(): info: creating client monitor instance
+1787328944.977985: 38797-7fed07933700: cdpl_ipc.c:2731: in cdpl_ipc_init(): info: using IPv4 protocol
+1787328944.979960: 38797-7fed07933700: cdpl_ipc.c:3030: in cdpl_ipc_connect(): info: connecting to 192.168.122.1:42462
+1787328944.981968: 38797-7fed07933700: cdpl_ipc.c:3099: in cdpl_ipc_connect(): info: connected as `192.168.122.1:45146'
+1787328944.982646: 38797-7fed33ee0200: cdpl_farm.c:1427: in cdpl_farm_new_ssh(): info: creating SSH farm
+1787328944.982948: 38797-7fed33ee0200: cdpl_farm.c:2557: in cdpl_farm_setcmd(): info: using custom command `ssh'
+1787328944.983021: 38797-7fed33ee0200: cdpl_compat_master.c:281: in _set_farm_env(): info: exporting CDPL_LOGDIR as `/home/ICer/ASIC/RISCV/qor/dmsa/work/system_log'
+1787328944.983067: 38797-7fed33ee0200: cdpl_compat_master.c:301: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@IC_EDA'
+1787328944.983108: 38797-7fed33ee0200: cdpl_compat_master.c:321: in _set_farm_env(): info: exporting CDPL_OPTIONS as `[filter][nowlogs]'
+1787328944.983146: 38797-7fed33ee0200: cdpl_compat_master.c:328: in _set_farm_env(): info: exporting DISPLAY as `:0'
+1787328944.983188: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@IC_EDA'
+1787328944.983225: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting DISPLAY as `:0'
+1787328944.983314: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting DISTRIBUTED_WORKING_DIR as `/home/ICer/ASIC/RISCV/qor/dmsa/work'
+1787328944.983351: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting DISTRIBUTED_MASTER_LAUNCH_DIR as `/home/ICer/ASIC/RISCV/qor/dmsa'
+1787328944.983571: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting SNPS_SML_DISABLED as `false'
+1787328944.983610: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting CMCR_WKR_LAUNCH_CMD as `/home/synopsys/pts/O-2018.06-SP1/bin/pt_shell -slv_type dmsa_slv'
+1787328944.983747: 38797-7fed33ee0200: cdpl_server.c:725: in cdpl_sv_new_job(): info: new job J1 in M1
+1787328944.983827: 38797-7fed33ee0200: cdpl_server.c:2491: in cdpl_sv_start_job(): info: starting job J1
+1787328944.983974: 38797-7fed33ee0200: cdpl_compat_master.c:1180: in _add_worker(): info: new worker type 100, min:1, max:2, cmd:`/home/synopsys/pts/O-2018.06-SP1/bin/pt_shell -slv_type dmsa_slv -max_cores 1 -hoid 100 -master_uid IC_EDA_38797_100'
+1787328944.984054: 38797-7fed33ee0200: cdpl_server.c:852: in cdpl_sv_new_bin_withfarm(): info: new bin B1 in J1
+1787328944.984534: 38797-7fed33ee0200: cdpl_farm.c:1475: in cdpl_farm_new_sh(): info: creating SH farm on localhost
+1787328944.984579: 38797-7fed33ee0200: cdpl_farm.c:2557: in cdpl_farm_setcmd(): info: using custom command `sh'
+1787328944.984975: 38797-7fed33ee0200: cdpl_compat_master.c:281: in _set_farm_env(): info: exporting CDPL_LOGDIR as `/home/ICer/ASIC/RISCV/qor/dmsa/work/system_log'
+1787328944.985017: 38797-7fed33ee0200: cdpl_compat_master.c:301: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@IC_EDA'
+1787328944.985056: 38797-7fed33ee0200: cdpl_compat_master.c:321: in _set_farm_env(): info: exporting CDPL_OPTIONS as `[filter][nowlogs]'
+1787328944.985092: 38797-7fed33ee0200: cdpl_compat_master.c:328: in _set_farm_env(): info: exporting DISPLAY as `:0'
+1787328944.985132: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@IC_EDA'
+1787328944.985169: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting DISPLAY as `:0'
+1787328944.985206: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting DISTRIBUTED_WORKING_DIR as `/home/ICer/ASIC/RISCV/qor/dmsa/work'
+1787328944.985243: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting DISTRIBUTED_MASTER_LAUNCH_DIR as `/home/ICer/ASIC/RISCV/qor/dmsa'
+1787328944.985280: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting SNPS_SML_DISABLED as `false'
+1787328944.985317: 38797-7fed33ee0200: cdpl_compat_master.c:489: in _set_farm_env(): info: exporting CMCR_WKR_LAUNCH_CMD as `/home/synopsys/pts/O-2018.06-SP1/bin/pt_shell -slv_type dmsa_slv'
+1787328945.016929: 38797-7fed06130700: cdpl_server_sched.c:478: in _sv_launch_worker(): info: started worker W1 (as C1) in bin B1
+1787328945.017174: 38797-7fed0512e700: cdpl_sh.c:40: in cdpl_sh_submit(): info: SH : /home/synopsys/pts/O-2018.06-SP1/bin/pt_shell -slv_type dmsa_slv -max_cores 1 -hoid 100 -master_uid IC_EDA_38797_100
+1787328945.027746: 38797-7fed06130700: cdpl_server_sched.c:478: in _sv_launch_worker(): info: started worker W2 (as C2) in bin B1
+1787328945.033117: 38797-7fed0512e700: cdpl_sh.c:40: in cdpl_sh_submit(): info: SH : /home/synopsys/pts/O-2018.06-SP1/bin/pt_shell -slv_type dmsa_slv -max_cores 1 -hoid 100 -master_uid IC_EDA_38797_100
+1787328946.015941: 38797-7fed33ee0200: cdpl_server.c:3442: in cdpl_sv_prelaunch(): error: timed out
+1787328946.245088: 38797-7fed08134700: cdpl_server_ipc.c:496: in _sv_on_hello(): info: W2 is `192.168.122.1:45164'
+1787328946.245148: 38797-7fed08134700: cdpl_server_ipc.c:498: in _sv_on_hello(): info: W2 log file is /dev/null
+1787328946.252182: 38797-7fed08134700: cdpl_server_ipc.c:496: in _sv_on_hello(): info: W1 is `192.168.122.1:45166'
+1787328946.252230: 38797-7fed08134700: cdpl_server_ipc.c:498: in _sv_on_hello(): info: W1 log file is /dev/null
+1787328950.028377: 38797-7fed07933700: cdpl_ipc.c:3030: in cdpl_ipc_connect(): info: connecting to 192.168.122.1:42027
+1787328950.029258: 38797-7fed07933700: cdpl_ipc.c:3099: in cdpl_ipc_connect(): info: connected as `192.168.122.1:54140'
+1787328950.029608: 38797-7fed07933700: cdpl_ipc.c:3030: in cdpl_ipc_connect(): info: connecting to 192.168.122.1:34361
+1787328950.031560: 38797-7fed07933700: cdpl_ipc.c:3099: in cdpl_ipc_connect(): info: connected as `192.168.122.1:60390'
+1787328957.104777: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T0 in B1 (prio 0)
+1787328957.104982: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T1 in B1 (prio 0)
+1787328957.105615: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T0 to worker W2
+1787328957.105942: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T1 to worker W1
+1787328958.841778: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T0
+1787328958.841812: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T0: utime=2672 stime=433
+1787328958.841834: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T0: vsize=1241560 rss=529252 shared=54968 text=162984 data=583816
+1787328958.924524: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T1
+1787328958.924558: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T1: utime=2754 stime=430
+1787328958.924579: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T1: vsize=1250100 rss=537344 shared=54968 text=162984 data=592356
+1787328959.026828: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T2 in B1 (prio 0)
+1787328959.026990: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T3 in B1 (prio 0)
+1787328959.027596: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T2 to worker W2
+1787328959.027768: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T3 to worker W1
+1787328959.221863: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T3
+1787328959.221895: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T3: utime=183 stime=6
+1787328959.221915: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T3: vsize=1250100 rss=537432 shared=55056 text=162984 data=592356
+1787328959.222716: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T2
+1787328959.222736: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T2: utime=185 stime=5
+1787328959.222753: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T2: vsize=1241560 rss=529340 shared=55056 text=162984 data=583816
+1787328959.327724: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T4 in B1 (prio 0)
+1787328959.327868: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T5 in B1 (prio 0)
+1787328959.328256: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T5 to worker W1
+1787328959.328680: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T4 to worker W2
+1787328964.212397: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T4
+1787328964.212438: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T4: utime=4810 stime=64
+1787328964.212460: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T4: vsize=1257944 rss=547656 shared=73188 text=162984 data=583816
+1787328965.947897: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T5
+1787328965.947950: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T5: utime=6554 stime=59
+1787328965.947969: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T5: vsize=1272628 rss=563012 shared=80256 text=162984 data=592356
+1787328966.052661: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T6 in B1 (prio 0)
+1787328966.052824: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T7 in B1 (prio 0)
+1787328966.053609: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T6 to worker W2
+1787328966.053850: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T7 to worker W1
+1787328966.531404: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T6
+1787328966.531448: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T6: utime=459 stime=14
+1787328966.531467: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T6: vsize=1257944 rss=547680 shared=73212 text=162984 data=583816
+1787328966.558264: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T7
+1787328966.558297: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T7: utime=484 stime=13
+1787328966.558317: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T7: vsize=1272628 rss=563036 shared=80280 text=162984 data=592356
+1787328966.661713: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T8 in B1 (prio 0)
+1787328966.661969: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T9 in B1 (prio 0)
+1787328966.662409: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T8 to worker W2
+1787328966.662842: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T9 to worker W1
+1787328972.484536: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T8
+1787328972.484585: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T8: utime=5802 stime=14
+1787328972.484604: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T8: vsize=1257956 rss=548384 shared=73884 text=162984 data=583828
+1787328978.493637: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T9
+1787328978.493678: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T9: utime=11803 stime=22
+1787328978.493692: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T9: vsize=1272640 rss=563700 shared=80904 text=162984 data=592368
+1787328979.610550: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T10 in B1 (prio 0)
+1787328979.610642: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T11 in B1 (prio 0)
+1787328979.611082: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T10 to worker W2
+1787328979.611212: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T11 to worker W1
+1787328979.800650: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T10
+1787328979.800699: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T10: utime=177 stime=10
+1787328979.800733: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T10: vsize=1257956 rss=548540 shared=74040 text=162984 data=583828
+1787328979.881768: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T11
+1787328979.881794: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T11: utime=261 stime=5
+1787328979.881809: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T11: vsize=1272640 rss=563856 shared=81060 text=162984 data=592368
+1787328979.984652: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T12 in B1 (prio 0)
+1787328979.984806: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T13 in B1 (prio 0)
+1787328979.985182: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T12 to worker W2
+1787328979.985654: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T13 to worker W1
+1787328982.141627: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T12
+1787328982.141667: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T12: utime=2126 stime=29
+1787328982.141688: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T12: vsize=1257944 rss=548840 shared=74296 text=162984 data=583816
+1787328985.471165: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T13
+1787328985.471194: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T13: utime=5446 stime=39
+1787328985.471211: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T13: vsize=1272628 rss=564420 shared=81628 text=162984 data=592356
+1787328985.572990: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T14 in B1 (prio 0)
+1787328985.573131: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T15 in B1 (prio 0)
+1787328985.573605: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T14 to worker W2
+1787328985.573787: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T15 to worker W1
+1787328987.153903: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T14
+1787328987.153939: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T14: utime=1565 stime=12
+1787328987.153961: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T14: vsize=1257944 rss=548848 shared=74300 text=162984 data=583816
+1787328988.275139: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T15
+1787328988.275182: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T15: utime=2683 stime=12
+1787328988.275206: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T15: vsize=1272628 rss=564504 shared=81632 text=162984 data=592356
+1787328988.375687: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T16 in B1 (prio 0)
+1787328988.375751: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T17 in B1 (prio 0)
+1787328988.375862: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T16 to worker W2
+1787328988.375941: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T17 to worker W1
+1787328988.818391: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T16
+1787328988.818439: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T16: utime=430 stime=10
+1787328988.818468: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T16: vsize=1257944 rss=548848 shared=74300 text=162984 data=583816
+1787328988.878490: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T17
+1787328988.878518: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T17: utime=480 stime=19
+1787328988.878533: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T17: vsize=1272628 rss=564504 shared=81632 text=162984 data=592356
+1787328988.980829: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T18 in B1 (prio 0)
+1787328988.981023: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T19 in B1 (prio 0)
+1787328988.981724: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T18 to worker W2
+1787328988.981947: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T19 to worker W1
+1787328990.657170: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T18
+1787328990.657203: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T18: utime=1668 stime=28
+1787328990.657223: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T18: vsize=1257944 rss=548944 shared=74300 text=162984 data=583816
+1787329000.144698: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T19
+1787329000.144738: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T19: utime=11147 stime=14
+1787329000.144758: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T19: vsize=1272628 rss=564504 shared=81632 text=162984 data=592356
+1787329001.246496: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T20 in B1 (prio 0)
+1787329001.246552: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T21 in B1 (prio 0)
+1787329001.246698: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T20 to worker W2
+1787329001.246753: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T21 to worker W1
+1787329001.319142: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T20
+1787329001.319177: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T20: utime=69 stime=3
+1787329001.319198: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T20: vsize=1257944 rss=548944 shared=74300 text=162984 data=583816
+1787329001.320362: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T21
+1787329001.320514: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T21: utime=68 stime=2
+1787329001.320537: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T21: vsize=1272628 rss=564504 shared=81632 text=162984 data=592356
+1787329001.422102: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T22 in B1 (prio 0)
+1787329001.422260: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T23 in B1 (prio 0)
+1787329001.422760: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T22 to worker W2
+1787329001.422957: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T23 to worker W1
+1787329001.904712: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T22
+1787329001.904745: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T22: utime=472 stime=5
+1787329001.904765: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T22: vsize=1257944 rss=548968 shared=74324 text=162984 data=583816
+1787329004.171761: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T23
+1787329004.171788: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T23: utime=2730 stime=12
+1787329004.171805: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T23: vsize=1274676 rss=564956 shared=82084 text=162984 data=592356
+1787329004.272499: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T24 in B1 (prio 0)
+1787329004.272585: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T25 in B1 (prio 0)
+1787329004.272829: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T24 to worker W2
+1787329004.272920: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T25 to worker W1
+1787329005.869687: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T24
+1787329005.869737: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T24: utime=1582 stime=13
+1787329005.869756: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T24: vsize=1257944 rss=548968 shared=74324 text=162984 data=583816
+1787329006.785025: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T25
+1787329006.785054: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T25: utime=2497 stime=12
+1787329006.785071: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T25: vsize=1274676 rss=564956 shared=82084 text=162984 data=592356
+1787329006.887694: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T26 in B1 (prio 0)
+1787329006.887845: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T27 in B1 (prio 0)
+1787329006.888249: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T26 to worker W2
+1787329006.888609: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T27 to worker W1
+1787329007.345439: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T26
+1787329007.345471: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T26: utime=442 stime=9
+1787329007.345494: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T26: vsize=1257944 rss=548968 shared=74324 text=162984 data=583816
+1787329007.368971: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T27
+1787329007.369000: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T27: utime=463 stime=11
+1787329007.369017: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T27: vsize=1274676 rss=564956 shared=82084 text=162984 data=592356
+1787329007.469721: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T28 in B1 (prio 0)
+1787329007.469881: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T29 in B1 (prio 0)
+1787329007.470010: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T28 to worker W2
+1787329007.470092: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T29 to worker W1
+1787329009.126173: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T28
+1787329009.126201: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T28: utime=1648 stime=31
+1787329009.126218: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T28: vsize=1257944 rss=548968 shared=74324 text=162984 data=583816
+1787329019.106470: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T29
+1787329019.106498: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T29: utime=11618 stime=15
+1787329019.106514: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T29: vsize=1274676 rss=564956 shared=82084 text=162984 data=592356
+1787329020.213199: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T30 in B1 (prio 0)
+1787329020.213364: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T31 in B1 (prio 0)
+1787329020.214045: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T30 to worker W2
+1787329020.214186: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T31 to worker W1
+1787329020.435525: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T30
+1787329020.435565: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T30: utime=212 stime=11
+1787329020.435590: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T30: vsize=1257944 rss=548968 shared=74324 text=162984 data=583816
+1787329020.443385: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T31
+1787329020.443420: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T31: utime=215 stime=11
+1787329020.443440: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T31: vsize=1274676 rss=564956 shared=82084 text=162984 data=592356
+1787329020.546714: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T32 in B1 (prio 0)
+1787329020.546887: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T33 in B1 (prio 0)
+1787329020.547386: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T32 to worker W2
+1787329020.547791: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T33 to worker W1
+1787329020.893060: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T32
+1787329020.893098: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T32: utime=326 stime=11
+1787329020.893119: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T32: vsize=1257944 rss=549000 shared=74332 text=162984 data=583816
+1787329024.828622: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T33
+1787329024.828673: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T33: utime=4234 stime=39
+1787329024.828694: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T33: vsize=1274676 rss=565408 shared=82536 text=162984 data=592356
+1787329024.929721: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T34 in B1 (prio 0)
+1787329024.929834: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T35 in B1 (prio 0)
+1787329024.930200: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T34 to worker W2
+1787329024.930357: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T35 to worker W1
+1787329026.533349: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T34
+1787329026.533499: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T34: utime=1588 stime=13
+1787329026.533522: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T34: vsize=1257944 rss=549000 shared=74332 text=162984 data=583816
+1787329027.415962: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T35
+1787329027.416011: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T35: utime=2465 stime=17
+1787329027.416027: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T35: vsize=1274676 rss=565408 shared=82536 text=162984 data=592356
+1787329027.520670: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T36 in B1 (prio 0)
+1787329027.520729: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T37 in B1 (prio 0)
+1787329027.520917: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T36 to worker W2
+1787329027.521008: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T37 to worker W1
+1787329027.636419: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T36
+1787329027.636459: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T36: utime=107 stime=5
+1787329027.636483: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T36: vsize=1257944 rss=549000 shared=74332 text=162984 data=583816
+1787329030.118182: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T37
+1787329030.118211: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T37: utime=2586 stime=9
+1787329030.118227: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T37: vsize=1274676 rss=565412 shared=82540 text=162984 data=592356
+1787329060.245057: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T38 in B1 (prio 0)
+1787329060.245167: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T39 in B1 (prio 0)
+1787329060.245603: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T38 to worker W2
+1787329060.245760: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T39 to worker W1
+1787329060.419726: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T38
+1787329060.419770: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T38: utime=168 stime=16
+1787329060.419795: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T38: vsize=1257944 rss=549692 shared=75024 text=162984 data=583816
+1787329062.402747: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T39
+1787329062.402781: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T39: utime=2151 stime=17
+1787329062.402802: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T39: vsize=1274676 rss=566752 shared=83856 text=162984 data=592356
+1787329062.556976: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T40 in B1 (prio 0)
+1787329062.557033: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T41 in B1 (prio 0)
+1787329062.557126: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T40 to worker W2
+1787329062.557168: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T41 to worker W1
+1787329065.074288: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T41
+1787329065.074473: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T41: utime=2512 stime=3
+1787329065.074502: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T41: vsize=1274676 rss=566768 shared=83872 text=162984 data=592356
+1787329069.668581: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T40
+1787329069.668613: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T40: utime=7104 stime=5
+1787329069.668631: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T40: vsize=1257944 rss=550460 shared=75672 text=162984 data=583816
+1787329069.832778: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T42 in B1 (prio 0)
+1787329069.832843: 38797-7fed33ee0200: cdpl_server.c:1622: in _sv_gen_task(): info: new task T43 in B1 (prio 0)
+1787329069.833091: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T43 to worker W1
+1787329069.833189: 38797-7fed06130700: cdpl_server_sched.c:709: in _assign(): info: assigning task T42 to worker W2
+1787329069.937208: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W2 completed task T42
+1787329069.937245: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T42: utime=97 stime=3
+1787329069.937268: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T42: vsize=1257944 rss=550460 shared=75672 text=162984 data=583816
+1787329069.941546: 38797-7fed08134700: cdpl_server_ipc.c:886: in _sv_on_finish(): info: worker W1 completed task T43
+1787329069.941589: 38797-7fed08134700: cdpl_server_ipc.c:893: in _sv_on_finish(): info: stat T43: utime=103 stime=4
+1787329069.941618: 38797-7fed08134700: cdpl_server_ipc.c:901: in _sv_on_finish(): info: statm T43: vsize=1274676 rss=566768 shared=83872 text=162984 data=592356

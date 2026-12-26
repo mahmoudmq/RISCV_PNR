@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : riscv_core
+Version: O-2018.06-SP1
+Date   : Thu Jul 30 18:33:27 2026
+****************************************
+
+
+  Timing Path Group 'clk_i'
+  -----------------------------------
+  Levels of Logic:              28.00
+  Critical Path Length:          9.94
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:     20.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          7
+  Hierarchical Port Count:       2703
+  Leaf Cell Count:              19219
+  Buf/Inv Cell Count:            1730
+  Buf Cell Count:                 190
+  Inv Cell Count:                1540
+  CT Buf/Inv Cell Count:            1
+  Combinational Cell Count:     17023
+  Sequential Cell Count:         2196
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    44336.437449
+  Noncombinational Area: 15636.718159
+  Buf/Inv Area:           2403.948117
+  Total Buffer Area:           406.38
+  Total Inverter Area:        1997.57
+  Macro/Black Box Area:      0.000000
+  Net Area:              27252.978234
+  -----------------------------------
+  Cell Area:             59973.155608
+  Design Area:           87226.133841
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         21209
+  Nets With Violations:             3
+  Max Trans Violations:             1
+  Max Cap Violations:               2
+  -----------------------------------
+
+
+  Hostname: IC_EDA
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    6.59
+  Logic Optimization:                 16.73
+  Mapping Optimization:               40.23
+  -----------------------------------------
+  Overall Compile Time:              124.77
+  Overall Compile Wall Clock Time:   131.00
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

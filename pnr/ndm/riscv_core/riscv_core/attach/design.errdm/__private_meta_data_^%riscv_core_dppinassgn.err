@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<errorData typeCount="0" majorVersion="1" minorVersion="8" name="__private_meta_data_:riscv_core_dppinassgn.err" designName="riscv_core" info="" checker="Pin Placement Check" checkerVersion="" created="1788332563" createdDate="09:02:2026:15:02:43:CST" modified="1788333331" modifiedDate="09:02:2026:15:15:31:CST" interactive="false" internal="false" metaData="true" numTypes="0" numInsts="0"/>
